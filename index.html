@@ -9,17 +9,17 @@
 
   <meta
     name="description"
-    content="Mansi - MCA Graduate and Fresher Flutter Developer. Portfolio showcasing Flutter, Android, Firebase and mobile application projects."
+    content="Mansi Sharma - Python Developer (AI/ML & Automation), Digital Marketing Specialist (Google Ads, Meta Ads), and Mobile App Developer."
   >
 
   <meta
     name="keywords"
-    content="Mansi, Flutter Developer, Fresher Flutter Developer, Android Developer, MCA, Dart, Kotlin, Firebase"
+    content="Mansi Sharma, Python Developer, AI ML, OpenCV, Google Ads, Meta Ads, Digital Marketing, Flutter Developer, Android Developer, MCA, Software Testing"
   >
 
   <meta name="author" content="Mansi">
 
-  <title>Mansi | Fresher Flutter Developer</title>
+  <title>Mansi Sharma | Python (AI/ML) · Digital Marketing · Mobile Developer</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +37,18 @@
 
   <style>
 
+    :root {
+      --bg: #040711;
+      --surface: #0b1224;
+      --surface-soft: #141f3d;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent-indigo: #6366f1;
+      --accent-violet: #a855f7;
+      --line: rgba(148, 163, 184, 0.16);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -44,11 +56,17 @@
       scroll-behavior: smooth;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
     body {
       font-family: "Inter", sans-serif;
-      background: #07111f;
-      color: #f5f7fb;
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     a {
@@ -57,7 +75,80 @@
     }
 
     /* =========================
-       HEADER
+       3D ANIMATED BACKGROUND
+    ========================= */
+
+    #bg-3d-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-3d-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      perspective: 900px;
+    }
+
+    .bg-3d-grid {
+      position: absolute;
+      left: -30%;
+      right: -30%;
+      bottom: -15%;
+      height: 60vh;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.18) 1px, transparent 1px);
+      background-size: 54px 54px;
+      transform: rotateX(70deg);
+      transform-origin: bottom center;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 85%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 85%);
+      animation: gridForward 10s linear infinite;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.55;
+      animation: orbDrift 14s ease-in-out infinite alternate;
+    }
+
+    .bg-orb-1 {
+      width: 460px;
+      height: 460px;
+      top: -100px;
+      right: -70px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.5), transparent 70%);
+    }
+
+    .bg-orb-2 {
+      width: 420px;
+      height: 420px;
+      bottom: 6%;
+      left: -100px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.4), transparent 70%);
+      animation-delay: -5s;
+    }
+
+    .bg-orb-3 {
+      width: 360px;
+      height: 360px;
+      top: 42%;
+      right: 10%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent 70%);
+      animation-delay: -9s;
+    }
+
+    /* =========================
+       HEADER & LOGO
     ========================= */
 
     header {
@@ -65,11 +156,11 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 70px;
+      height: 72px;
       z-index: 1000;
-      background: rgba(7, 17, 31, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(4, 7, 17, 0.8);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -78,35 +169,60 @@
 
     .logo {
       font-family: "Poppins", sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .logo span {
-      color: #ff4fa3;
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(34, 211, 238, 0.18));
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      color: #f8fafc;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      box-shadow: 0 6px 22px rgba(99, 102, 241, 0.3);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .logo-mark span {
+      color: var(--accent);
+      margin-left: 1px;
+    }
+
+    .logo:hover .logo-mark {
+      transform: translateY(-2px) rotateY(15deg) scale(1.05);
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.38);
     }
 
     nav {
       display: flex;
-      gap: 25px;
+      gap: 24px;
     }
 
     nav a {
-      color: #bfc8d5;
+      color: var(--muted);
       font-size: 14px;
       font-weight: 500;
       transition: 0.3s;
     }
 
     nav a:hover {
-      color: #ff4fa3;
+      color: var(--accent);
     }
 
     .menu-btn {
       display: none;
       font-size: 23px;
       cursor: pointer;
+      color: var(--ink);
     }
 
     /* =========================
@@ -117,10 +233,13 @@
       max-width: 1300px;
       margin: auto;
       padding: 100px 8%;
+      scroll-margin-top: 70px;
+      position: relative;
+      z-index: 2;
     }
 
     /* =========================
-       HERO
+       HERO & 3D MOTION STAGE
     ========================= */
 
     .hero {
@@ -130,39 +249,48 @@
       justify-content: space-between;
       gap: 70px;
       padding-top: 130px;
+      position: relative;
+      perspective: 1400px;
     }
 
     .hero-content {
-      max-width: 700px;
+      max-width: 680px;
+      position: relative;
+      z-index: 2;
+      animation: hero3DEntrance 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
     .small-title {
-      color: #ff4fa3;
-      font-size: 14px;
+      color: var(--accent);
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       margin-bottom: 15px;
     }
 
     .hero h1 {
       font-family: "Poppins", sans-serif;
-      font-size: clamp(45px, 7vw, 76px);
+      font-size: clamp(46px, 7vw, 78px);
       line-height: 1.05;
       margin-bottom: 15px;
+      color: var(--ink);
+      text-shadow:
+        0 4px 0 rgba(99, 102, 241, 0.45),
+        0 16px 40px rgba(34, 211, 238, 0.25);
     }
 
     .hero h1 span {
-      color: #ff4fa3;
+      color: var(--accent);
     }
 
     .hero h2 {
-      font-size: 25px;
-      color: #d5dce6;
+      font-size: 23px;
+      color: #cbd5e1;
       margin-bottom: 20px;
     }
 
     .hero p {
-      color: #aeb8c6;
+      color: var(--muted);
       font-size: 16px;
       max-width: 650px;
       margin-bottom: 28px;
@@ -170,17 +298,19 @@
 
     .fresher-badge {
       display: inline-block;
-      background: #152337;
-      border: 1px solid #35445a;
-      color: #dce3ed;
-      padding: 8px 13px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+      padding: 8px 14px;
       border-radius: 20px;
       font-size: 12px;
       margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.24);
     }
 
     .fresher-badge i {
-      color: #ff4fa3;
+      color: var(--accent);
       margin-right: 6px;
     }
 
@@ -192,59 +322,93 @@
 
     .btn {
       padding: 13px 20px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: 0.3s;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease, border-color 0.28s ease, color 0.28s ease;
     }
 
     .primary-btn {
-      background: #ff4fa3;
-      color: white;
+      background: linear-gradient(135deg, var(--accent-indigo), #0891b2);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.4);
     }
 
     .primary-btn:hover {
-      background: #ff3695;
-      transform: translateY(-3px);
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 16px 36px rgba(34, 211, 238, 0.42);
     }
 
     .secondary-btn {
-      border: 1px solid #35445a;
-      color: white;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--ink);
+      background: rgba(11, 18, 36, 0.78);
+      backdrop-filter: blur(10px);
     }
 
     .secondary-btn:hover {
-      border-color: #ff4fa3;
-      color: #ff4fa3;
-      transform: translateY(-3px);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-4px);
     }
 
     /* =========================
-       PHONE MOCKUP
+       3D ORBITING PHONE MOCKUP
     ========================= */
 
     .phone-container {
-      width: 330px;
-      min-width: 330px;
+      width: 340px;
+      min-width: 340px;
       display: flex;
       justify-content: center;
       align-items: center;
+      perspective: 1100px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .phone-orbit-ring {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(34, 211, 238, 0.32);
+      box-shadow: 0 0 36px rgba(99, 102, 241, 0.22);
+      transform-style: preserve-3d;
+      animation: gyroSpin3D 14s linear infinite;
+      pointer-events: none;
+    }
+
+    .phone-orbit-ring::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(168, 85, 247, 0.36);
+      transform: rotateX(65deg);
     }
 
     .phone {
       width: 260px;
       height: 520px;
-      background: #02050a;
-      border: 7px solid #222b38;
+      background: #03060d;
+      border: 7px solid #1e293b;
       border-radius: 38px;
       padding: 8px;
+      transform-style: preserve-3d;
+      animation: phoneMotion3D 7s ease-in-out infinite;
       box-shadow:
-        0 25px 60px rgba(0,0,0,0.5),
-        0 0 35px rgba(255,79,163,0.12);
+        24px 34px 72px rgba(0, 0, 0, 0.85),
+        0 0 50px rgba(99, 102, 241, 0.32);
+      transition: box-shadow 0.3s ease;
       position: relative;
+    }
+
+    .phone-container:hover .phone {
+      animation-play-state: paused;
     }
 
     .phone::before {
@@ -254,7 +418,7 @@
       top: 125px;
       width: 4px;
       height: 65px;
-      background: #303a48;
+      background: #334155;
       border-radius: 5px;
     }
 
@@ -265,7 +429,7 @@
       top: 120px;
       width: 4px;
       height: 45px;
-      background: #303a48;
+      background: #334155;
       border-radius: 5px;
     }
 
@@ -274,7 +438,8 @@
       width: 100%;
       border-radius: 29px;
       overflow: hidden;
-      background: #0c1727;
+      background: #091020;
+      color: #f8fafc;
       position: relative;
     }
 
@@ -285,7 +450,7 @@
       transform: translateX(-50%);
       width: 105px;
       height: 25px;
-      background: #02050a;
+      background: #03060d;
       border-radius: 0 0 18px 18px;
       z-index: 5;
     }
@@ -305,7 +470,7 @@
       justify-content: space-between;
       padding: 11px 15px 5px;
       font-size: 9px;
-      color: #e5e7eb;
+      color: #cbd5e1;
     }
 
     .phone-header {
@@ -321,30 +486,32 @@
     }
 
     .phone-header i {
-      color: #ff4fa3;
+      color: var(--accent);
     }
 
     .phone-profile {
       margin: 10px 15px;
-      padding: 22px 12px;
-      background: linear-gradient(145deg, #152337, #0d192a);
-      border: 1px solid #26364c;
+      padding: 18px 12px;
+      background: linear-gradient(145deg, rgba(99, 102, 241, 0.26), rgba(11, 18, 36, 0.96));
+      border: 1px solid rgba(129, 140, 248, 0.35);
       border-radius: 18px;
       text-align: center;
     }
 
     .phone-avatar {
-      width: 75px;
-      height: 75px;
+      width: 68px;
+      height: 68px;
       margin: auto;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ff4fa3, #765cff);
+      background: linear-gradient(135deg, #6366f1, #22d3ee);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
       font-weight: 800;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.42);
     }
 
     .phone-profile h4 {
@@ -354,17 +521,18 @@
 
     .phone-profile p {
       font-size: 10px;
-      color: #9da9b9;
+      color: var(--muted);
     }
 
     .phone-open {
-      margin-top: 12px;
+      margin-top: 10px;
       display: inline-block;
       padding: 5px 10px;
       border-radius: 12px;
-      background: rgba(255,79,163,0.12);
-      color: #ff4fa3;
+      background: rgba(34, 211, 238, 0.18);
+      color: var(--accent);
       font-size: 9px;
+      font-weight: 600;
     }
 
     .phone-section {
@@ -373,7 +541,7 @@
 
     .phone-section h5 {
       font-size: 12px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     .phone-skills {
@@ -383,30 +551,30 @@
     }
 
     .phone-skill {
-      background: #152337;
-      border: 1px solid #26364c;
-      color: #cbd3df;
-      padding: 5px 7px;
+      background: #141f3d;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1;
+      padding: 4px 7px;
       border-radius: 5px;
       font-size: 8px;
     }
 
     .phone-project {
-      margin-top: 13px;
-      background: #111e31;
-      border: 1px solid #26364c;
+      margin-top: 10px;
+      background: #101930;
+      border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 12px;
-      padding: 11px;
+      padding: 10px;
     }
 
     .phone-project-title {
       font-size: 11px;
       font-weight: 600;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .phone-project-text {
-      color: #8f9bad;
+      color: var(--muted);
       font-size: 8px;
     }
 
@@ -415,13 +583,13 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 48px;
-      background: #091321;
-      border-top: 1px solid #1e2b3d;
+      height: 46px;
+      background: #070c18;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-around;
-      color: #697789;
+      color: #64748b;
     }
 
     .phone-bottom i {
@@ -429,7 +597,7 @@
     }
 
     .phone-bottom .active {
-      color: #ff4fa3;
+      color: var(--accent);
     }
 
     /* =========================
@@ -441,7 +609,7 @@
     }
 
     .section-title span {
-      color: #ff4fa3;
+      color: var(--accent);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -452,12 +620,115 @@
       font-family: "Poppins", sans-serif;
       font-size: 38px;
       margin-top: 5px;
+      color: var(--ink);
     }
 
     .section-title p {
-      color: #98a5b6;
+      color: var(--muted);
       max-width: 700px;
       margin-top: 8px;
+    }
+
+    /* =========================
+       3D PERSPECTIVE & TILT CARDS
+    ========================= */
+
+    .info-box,
+    .skill-card,
+    .internship-card,
+    .certification-card,
+    .project-card,
+    .achievement-card,
+    .contact-card,
+    .experience-card {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(20, 31, 61, 0.72), rgba(9, 14, 28, 0.94));
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      box-shadow:
+        0 18px 42px rgba(2, 5, 15, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.22s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .info-box::before,
+    .skill-card::before,
+    .internship-card::before,
+    .certification-card::before,
+    .project-card::before,
+    .achievement-card::before,
+    .contact-card::before,
+    .experience-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        400px circle at var(--mx) var(--my),
+        rgba(34, 211, 238, 0.22),
+        rgba(99, 102, 241, 0.1) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 0;
+    }
+
+    .info-box:hover::before,
+    .skill-card:hover::before,
+    .internship-card:hover::before,
+    .certification-card:hover::before,
+    .project-card:hover::before,
+    .achievement-card:hover::before,
+    .contact-card:hover::before,
+    .experience-card:hover::before {
+      opacity: 1;
+    }
+
+    .info-box > *,
+    .skill-card > *,
+    .internship-card > *,
+    .certification-card > *,
+    .project-card > *,
+    .achievement-card > *,
+    .contact-card > *,
+    .experience-card > * {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.25s ease-out;
+    }
+
+    .tilt-card:hover .project-icon,
+    .tilt-card:hover i {
+      transform: translateZ(30px) scale(1.06);
+    }
+
+    .tilt-card:hover h3,
+    .tilt-card:hover h4 {
+      transform: translateZ(20px);
+    }
+
+    .tilt-card:hover .skill-list,
+    .tilt-card:hover .tech {
+      transform: translateZ(16px);
+    }
+
+    .info-box:hover,
+    .skill-card:hover,
+    .internship-card:hover,
+    .certification-card:hover,
+    .project-card:hover,
+    .achievement-card:hover,
+    .experience-card:hover {
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow:
+        0 28px 56px rgba(2, 5, 15, 0.85),
+        0 0 36px rgba(99, 102, 241, 0.26);
     }
 
     /* =========================
@@ -471,7 +742,7 @@
     }
 
     .about-text p {
-      color: #aeb8c6;
+      color: var(--muted);
       margin-bottom: 15px;
     }
 
@@ -479,19 +750,19 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 15px;
+      perspective: 1000px;
     }
 
     .info-box {
-      background: #0d192a;
-      border: 1px solid #26364c;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 20px;
     }
 
     .info-box i {
-      color: #ff4fa3;
+      color: var(--accent);
       font-size: 20px;
       margin-bottom: 10px;
+      display: inline-block;
     }
 
     .info-box h4 {
@@ -500,7 +771,7 @@
     }
 
     .info-box p {
-      color: #8f9bad;
+      color: var(--muted);
       font-size: 13px;
     }
 
@@ -512,19 +783,12 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
+      perspective: 1100px;
     }
 
     .skill-card {
-      background: #0d192a;
-      border: 1px solid #26364c;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 25px;
-      transition: 0.3s;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-4px);
-      border-color: #ff4fa3;
     }
 
     .skill-card h3 {
@@ -533,7 +797,7 @@
     }
 
     .skill-card h3 i {
-      color: #ff4fa3;
+      color: var(--accent);
       margin-right: 8px;
     }
 
@@ -544,11 +808,19 @@
     }
 
     .skill {
-      background: #152337;
-      color: #cbd3df;
+      background: var(--surface-soft);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.16);
       padding: 7px 11px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .skill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.5);
+      color: var(--ink);
     }
 
     /* =========================
@@ -556,7 +828,7 @@
     ========================= */
 
     .timeline {
-      border-left: 2px solid #293a50;
+      border-left: 2px solid rgba(99, 102, 241, 0.45);
       padding-left: 30px;
     }
 
@@ -571,13 +843,14 @@
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      background: #ff4fa3;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.22);
       left: -37px;
       top: 8px;
     }
 
     .date {
-      color: #7f8da0;
+      color: var(--muted);
       font-size: 12px;
       display: inline-block;
       margin-bottom: 5px;
@@ -588,14 +861,69 @@
     }
 
     .timeline-item h4 {
-      color: #ff4fa3;
+      color: var(--accent);
       font-size: 14px;
       margin: 3px 0;
     }
 
     .timeline-item p {
-      color: #929eaf;
+      color: var(--muted);
       font-size: 14px;
+    }
+
+    /* =========================
+       EXPERIENCE
+    ========================= */
+
+    .experience-grid {
+      display: grid;
+      gap: 20px;
+      max-width: 900px;
+      perspective: 1100px;
+    }
+
+    .experience-card {
+      border-left: 4px solid var(--accent-indigo);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .experience-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .experience-type {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      margin-bottom: 8px;
+    }
+
+    .experience-card h3 {
+      font-size: 21px;
+      color: var(--ink);
+    }
+
+    .experience-date {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+      padding-top: 4px;
+    }
+
+    .experience-card ul {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .experience-card li {
+      margin: 7px 0;
     }
 
     /* =========================
@@ -605,19 +933,12 @@
     .internship-grid {
       display: grid;
       gap: 20px;
+      perspective: 1100px;
     }
 
     .internship-card {
-      background: #0d192a;
-      border: 1px solid #26364c;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 27px;
-      transition: 0.3s;
-    }
-
-    .internship-card:hover {
-      border-color: #ff4fa3;
-      transform: translateY(-3px);
     }
 
     .internship-top {
@@ -632,20 +953,20 @@
     }
 
     .company {
-      color: #ff4fa3;
+      color: var(--accent);
       font-size: 14px;
       margin-top: 3px;
     }
 
     .internship-date {
-      color: #8491a3;
+      color: var(--muted);
       font-size: 12px;
       white-space: nowrap;
     }
 
     .internship-card ul {
       padding-left: 20px;
-      color: #aab4c2;
+      color: var(--muted);
       font-size: 14px;
     }
 
@@ -659,21 +980,21 @@
 
     .certification-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
+      perspective: 1000px;
     }
 
     .certification-card {
-      background: #0d192a;
-      border: 1px solid #26364c;
-      border-radius: 13px;
+      border-radius: 15px;
       padding: 23px;
     }
 
     .certification-card i {
-      color: #ff4fa3;
+      color: var(--accent);
       font-size: 24px;
       margin-bottom: 12px;
+      display: inline-block;
     }
 
     .certification-card h3 {
@@ -682,8 +1003,15 @@
     }
 
     .certification-card p {
-      color: #929eaf;
+      color: var(--muted);
       font-size: 13px;
+    }
+
+    .certification-meta {
+      margin-top: 8px;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 500;
     }
 
     /* =========================
@@ -694,30 +1022,24 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 22px;
+      perspective: 1100px;
     }
 
     .project-card {
-      background: #0d192a;
-      border: 1px solid #26364c;
-      border-radius: 15px;
+      border-radius: 16px;
       padding: 27px;
-      transition: 0.3s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      border-color: #ff4fa3;
     }
 
     .project-icon {
-      width: 45px;
-      height: 45px;
+      width: 46px;
+      height: 46px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #17253a;
-      color: #ff4fa3;
-      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.26), rgba(34, 211, 238, 0.18));
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      color: var(--accent);
+      border-radius: 12px;
       margin-bottom: 15px;
     }
 
@@ -727,7 +1049,7 @@
     }
 
     .project-card p {
-      color: #9faabc;
+      color: var(--muted);
       font-size: 14px;
       margin-bottom: 17px;
     }
@@ -740,17 +1062,21 @@
     }
 
     .tech span {
-      background: #152337;
-      color: #cbd3df;
+      background: var(--surface-soft);
+      color: #cbd5e1;
       font-size: 11px;
       padding: 5px 9px;
       border-radius: 5px;
     }
 
     .project-link {
-      color: #ff4fa3;
+      color: var(--accent);
       font-size: 13px;
       font-weight: 600;
+    }
+
+    .project-link:hover {
+      color: #67e8f9;
     }
 
     /* =========================
@@ -761,19 +1087,19 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
+      perspective: 1000px;
     }
 
     .achievement-card {
-      background: #0d192a;
-      border: 1px solid #26364c;
-      border-radius: 13px;
+      border-radius: 15px;
       padding: 25px;
     }
 
     .achievement-card i {
-      color: #ff4fa3;
+      color: #818cf8;
       font-size: 25px;
       margin-bottom: 12px;
+      display: inline-block;
     }
 
     .achievement-card h3 {
@@ -782,7 +1108,7 @@
     }
 
     .achievement-card p {
-      color: #929eaf;
+      color: var(--muted);
       font-size: 13px;
     }
 
@@ -794,10 +1120,11 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 40px;
+      perspective: 1000px;
     }
 
     .contact-text p {
-      color: #aab4c2;
+      color: var(--muted);
       margin-bottom: 25px;
     }
 
@@ -814,21 +1141,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #152337;
-      border-radius: 8px;
-      color: #ff4fa3;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 10px;
+      color: var(--accent);
     }
 
     .contact-item span {
-      color: #b9c2cf;
+      color: #cbd5e1;
       font-size: 13px;
       word-break: break-word;
     }
 
     .contact-card {
-      background: #0d192a;
-      border: 1px solid #26364c;
-      border-radius: 15px;
+      border-radius: 16px;
       padding: 30px;
     }
 
@@ -838,7 +1164,7 @@
     }
 
     .contact-card p {
-      color: #929eaf;
+      color: var(--muted);
       font-size: 14px;
       margin-bottom: 20px;
     }
@@ -848,11 +1174,13 @@
     ========================= */
 
     footer {
-      border-top: 1px solid #1d2b3e;
+      border-top: 1px solid var(--line);
       text-align: center;
       padding: 30px 20px;
-      color: #778496;
+      color: var(--muted);
       font-size: 13px;
+      position: relative;
+      z-index: 2;
     }
 
     .social-links {
@@ -866,7 +1194,9 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: #142236;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -874,8 +1204,72 @@
     }
 
     .social-links a:hover {
-      color: #ff4fa3;
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--accent);
       transform: translateY(-3px);
+    }
+
+    /* =========================
+       3D REVEAL & KEYFRAMES
+    ========================= */
+
+    .reveal {
+      opacity: 0;
+      transform: perspective(1000px) rotateX(14deg) translateY(42px) scale(0.96);
+      transform-origin: top center;
+      transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+    }
+
+    @keyframes hero3DEntrance {
+      from {
+        opacity: 0;
+        transform: perspective(1000px) rotateX(12deg) translateY(36px);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1000px) rotateX(0deg) translateY(0);
+      }
+    }
+
+    @keyframes phoneMotion3D {
+      0%, 100% {
+        transform: rotateY(-16deg) rotateX(7deg) rotateZ(-1.5deg) translateY(0px);
+      }
+      50% {
+        transform: rotateY(14deg) rotateX(-5deg) rotateZ(1.5deg) translateY(-18px);
+      }
+    }
+
+    @keyframes gyroSpin3D {
+      0% {
+        transform: rotateX(62deg) rotateY(18deg) rotateZ(0deg);
+      }
+      100% {
+        transform: rotateX(62deg) rotateY(18deg) rotateZ(360deg);
+      }
+    }
+
+    @keyframes gridForward {
+      from {
+        background-position: 0 0, 0 0;
+      }
+      to {
+        background-position: 0 54px, 0 54px;
+      }
+    }
+
+    @keyframes orbDrift {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      100% {
+        transform: translate3d(42px, -34px, 0) scale(1.12);
+      }
     }
 
     /* =========================
@@ -887,13 +1281,14 @@
       nav {
         display: none;
         position: absolute;
-        top: 70px;
+        top: 72px;
         left: 0;
         width: 100%;
-        background: #0b1727;
+        background: var(--surface);
         flex-direction: column;
         padding: 20px 8%;
-        border-bottom: 1px solid #26364c;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
       }
 
       nav.active {
@@ -927,10 +1322,7 @@
       }
 
       .skills-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
+      .projects-grid,
       .certification-grid,
       .achievement-grid {
         grid-template-columns: 1fr;
@@ -968,7 +1360,8 @@
         grid-template-columns: 1fr;
       }
 
-      .internship-top {
+      .internship-top,
+      .experience-heading {
         flex-direction: column;
         gap: 5px;
       }
@@ -982,6 +1375,11 @@
         height: 480px;
       }
 
+      .phone-orbit-ring {
+        width: 290px;
+        height: 290px;
+      }
+
     }
 
   </style>
@@ -991,13 +1389,25 @@
 <body>
 
   <!-- =========================
+       3D ANIMATED BACKGROUND
+  ========================= -->
+
+  <div class="bg-3d-atmosphere" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-3d-grid"></div>
+  </div>
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================
        HEADER
   ========================= -->
 
   <header>
 
-    <a href="#home" class="logo">
-      M<span>.</span>
+    <a href="#home" class="logo" aria-label="Mansi Sharma home">
+      <span class="logo-mark">M<span>.</span></span>
     </a>
 
     <nav id="navbar">
@@ -1006,6 +1416,7 @@
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
       <a href="#internships">Internships</a>
       <a href="#projects">Projects</a>
       <a href="#certifications">Certifications</a>
@@ -1032,7 +1443,7 @@
       <div class="hero-content">
 
         <div class="small-title">
-          MCA GRADUATE · FRESHER
+          PYTHON (AI/ML) · DIGITAL MARKETING · MOBILE DEVELOPER
         </div>
 
         <h1>
@@ -1040,25 +1451,22 @@
         </h1>
 
         <h2>
-          Fresher Flutter Developer
+          Python Developer (AI/ML &amp; Automation) · Digital Marketing Specialist
         </h2>
 
         <div class="fresher-badge">
           <i class="fa-solid fa-circle-check"></i>
-          Fresher · Currently Seeking My First Full-Time Opportunity
+          Python Developer &amp; Digital Marketing at 99 Marketing Services
         </div>
 
         <p>
-          MCA graduate and complete fresher looking for my first
-          full-time opportunity as a Flutter Developer. I have hands-on
-          knowledge of Flutter, Dart, Kotlin, Firebase, REST APIs and
-          SQLite through internships and academic projects.
+          MCA graduate with hands-on experience in Python development, AI/ML &amp; computer vision, digital marketing campaigns (Google Ads &amp; Meta Ads), and mobile application development. Skilled in Python, OpenCV, NumPy, Google Ads, Meta Ads, Flutter, Dart, Kotlin, Firebase, and REST APIs—focused on building automated workflows, data-driven ad strategies, and reliable software.
         </p>
 
         <div class="hero-buttons">
 
           <a
-            href="Mansi.pdf"
+            href="Mansi-CV.pdf"
             download
             class="btn primary-btn"
           >
@@ -1090,12 +1498,14 @@
 
 
       <!-- =========================
-           PHONE DESIGN
+           3D ORBITING PHONE DESIGN
       ========================= -->
 
-      <div class="phone-container">
+      <div class="phone-container" id="phoneContainer">
 
-        <div class="phone">
+        <div class="phone-orbit-ring" aria-hidden="true"></div>
+
+        <div class="phone" id="heroPhone">
 
           <div class="phone-screen">
 
@@ -1136,11 +1546,11 @@
               </h4>
 
               <p>
-                Fresher Flutter Developer
+                Python (AI/ML) · Digital Marketing · Apps
               </p>
 
               <div class="phone-open">
-                Open to Work
+                99 Marketing Services
               </div>
 
             </div>
@@ -1148,17 +1558,29 @@
             <div class="phone-section">
 
               <h5>
-                Skills
+                Core Skills
               </h5>
 
               <div class="phone-skills">
 
+                <span class="phone-skill">Python</span>
+                <span class="phone-skill">AI / ML</span>
+                <span class="phone-skill">Google Ads</span>
+                <span class="phone-skill">Meta Ads</span>
                 <span class="phone-skill">Flutter</span>
-                <span class="phone-skill">Dart</span>
-                <span class="phone-skill">Firebase</span>
                 <span class="phone-skill">Kotlin</span>
-                <span class="phone-skill">SQLite</span>
-                <span class="phone-skill">REST API</span>
+
+              </div>
+
+              <div class="phone-project">
+
+                <div class="phone-project-title">
+                  Human Detection (AI/ML)
+                </div>
+
+                <div class="phone-project-text">
+                  Python · OpenCV · HOG · NumPy
+                </div>
 
               </div>
 
@@ -1170,18 +1592,6 @@
 
                 <div class="phone-project-text">
                   Flutter · Firebase · Firestore
-                </div>
-
-              </div>
-
-              <div class="phone-project">
-
-                <div class="phone-project-title">
-                  Medical Store App
-                </div>
-
-                <div class="phone-project-text">
-                  Flutter · SQLite · SQFlite
                 </div>
 
               </div>
@@ -1209,7 +1619,7 @@
          ABOUT
     ========================= -->
 
-    <section id="about">
+    <section id="about" class="reveal">
 
       <div class="section-title">
 
@@ -1220,7 +1630,7 @@
         </h2>
 
         <p>
-          A short overview of my background and career objective.
+          Blending Python development &amp; AI/ML with performance digital marketing and mobile engineering.
         </p>
 
       </div>
@@ -1231,106 +1641,136 @@
         <div class="about-text">
 
           <p>
-            I am an MCA graduate and a complete fresher looking for
-            my first full-time opportunity as a Flutter Developer.
+            I am an MCA graduate currently working at <strong>99 Marketing Services</strong>, where I handle both <strong>Python Development</strong> and <strong>Digital Marketing</strong> operations.
           </p>
 
           <p>
-            I have gained practical knowledge through internships and
-            academic projects using Flutter, Dart, Kotlin, Firebase,
-            REST APIs, SQLite and Android development tools.
+            On the engineering side, I build Python automation scripts, internal ticketing tools, AI/ML &amp; computer vision models (OpenCV, NumPy, HOG), and cross-platform/native mobile applications using Flutter, Dart, Kotlin, and Firebase.
           </p>
+
           <p>
-            I am currently seeking an entry-level
-            <strong>Flutter Developer</strong> role where I can apply
-            my existing skills, learn from an experienced team and
-            contribute to real-world applications.
+            Alongside development, I manage and optimize <strong>Google Ads</strong>, <strong>Meta Ads</strong>, and LinkedIn outreach campaigns to drive targeted leads and streamline business growth.
           </p>
+
         </div>
+
         <div class="about-info">
-          <div class="info-box">
+
+          <div class="info-box tilt-card">
+            <i class="fa-brands fa-python"></i>
+            <h4>
+              Python &amp; AI/ML
+            </h4>
+            <p>
+              Automation, OpenCV &amp; NumPy
+            </p>
+          </div>
+
+          <div class="info-box tilt-card">
+            <i class="fa-solid fa-bullhorn"></i>
+            <h4>
+              Digital Marketing
+            </h4>
+            <p>
+              Google Ads &amp; Meta Ads
+            </p>
+          </div>
+
+          <div class="info-box tilt-card">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <h4>
+              App Development
+            </h4>
+            <p>
+              Flutter, Dart &amp; Kotlin
+            </p>
+          </div>
+
+          <div class="info-box tilt-card">
             <i class="fa-solid fa-graduation-cap"></i>
             <h4>
               Education
             </h4>
             <p>
-              MCA Graduate
+              MCA Graduate (DAV University)
             </p>
           </div>
-          <div class="info-box">
-            <i class="fa-solid fa-mobile-screen"></i>
-            <h4>
-              Primary Role
-            </h4>
-            <p>
-              Flutter Developer
-            </p>
-          </div>
-          <div class="info-box">
-            <i class="fa-solid fa-code"></i>
-            <h4>
-              Development
-            </h4>
-            <p>
-              Flutter & Android
-            </p>
-          </div>
-          <div class="info-box">
-            <i class="fa-solid fa-user"></i>
-            <h4>
-              Career Level
-            </h4>
-            <p>
-              Fresher
-            </p>
-          </div>
+
         </div>
+
       </div>
+
     </section>
 
     <!-- =========================
          SKILLS
     ========================= -->
-    <section id="skills">
+
+    <section id="skills" class="reveal">
+
       <div class="section-title">
-        <span>Technical Skills</span>
+        <span>Technical &amp; Marketing Skills</span>
         <h2>
           My Skills
         </h2>
         <p>
-          Technologies and tools included in my current technical profile.
+          Core technologies, AI/ML libraries, digital advertising platforms, and development tools.
         </p>
       </div>
+
       <div class="skills-grid">
-        <div class="skill-card">
+
+        <div class="skill-card tilt-card">
           <h3>
-            <i class="fa-solid fa-code"></i>
-            Languages
+            <i class="fa-brands fa-python"></i>
+            Python &amp; AI / ML
           </h3>
           <div class="skill-list">
-            <span class="skill">Kotlin</span>
-            <span class="skill">Dart</span>
-            <span class="skill">Java</span>
-            <span class="skill">JavaScript</span>
             <span class="skill">Python</span>
+            <span class="skill">AI / ML</span>
+            <span class="skill">Computer Vision</span>
+            <span class="skill">OpenCV</span>
+            <span class="skill">NumPy</span>
+            <span class="skill">HOG Feature Extraction</span>
+            <span class="skill">Python Automation</span>
           </div>
         </div>
-        <div class="skill-card">
+
+        <div class="skill-card tilt-card">
+          <h3>
+            <i class="fa-solid fa-bullhorn"></i>
+            Digital Marketing &amp; Paid Ads
+          </h3>
+          <div class="skill-list">
+            <span class="skill">Google Ads</span>
+            <span class="skill">Meta Ads (Facebook &amp; Instagram)</span>
+            <span class="skill">Campaign Management</span>
+            <span class="skill">Lead Generation</span>
+            <span class="skill">LinkedIn Outreach</span>
+            <span class="skill">Ad Performance Optimization</span>
+          </div>
+        </div>
+
+        <div class="skill-card tilt-card">
           <h3>
             <i class="fa-solid fa-mobile-screen"></i>
-            Mobile Development
+            Mobile &amp; App Development
           </h3>
           <div class="skill-list">
             <span class="skill">Flutter</span>
+            <span class="skill">Dart</span>
+            <span class="skill">Kotlin</span>
+            <span class="skill">Java</span>
+            <span class="skill">JavaScript</span>
             <span class="skill">Android SDK</span>
             <span class="skill">Jetpack Components</span>
-            <span class="skill">Android Studio</span>
           </div>
         </div>
-        <div class="skill-card">
+
+        <div class="skill-card tilt-card">
           <h3>
             <i class="fa-solid fa-database"></i>
-            Backend & Database
+            Backend &amp; Database
           </h3>
           <div class="skill-list">
             <span class="skill">Firebase Auth</span>
@@ -1338,45 +1778,59 @@
             <span class="skill">Retrofit</span>
             <span class="skill">REST APIs</span>
             <span class="skill">SQLite</span>
+            <span class="skill">SQFlite</span>
+            <span class="skill">ZEGOCLOUD</span>
           </div>
         </div>
-        <div class="skill-card">
+
+        <div class="skill-card tilt-card">
           <h3>
             <i class="fa-solid fa-screwdriver-wrench"></i>
-            Tools & Architecture
+            Tools &amp; Architecture
           </h3>
           <div class="skill-list">
             <span class="skill">Git</span>
             <span class="skill">GitHub</span>
-            <span class="skill">Postman</span>
             <span class="skill">VS Code</span>
-            <span class="skill">MVVM Architecture</span>
+            <span class="skill">Android Studio</span>
+            <span class="skill">MVVM</span>
+            <span class="skill">Figma</span>
           </div>
         </div>
-        <div class="skill-card">
+
+        <div class="skill-card tilt-card">
           <h3>
             <i class="fa-solid fa-vial"></i>
-            Hardware & Testing
+            Software Testing
           </h3>
           <div class="skill-list">
-            <span class="skill">Testing Equipment</span>
-            <span class="skill">Hardware Troubleshooting</span>
+            <span class="skill">Manual Testing</span>
+            <span class="skill">Functional Testing</span>
+            <span class="skill">UI/UX Testing</span>
+            <span class="skill">API Testing (Postman)</span>
+            <span class="skill">Bug Tracking</span>
           </div>
         </div>
+
       </div>
+
     </section>
 
     <!-- =========================
          EDUCATION
     ========================= -->
-    <section id="education">
+
+    <section id="education" class="reveal">
+
       <div class="section-title">
         <span>Education</span>
         <h2>
           Academic Background
         </h2>
       </div>
+
       <div class="timeline">
+
         <div class="timeline-item">
           <span class="date">
             2024 – 2026
@@ -1388,9 +1842,10 @@
             DAV University, Jalandhar
           </h4>
           <p>
-            GPA: 6.1
+            CGPA: 6.9
           </p>
         </div>
+
         <div class="timeline-item">
           <span class="date">
             2021 – 2024
@@ -1402,136 +1857,188 @@
             KMV College, Jalandhar
           </h4>
           <p>
-            GPA: 6
+            CGPA: 6.4
           </p>
         </div>
+
       </div>
+
     </section>
 
     <!-- =========================
-         INTERNSHIPS
+         WORK EXPERIENCE
     ========================= -->
 
-    <section id="internships">
+    <section id="experience" class="reveal">
+
       <div class="section-title">
-        <span>Internships</span>
-        <h2>
-          Internship Experience
-        </h2>
-        <p>
-          Practical learning gained through internships in mobile and web development.
-        </p>
+        <span>Professional Experience</span>
+        <h2>Work Experience</h2>
+        <p>Combining Python software automation and digital marketing execution.</p>
       </div>
+
+      <div class="experience-grid">
+
+        <article class="experience-card tilt-card">
+          <div class="experience-heading">
+            <div>
+              <span class="experience-type">CURRENT ROLE</span>
+              <h3>Python Developer &amp; Digital Marketing Executive</h3>
+              <div class="company">99 Marketing Services</div>
+            </div>
+            <span class="experience-date">Oct 2026 – Present</span>
+          </div>
+          <ul>
+            <li>Develop Python-based outreach automation tools to streamline repetitive operational workflows.</li>
+            <li>Build and maintain an internal ticketing system to organize support requests and track task progress.</li>
+            <li>Plan, manage, and optimize paid campaigns across <strong>Google Ads</strong> and <strong>Meta Ads</strong>, alongside LinkedIn outreach for 99 Marketing and 99 Staffing accounts.</li>
+          </ul>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         INTERNSHIPS & TRAINING
+    ========================= -->
+
+    <section id="internships" class="reveal">
+
+      <div class="section-title">
+        <span>Internships &amp; Training</span>
+        <h2>Industrial Training &amp; Internships</h2>
+        <p>Technical training and hands-on development experience.</p>
+      </div>
+
       <div class="internship-grid">
 
-        <!-- Coder Root -->
-        <div class="internship-card">
+        <article class="internship-card tilt-card">
           <div class="internship-top">
             <div>
-              <h3>
-                Flutter & Dart Developer
-              </h3>
-              <div class="company">
-                Coder Root Company
-              </div>
+              <h3>Flutter Developer Trainee</h3>
+              <div class="company">Defsoft · Mohali</div>
             </div>
-            <div class="internship-date">
-              Internship
-            </div>
+            <span class="internship-date">3 Months</span>
           </div>
           <ul>
-            <li>
-              Built 2+ cross-platform Flutter applications.
-            </li>
-            <li>
-              Worked across the application lifecycle from UI development
-              to REST API and Firebase integration.
-            </li>
-            <li>
-              Implemented responsive widget layouts for Android and iOS.
-            </li>
-            <li>
-              Performed hardware troubleshooting on test devices and
-              worked with testing equipment.
-            </li>
+            <li>Completed 3-month industrial training in Mohali covering Flutter, Dart, Android, and Web development.</li>
+            <li>Developed Connect Call, a real-time video meeting application using Flutter and ZEGOCLOUD.</li>
           </ul>
-        </div>
+        </article>
 
-        <!-- O7 Services -->
-        <div class="internship-card">
+        <article class="internship-card tilt-card">
           <div class="internship-top">
             <div>
-              <h3>
-                Android Developer — Kotlin
-              </h3>
-              <div class="company">
-                O7 Services
-              </div>
+              <h3>Flutter &amp; Dart Developer Trainee</h3>
+              <div class="company">Coder Root Company · Mohali</div>
             </div>
-            <div class="internship-date">
-              Internship
-            </div>
+            <span class="internship-date">2 Months</span>
           </div>
           <ul>
-            <li>
-              Developed native Android applications using Kotlin.
-            </li>
-            <li>
-              Worked with MVVM architecture, Retrofit and Android
-              lifecycle management.
-            </li>
-            <li>
-              Applied Material Design UI guidelines.
-            </li>
-            <li>
-              Worked with hardware troubleshooting and testing equipment
-              for device integration.
-            </li>
+            <li>Completed 2-month training in Mohali building responsive cross-platform Flutter applications.</li>
+            <li>Worked with REST API and Firebase integration and earned Mobile Developer with Flutter certification.</li>
           </ul>
-        </div>
+        </article>
 
-        <!-- Bolt IoT -->
-        <div class="internship-card">
+        <article class="internship-card tilt-card">
           <div class="internship-top">
             <div>
-              <h3>
-                Web Development
-              </h3>
-              <div class="company">
-                Bolt IoT
-              </div>
+              <h3>Android Developer Trainee</h3>
+              <div class="company">07 Services · Jalandhar</div>
             </div>
-            <div class="internship-date">
-              Internship
-            </div>
+            <span class="internship-date">45 Days</span>
           </div>
           <ul>
-            <li>
-              Built IoT dashboards using HTML5, CSS3 and JavaScript.
-            </li>
-            <li>
-              Worked with live sensor data integration.
-            </li>
+            <li>Completed 45-day training in Jalandhar developing native Android applications using Kotlin.</li>
+            <li>Worked with MVVM, Retrofit and Material Design and earned Kotlin Android Development certification.</li>
           </ul>
-        </div>
+        </article>
+
+        <article class="internship-card tilt-card">
+          <div class="internship-top">
+            <div>
+              <h3>Web Developer Trainee</h3>
+              <div class="company">Bolt IoT · Online</div>
+            </div>
+            <span class="internship-date">2 Months</span>
+          </div>
+          <ul>
+            <li>Completed 2-month online training building responsive IoT dashboards using HTML5, CSS3 and JavaScript.</li>
+            <li>Worked with live sensor data integration.</li>
+          </ul>
+        </article>
+
       </div>
+
     </section>
 
     <!-- =========================
          PROJECTS
     ========================= -->
 
-    <section id="projects">
+    <section id="projects" class="reveal">
+
       <div class="section-title">
         <span>Projects</span>
         <h2>
           Featured Projects
         </h2>
       </div>
+
       <div class="projects-grid">
 
+        <!-- Human Detection -->
+        <div class="project-card tilt-card">
+          <div class="project-icon">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3>
+            Human Detection (AI / ML)
+          </h3>
+          <p>
+            Computer vision &amp; machine learning project using Histogram of Oriented Gradients
+            (HOG), OpenCV, and NumPy in Python for detecting people in images with 85% test accuracy.
+          </p>
+          <div class="tech">
+            <span>Python</span>
+            <span>AI / ML</span>
+            <span>OpenCV</span>
+            <span>NumPy</span>
+            <span>HOG</span>
+          </div>
+          <a
+            href="https://github.com/mansiisharmaa/Ai-project"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+          >
+            View on GitHub →
+          </a>
+        </div>
+
+        <!-- Connect Call -->
+        <div class="project-card tilt-card">
+          <div class="project-icon">
+            <i class="fa-solid fa-video"></i>
+          </div>
+          <h3>Connect Call</h3>
+          <p>
+            Real-time video meeting and conferencing application built with Flutter
+            and ZEGOCLOUD SDK integration, similar in purpose to meeting platforms.
+          </p>
+          <div class="tech">
+            <span>Flutter</span>
+            <span>Dart</span>
+            <span>ZEGOCLOUD</span>
+          </div>
+          <a href="https://github.com/mansiisharmaa/connectcall" target="_blank" rel="noopener noreferrer" class="project-link">
+            View on GitHub →
+          </a>
+        </div>
+
         <!-- DealConnect -->
-        <div class="project-card">
+        <div class="project-card tilt-card">
           <div class="project-icon">
             <i class="fa-solid fa-handshake"></i>
           </div>
@@ -1550,8 +2057,9 @@
             <span>Cloud Firestore</span>
           </div>
           <a
-            href="https://github.com/mansiisharmaa"
+            href="https://github.com/mansiisharmaa/dealconnect_moblieapp"
             target="_blank"
+            rel="noopener noreferrer"
             class="project-link"
           >
             View on GitHub →
@@ -1559,7 +2067,7 @@
         </div>
 
         <!-- Medical Store -->
-        <div class="project-card">
+        <div class="project-card tilt-card">
           <div class="project-icon">
             <i class="fa-solid fa-pills"></i>
           </div>
@@ -1577,8 +2085,9 @@
             <span>SQLite</span>
           </div>
           <a
-            href="https://github.com/mansiisharmaa"
+            href="https://github.com/mansiisharmaa/Medical-Store-App"
             target="_blank"
+            rel="noopener noreferrer"
             class="project-link"
           >
             View on GitHub →
@@ -1586,7 +2095,7 @@
         </div>
 
         <!-- CandleRush -->
-        <div class="project-card">
+        <div class="project-card tilt-card">
           <div class="project-icon">
             <i class="fa-solid fa-mobile-screen-button"></i>
           </div>
@@ -1604,54 +2113,48 @@
             <span>RecyclerView</span>
           </div>
           <a
-            href="https://github.com/mansiisharmaa"
+            href="https://github.com/Surbhi030/AndroidKotlin-KMV-"
             target="_blank"
+            rel="noopener noreferrer"
             class="project-link"
           >
             View on GitHub →
           </a>
         </div>
 
-        <!-- Human Detection -->
-        <div class="project-card">
-          <div class="project-icon">
-            <i class="fa-solid fa-person"></i>
-          </div>
-          <h3>
-            Human Detection
-          </h3>
-          <p>
-            Computer vision project using Histogram of Oriented Gradients
-            (HOG) and OpenCV for human detection.
-          </p>
-          <div class="tech">
-            <span>Python</span>
-            <span>OpenCV</span>
-            <span>HOG</span>
-          </div>
-          <a
-            href="https://github.com/mansiisharmaa"
-            target="_blank"
-            class="project-link"
-          >
-            View on GitHub →
-          </a>
-        </div>
       </div>
+
     </section>
 
     <!-- =========================
          CERTIFICATIONS
     ========================= -->
-    <section id="certifications">
+
+    <section id="certifications" class="reveal">
+
       <div class="section-title">
         <span>Certifications</span>
         <h2>
           Certifications
         </h2>
       </div>
+
       <div class="certification-grid">
-        <div class="certification-card">
+
+        <div class="certification-card tilt-card">
+          <i class="fa-solid fa-certificate"></i>
+          <h3>
+            Flutter Developer
+          </h3>
+          <p>
+            Defsoft
+          </p>
+          <div class="certification-meta">
+            Mohali · 3 Months Training
+          </div>
+        </div>
+
+        <div class="certification-card tilt-card">
           <i class="fa-solid fa-certificate"></i>
           <h3>
             Mobile Developer with Flutter
@@ -1659,17 +2162,25 @@
           <p>
             Coder Root Company
           </p>
+          <div class="certification-meta">
+            Mohali · 2 Months Training
+          </div>
         </div>
-        <div class="certification-card">
+
+        <div class="certification-card tilt-card">
           <i class="fa-solid fa-certificate"></i>
           <h3>
             Kotlin Android Development
           </h3>
           <p>
-            O7 Services
+            07 Services
           </p>
+          <div class="certification-meta">
+            Jalandhar · 45 Days Training
+          </div>
         </div>
-        <div class="certification-card">
+
+        <div class="certification-card tilt-card">
           <i class="fa-solid fa-certificate"></i>
           <h3>
             Web Development
@@ -1677,22 +2188,31 @@
           <p>
             Bolt IoT
           </p>
+          <div class="certification-meta">
+            Online · 2 Months Training
+          </div>
         </div>
+
       </div>
+
     </section>
 
     <!-- =========================
          ACHIEVEMENTS
     ========================= -->
-    <section id="achievements">
+
+    <section id="achievements" class="reveal">
+
       <div class="section-title">
         <span>Achievements</span>
         <h2>
           Achievements
         </h2>
       </div>
+
       <div class="achievement-grid">
-        <div class="achievement-card">
+
+        <div class="achievement-card tilt-card">
           <i class="fa-solid fa-medal"></i>
           <h3>
             Best NCC Cadet
@@ -1701,7 +2221,8 @@
             Awarded Best NCC Cadet among 200+ cadets.
           </p>
         </div>
-        <div class="achievement-card">
+
+        <div class="achievement-card tilt-card">
           <i class="fa-solid fa-flag"></i>
           <h3>
             National NCC Camp
@@ -1710,7 +2231,8 @@
             Represented college at the National NCC Camp in Hyderabad.
           </p>
         </div>
-        <div class="achievement-card">
+
+        <div class="achievement-card tilt-card">
           <i class="fa-solid fa-users"></i>
           <h3>
             NCC Leadership
@@ -1720,57 +2242,70 @@
             training and events.
           </p>
         </div>
+
       </div>
+
     </section>
 
     <!-- =========================
          CONTACT
     ========================= -->
-    <section id="contact">
+
+    <section id="contact" class="reveal">
+
       <div class="section-title">
         <span>Contact</span>
         <h2>
           Let's Connect
         </h2>
         <p>
-          I am currently looking for my first full-time opportunity as a Flutter Developer.
+          Open to opportunities in Python &amp; AI/ML development, Digital Marketing (Google &amp; Meta Ads), Mobile App Development, and Software Testing.
         </p>
       </div>
+
       <div class="contact-container">
+
         <div class="contact-text">
+
           <p>
-            I am a fresher seeking an entry-level Flutter Developer
-            opportunity where I can contribute to real-world projects,
-            improve my skills and grow with a development team.
+            I am interested in roles where I can contribute through Python automation, AI/ML solutions, performance marketing campaigns, mobile development, or QA testing.
           </p>
+
           <div class="contact-item">
             <i class="fa-solid fa-envelope"></i>
             <span>
               mansisharma61703@gmail.com
             </span>
           </div>
+
           <div class="contact-item">
             <i class="fa-brands fa-linkedin"></i>
             <span>
               linkedin.com/in/mansi-sharma-android
             </span>
           </div>
+
           <div class="contact-item">
             <i class="fa-brands fa-github"></i>
             <span>
               github.com/mansiisharmaa
             </span>
           </div>
+
         </div>
-        <div class="contact-card">
+
+        <div class="contact-card tilt-card">
+
           <h3>
-            Looking for a Fresher Flutter Developer?
+            Looking for a Python (AI/ML) · Digital Marketing · App Developer?
           </h3>
+
           <p>
-            Feel free to contact me regarding entry-level Flutter
-            Developer opportunities.
+            Feel free to reach out regarding Python Development, AI/ML, Google &amp; Meta Ads, Mobile App Development, or QA opportunities.
           </p>
+
           <div class="hero-buttons">
+
             <a
               href="mailto:mansisharma61703@gmail.com"
               class="btn primary-btn"
@@ -1778,24 +2313,32 @@
               <i class="fa-solid fa-envelope"></i>
               Email Me
             </a>
+
             <a
-              href="Mansi.pdf"
+              href="Mansi-CV.pdf"
               download
               class="btn secondary-btn"
             >
               <i class="fa-solid fa-file-pdf"></i>
               Resume
             </a>
+
           </div>
+
         </div>
+
       </div>
+
     </section>
+
   </main>
 
   <!-- =========================
        FOOTER
   ========================= -->
+
   <footer>
+
     <div class="social-links">
       <a
         href="https://github.com/mansiisharmaa"
@@ -1815,26 +2358,258 @@
         <i class="fa-solid fa-envelope"></i>
       </a>
     </div>
+
     <p>
       © 2026 Mansi. All rights reserved.
     </p>
+
   </footer>
 
   <!-- =========================
-       JAVASCRIPT
+       JAVASCRIPT (3D ENGINE & MOTION)
   ========================= -->
+
   <script>
     const menuBtn = document.getElementById("menuBtn");
     const navbar = document.getElementById("navbar");
+
     menuBtn.addEventListener("click", function() {
       navbar.classList.toggle("active");
     });
+
     const navLinks = document.querySelectorAll("nav a");
     navLinks.forEach(function(link) {
       link.addEventListener("click", function() {
         navbar.classList.remove("active");
       });
     });
+
+    const revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(function(section) {
+      revealObserver.observe(section);
+    });
+
+    /* 1. Interactive 3D Tilt & Spotlight on Cards (Mouse + Touch) */
+    document.querySelectorAll(".tilt-card").forEach(function(card) {
+      function applyTilt(clientX, clientY) {
+        const rect = card.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -11;
+        const rotateY = ((x - centerX) / centerX) * 11;
+
+        card.style.setProperty("--mx", x + "px");
+        card.style.setProperty("--my", y + "px");
+        card.style.transform =
+          "perspective(850px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg) translateY(-6px) scale(1.015)";
+      }
+
+      card.addEventListener("mousemove", function(e) {
+        applyTilt(e.clientX, e.clientY);
+      });
+
+      card.addEventListener("touchmove", function(e) {
+        if (e.touches && e.touches[0]) {
+          applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      card.addEventListener("mouseleave", function() {
+        card.style.transform = "";
+        card.style.removeProperty("--mx");
+        card.style.removeProperty("--my");
+      });
+
+      card.addEventListener("touchend", function() {
+        card.style.transform = "";
+      });
+    });
+
+    /* Interactive 3D Phone Mockup Tilt */
+    const phoneContainer = document.getElementById("phoneContainer");
+    const heroPhone = document.getElementById("heroPhone");
+    if (phoneContainer && heroPhone) {
+      phoneContainer.addEventListener("mousemove", function(e) {
+        const rect = phoneContainer.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotY = x * 36;
+        const rotX = -y * 28;
+        heroPhone.style.transform =
+          "rotateY(" + rotY.toFixed(2) + "deg) rotateX(" + rotX.toFixed(2) + "deg) translateY(-8px)";
+      });
+      phoneContainer.addEventListener("mouseleave", function() {
+        heroPhone.style.transform = "";
+      });
+    }
+
+    /* 2. Real-Time 3D Wireframe Polyhedron + Particle Starfield Canvas */
+    (function init3DEngine() {
+      const canvas = document.getElementById("bg-3d-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", function() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      /* 3D Icosahedron Vertices & Edges */
+      const t = (1 + Math.sqrt(5)) / 2;
+      const rawVerts = [
+        [-1,  t,  0], [ 1,  t,  0], [-1, -t,  0], [ 1, -t,  0],
+        [ 0, -1,  t], [ 0,  1,  t], [ 0, -1, -t], [ 0,  1, -t],
+        [ t,  0, -1], [ t,  0,  1], [-t,  0, -1], [-t,  0,  1]
+      ];
+      const edges = [
+        [0,11],[0,5],[0,1],[0,7],[0,10],
+        [1,5],[5,11],[11,10],[10,7],[7,1],
+        [3,9],[3,4],[3,2],[3,6],[3,8],
+        [4,9],[2,4],[6,2],[8,6],[9,8],
+        [1,9],[5,4],[11,2],[10,6],[7,8]
+      ];
+
+      /* 3D Depth Particles */
+      const particleCount = width < 768 ? 55 : 95;
+      const particles = [];
+      const depth = 700;
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: (Math.random() - 0.5) * 1500,
+          y: (Math.random() - 0.5) * 1000,
+          z: Math.random() * depth,
+          vz: -1.1 - Math.random() * 0.9,
+          hue: Math.random() > 0.45 ? "34, 211, 238" : "99, 102, 241"
+        });
+      }
+
+      let angleX = 0;
+      let angleY = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      window.addEventListener("mousemove", function(e) {
+        pointerX = (e.clientX / width - 0.5) * 70;
+        pointerY = (e.clientY / height - 0.5) * 50;
+      });
+
+      function rotate3D(v, ax, ay) {
+        let x = v[0], y = v[1], z = v[2];
+        /* Rotate around X */
+        let cosX = Math.cos(ax), sinX = Math.sin(ax);
+        let y1 = y * cosX - z * sinX;
+        let z1 = y * sinX + z * cosX;
+        /* Rotate around Y */
+        let cosY = Math.cos(ay), sinY = Math.sin(ay);
+        let x2 = x * cosY + z1 * sinY;
+        let z2 = -x * sinY + z1 * cosY;
+        return [x2, y1, z2];
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+        const focal = 450;
+        const cx = width / 2 + pointerX * 0.5;
+        const cy = height / 2 + pointerY * 0.5;
+
+        /* Render 3D Flying Star/Node Field */
+        const projected = [];
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.z += p.vz;
+          if (p.z <= 15) {
+            p.z = depth;
+            p.x = (Math.random() - 0.5) * 1500;
+            p.y = (Math.random() - 0.5) * 1000;
+          }
+          const scale = focal / p.z;
+          const sx = cx + p.x * scale;
+          const sy = cy + p.y * scale;
+          const alpha = Math.min(0.9, (1 - p.z / depth));
+          const r = Math.max(1.0, scale * 2.4);
+
+          projected.push({ sx: sx, sy: sy, alpha: alpha });
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(" + p.hue + ", " + alpha.toFixed(2) + ")";
+          ctx.fill();
+        }
+
+        /* Connect nearby 3D particles */
+        for (let i = 0; i < projected.length; i++) {
+          for (let j = i + 1; j < projected.length; j++) {
+            const dx = projected[i].sx - projected[j].sx;
+            const dy = projected[i].sy - projected[j].sy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 17000) {
+              const lineAlpha = (1 - d2 / 17000) * Math.min(projected[i].alpha, projected[j].alpha) * 0.35;
+              ctx.beginPath();
+              ctx.moveTo(projected[i].sx, projected[i].sy);
+              ctx.lineTo(projected[j].sx, projected[j].sy);
+              ctx.strokeStyle = "rgba(99, 102, 241, " + lineAlpha.toFixed(3) + ")";
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+        }
+
+        /* Render 3D Rotating Wireframe Polyhedron */
+        angleX += 0.006;
+        angleY += 0.009;
+        const polyScale = width < 768 ? 115 : 175;
+        const polyCenterX = width < 768 ? width * 0.5 : width * 0.74;
+        const polyCenterY = width < 768 ? height * 0.38 : height * 0.46;
+
+        const polyPts = rawVerts.map(function(v) {
+          const r = rotate3D(v, angleX, angleY);
+          const zOffset = r[2] + 5.2;
+          const perspective = 4.2 / zOffset;
+          return {
+            x: polyCenterX + r[0] * polyScale * perspective,
+            y: polyCenterY + r[1] * polyScale * perspective,
+            z: r[2]
+          };
+        });
+
+        ctx.lineWidth = 1.35;
+        for (let e = 0; e < edges.length; e++) {
+          const a = polyPts[edges[e][0]];
+          const b = polyPts[edges[e][1]];
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = "rgba(34, 211, 238, 0.28)";
+          ctx.stroke();
+        }
+
+        for (let k = 0; k < polyPts.length; k++) {
+          ctx.beginPath();
+          ctx.arc(polyPts[k].x, polyPts[k].y, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(129, 140, 248, 0.75)";
+          ctx.fill();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      render();
+    })();
   </script>
+
 </body>
 </html>
