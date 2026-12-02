@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fff2d5" />
-  <meta name="description" content="Mansi Sharma — MCA graduate, Python developer and mobile app developer." />
-  <title>Mansi Sharma | Developer Portfolio</title>
+  <meta name="theme-color" content="#ffdf36" />
+  <meta name="description" content="Mansi — MCA graduate, Python developer and mobile app developer." />
+  <title>Mansi | Developer Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cream: #fff6e5;
-      --paper: #fffdf7;
-      --ink: #29231f;
-      --muted: #766b60;
-      --red: #ef3e36;
-      --red-dark: #c92828;
-      --yellow: #ffd447;
-      --blue: #55b8e8;
-      --blue-dark: #278bbf;
-      --green: #83c96b;
-      --pink: #ff8fa3;
-      --line: rgba(54, 43, 31, .12);
-      --shadow: 0 14px 34px rgba(75, 52, 27, .12);
+      --cream: #fff9d9;
+      --paper: #fffef3;
+      --ink: #252525;
+      --muted: #5f6470;
+      --red: #f4c900;
+      --red-dark: #b18c00;
+      --yellow: #ffdf36;
+      --blue: #39bdf2;
+      --blue-dark: #087eae;
+      --green: #8bd450;
+      --pink: #ff9c9c;
+      --line: rgba(37, 37, 37, .13);
+      --shadow: 0 14px 34px rgba(66, 57, 0, .13);
       --radius: 24px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,12 +31,12 @@
     body {
       font-family: 'Nunito', sans-serif; color: var(--ink); background: var(--cream);
       overflow-x: hidden; line-height: 1.65;
-      background-image: radial-gradient(rgba(239,62,54,.08) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(8,126,174,.12) 1px, transparent 1px);
       background-size: 22px 22px;
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
-    .progress { position: fixed; inset: 0 auto auto 0; height: 5px; width: 0; z-index: 2000; background: linear-gradient(90deg,var(--red),var(--yellow),var(--blue)); }
+    .progress { position: fixed; inset: 0 auto auto 0; height: 5px; width: 0; z-index: 2000; background: linear-gradient(90deg,var(--yellow),var(--blue),#8bd450); }
     .blob { position: fixed; z-index: -1; border-radius: 50%; filter: blur(3px); opacity: .24; pointer-events: none; animation: floatBlob 12s ease-in-out infinite alternate; }
     .blob.one { width: 260px; height: 260px; background: var(--yellow); top: 8%; left: -100px; }
     .blob.two { width: 310px; height: 310px; background: var(--pink); top: 46%; right: -140px; animation-delay: -4s; }
@@ -171,7 +171,43 @@
       .reveal { opacity:1; transform:none; }
     }
   </style>
-</head>
+
+  <style>
+    /* Pikachu-inspired electric theme */
+    .nav { border-color:#fff; box-shadow:0 8px 28px rgba(176,143,0,.16); }
+    .logo span, h2 .accent, .hero-title .name { color:#d2a900; }
+    .hero-title .name { text-shadow:3px 3px 0 #8bdcff; }
+    .hello, .btn-primary, .menu-btn { background:#ffdc28; color:#252525; }
+    .btn-secondary, .eyebrow, .nav-links a:hover, .nav-links a.active { background:#8bdcff; }
+    .typing-line { color:#087eae; }
+    .card:before { background:#ffdf36; }
+    .skill-fill { background:linear-gradient(90deg,#ffdf36,#39bdf2); }
+    .timeline:before { background:#39bdf2; }
+    .project-card .project-link { color:#087eae; }
+    .tag { background:#fff1a8; }
+    .pill { background:#e2f7ff; }
+    .pikachu-stage { min-height:440px; isolation:isolate; }
+    .electric-ring { position:absolute; width:355px; height:355px; border:3px dashed rgba(8,126,174,.48); border-radius:50%; animation:ringSpin 24s linear infinite; }
+    .electric-ring:before,.electric-ring:after { content:'⚡'; position:absolute; color:#e0b900; font-size:2.2rem; filter:drop-shadow(0 0 8px rgba(255,220,40,.8)); }
+    .electric-ring:before { top:18px; left:35px; transform:rotate(-18deg); }
+    .electric-ring:after { bottom:22px; right:28px; transform:rotate(18deg); }
+    @keyframes ringSpin { to { transform:rotate(360deg); } }
+    .pikachu-glow { position:absolute; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,#fff18b 0%,#ffdf36 48%,rgba(57,189,242,.14) 72%,transparent 73%); filter:blur(2px); animation:glowPulse 3s ease-in-out infinite; }
+    @keyframes glowPulse { 50% { transform:scale(1.08); opacity:.72; } }
+    .pikachu-image { position:relative; z-index:2; width:min(100%,350px); max-height:390px; object-fit:contain; filter:drop-shadow(0 18px 16px rgba(33,87,110,.2)); animation:pikachuFloat 3.2s ease-in-out infinite; }
+    @keyframes pikachuFloat { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-14px) rotate(2deg); } }
+    .pikachu-caption { background:#ffdf36; color:#252525; }
+    .doodle { color:#d2a900; text-shadow:0 2px 0 #fff; }
+    .card { box-shadow:7px 8px 0 #252525; }
+    .card:hover { box-shadow:10px 12px 0 #39bdf2; }
+    .about-sticker { background:linear-gradient(145deg,#ffdf36,#fff2a8); }
+    .about-sticker .big-emoji { color:#087eae; text-shadow:3px 4px 0 #fff; }
+    .socials a:hover { background:#ffdf36; }
+    footer .heart { color:#d2a900; }
+    @media (max-width:600px) { .pikachu-stage { min-height:340px; } .pikachu-image { max-height:310px; width:min(100%,290px); } .electric-ring { width:275px; height:275px; } .pikachu-glow { width:245px; height:245px; } }
+    @media (prefers-reduced-motion:reduce) { .electric-ring,.pikachu-glow,.pikachu-image { animation:none !important; } }
+  </style>
+ </head>
 <body>
   <div class="progress" id="progress"></div>
   <div class="blob one"></div><div class="blob two"></div><div class="blob three"></div>
@@ -190,7 +226,7 @@
     <section id="home">
       <div class="hero-copy">
         <span class="hello">Hey there! 👋</span>
-        <h1 class="hero-title">I'm <span class="name">Mansi Sharma</span></h1>
+        <h1 class="hero-title">I'm <span class="name">Mansi</span></h1>
         <div class="typing-line"><span id="typedText"></span><span aria-hidden="true">|</span></div>
         <p class="hero-desc">MCA graduate interested in building useful digital products. I work across Python development, mobile app development and digital marketing, and enjoy turning ideas into practical solutions.</p>
         <div class="actions">
@@ -203,24 +239,21 @@
           <a href="mailto:mansisharma61703@gmail.com" aria-label="Email">✉</a>
         </div>
       </div>
-      <div class="mascot-stage" aria-label="Original playful cartoon mascot illustration">
-        <span class="doodle d1">⭐</span><span class="doodle d2">💥</span><span class="doodle d3">🎈</span>
-        <div class="comic-burst"></div>
-        <div class="mascot-card">
-          <div class="mascot-hair"></div><div class="ear left"></div><div class="ear right"></div>
-          <div class="mascot-face"><span class="eye left"></span><span class="eye right"></span><span class="cheek left"></span><span class="cheek right"></span><span class="nose"></span><span class="mouth"></span></div>
-          <div class="shirt"></div>
-        </div>
-        <div class="mascot-caption">Let's build something! ✨</div>
+      <div class="mascot-stage pikachu-stage" aria-label="Pikachu illustration">
+        <span class="doodle d1">⚡</span><span class="doodle d2">✨</span><span class="doodle d3">⚡</span>
+        <div class="electric-ring"></div>
+        <div class="pikachu-glow"></div>
+        <img class="pikachu-image" src="https://img.pokemondb.net/sprites/home/normal/pikachu.png" alt="Pikachu, the electric Pokémon" loading="eager" />
+        <div class="mascot-caption pikachu-caption">Pika Pika! ⚡</div>
       </div>
     </section>
 
     <section id="about">
       <div class="section-heading"><span class="eyebrow">A little about me</span><h2>Who is <span class="accent">Mansi?</span></h2><p class="section-sub">Curious mind, practical builder, and always learning.</p></div>
       <div class="about-grid">
-        <div class="card about-sticker reveal"><div><div class="big-emoji">👩🏻‍💻</div><strong>Code • Create • Improve</strong><p>One project at a time.</p></div></div>
+        <div class="card about-sticker reveal"><div><div class="big-emoji">⚡</div><strong>Code • Create • Improve</strong><p>One project at a time.</p></div></div>
         <div class="card about-copy reveal">
-          <h3>Hi, I'm Mansi Sharma!</h3>
+          <h3>Hi, I'm Mansi!</h3>
           <p>I have completed my MCA from DAV University. My interests include Python development, Flutter/mobile application development, AI/ML fundamentals and digital marketing.</p>
           <p>My experience includes Python-based outreach and ticketing tools at 99 Marketing Services, along with Flutter development training and app work. I like learning by building, debugging and improving real projects.</p>
           <div class="fact-row"><span class="pill">🎓 MCA Graduate</span><span class="pill">📱 Mobile Development</span><span class="pill">🐍 Python</span><span class="pill">📣 Digital Marketing</span><span class="pill">🧩 Problem Solving</span></div>
@@ -319,7 +352,7 @@
       </div>
     </section>
   </main>
-  <footer>Made with <span class="heart">♥</span> and a little cartoon energy by Mansi Sharma · <span id="year"></span></footer>
+  <footer>Made with <span class="heart">♥</span> and a little cartoon energy by Mansi · <span id="year"></span></footer>
 
   <script>
     // Mobile navigation
