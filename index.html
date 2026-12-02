@@ -17,7 +17,7 @@
     content="Mansi Sharma, Python Developer, AI ML, OpenCV, Google Ads, Meta Ads, Digital Marketing, Flutter Developer, Android Developer, MCA, Software Testing"
   >
 
-  <meta name="author" content="Mansi">
+  <meta name="author" content="Mansi Sharma">
 
   <title>Mansi Sharma | Python (AI/ML) · Digital Marketing · Mobile Developer</title>
 
@@ -38,14 +38,15 @@
   <style>
 
     :root {
-      --bg: #040711;
-      --surface: #0b1224;
-      --surface-soft: #141f3d;
+      --bg: #060913;
+      --surface: #0d1324;
+      --surface-soft: #16203a;
       --ink: #f8fafc;
       --muted: #94a3b8;
-      --accent: #22d3ee;
-      --accent-indigo: #6366f1;
-      --accent-violet: #a855f7;
+      --c-cyan: #06b6d4;
+      --c-amber: #f59e0b;
+      --c-coral: #fb7185;
+      --c-violet: #8b5cf6;
       --line: rgba(148, 163, 184, 0.16);
     }
 
@@ -59,6 +60,8 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 88px;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body {
@@ -66,7 +69,8 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     a {
@@ -90,6 +94,8 @@
     .bg-3d-atmosphere {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
@@ -98,13 +104,13 @@
 
     .bg-3d-grid {
       position: absolute;
-      left: -30%;
-      right: -30%;
-      bottom: -15%;
-      height: 60vh;
+      left: -15%;
+      right: -15%;
+      bottom: -14%;
+      height: 56vh;
       background-image:
-        linear-gradient(to right, rgba(99, 102, 241, 0.22) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(34, 211, 238, 0.18) 1px, transparent 1px);
+        linear-gradient(to right, rgba(6, 182, 212, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 158, 11, 0.14) 1px, transparent 1px);
       background-size: 54px 54px;
       transform: rotateX(70deg);
       transform-origin: bottom center;
@@ -116,34 +122,34 @@
     .bg-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.55;
+      filter: blur(88px);
+      opacity: 0.52;
       animation: orbDrift 14s ease-in-out infinite alternate;
     }
 
     .bg-orb-1 {
-      width: 460px;
-      height: 460px;
-      top: -100px;
-      right: -70px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.5), transparent 70%);
+      width: 380px;
+      height: 380px;
+      top: -80px;
+      right: -60px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.45), transparent 72%);
     }
 
     .bg-orb-2 {
-      width: 420px;
-      height: 420px;
-      bottom: 6%;
-      left: -100px;
-      background: radial-gradient(circle, rgba(34, 211, 238, 0.4), transparent 70%);
+      width: 360px;
+      height: 360px;
+      bottom: 8%;
+      left: -80px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.36), transparent 72%);
       animation-delay: -5s;
     }
 
     .bg-orb-3 {
-      width: 360px;
-      height: 360px;
-      top: 42%;
-      right: 10%;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent 70%);
+      width: 340px;
+      height: 340px;
+      top: 44%;
+      right: 14%;
+      background: radial-gradient(circle, rgba(251, 113, 133, 0.28), rgba(139, 92, 246, 0.2) 50%, transparent 75%);
       animation-delay: -9s;
     }
 
@@ -158,7 +164,7 @@
       width: 100%;
       height: 72px;
       z-index: 1000;
-      background: rgba(4, 7, 17, 0.8);
+      background: rgba(6, 9, 19, 0.82);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
       display: flex;
@@ -181,30 +187,30 @@
       align-items: center;
       justify-content: center;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(34, 211, 238, 0.18));
-      border: 1px solid rgba(34, 211, 238, 0.55);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.24), rgba(139, 92, 246, 0.22));
+      border: 1px solid rgba(245, 158, 11, 0.55);
       color: #f8fafc;
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.5px;
-      box-shadow: 0 6px 22px rgba(99, 102, 241, 0.3);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.22);
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .logo-mark span {
-      color: var(--accent);
+      color: var(--c-amber);
       margin-left: 1px;
     }
 
     .logo:hover .logo-mark {
       transform: translateY(-2px) rotateY(15deg) scale(1.05);
-      border-color: var(--accent);
-      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.38);
+      border-color: var(--c-cyan);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.32);
     }
 
     nav {
       display: flex;
-      gap: 24px;
+      gap: 22px;
     }
 
     nav a {
@@ -215,7 +221,7 @@
     }
 
     nav a:hover {
-      color: var(--accent);
+      color: var(--c-cyan);
     }
 
     .menu-btn {
@@ -231,6 +237,7 @@
 
     section {
       max-width: 1300px;
+      width: 100%;
       margin: auto;
       padding: 100px 8%;
       scroll-margin-top: 70px;
@@ -247,7 +254,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 70px;
+      gap: 60px;
       padding-top: 130px;
       position: relative;
       perspective: 1400px;
@@ -255,36 +262,40 @@
 
     .hero-content {
       max-width: 680px;
+      width: 100%;
       position: relative;
       z-index: 2;
       animation: hero3DEntrance 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
     .small-title {
-      color: var(--accent);
+      background: linear-gradient(90deg, var(--c-cyan), var(--c-amber), var(--c-coral));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 2.5px;
-      margin-bottom: 15px;
+      letter-spacing: 2.2px;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
       font-family: "Poppins", sans-serif;
-      font-size: clamp(46px, 7vw, 78px);
+      font-size: clamp(44px, 7vw, 76px);
       line-height: 1.05;
-      margin-bottom: 15px;
+      margin-bottom: 14px;
       color: var(--ink);
       text-shadow:
-        0 4px 0 rgba(99, 102, 241, 0.45),
-        0 16px 40px rgba(34, 211, 238, 0.25);
+        0 4px 0 rgba(139, 92, 246, 0.42),
+        0 16px 40px rgba(6, 182, 212, 0.24);
     }
 
     .hero h1 span {
-      color: var(--accent);
+      color: var(--c-amber);
     }
 
     .hero h2 {
-      font-size: 23px;
+      font-size: 22px;
       color: #cbd5e1;
       margin-bottom: 20px;
     }
@@ -298,19 +309,19 @@
 
     .fresher-badge {
       display: inline-block;
-      background: rgba(99, 102, 241, 0.18);
-      border: 1px solid rgba(129, 140, 248, 0.45);
-      color: #c7d2fe;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(139, 92, 246, 0.16));
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fef3c7;
       padding: 8px 14px;
       border-radius: 20px;
       font-size: 12px;
       margin-bottom: 20px;
       backdrop-filter: blur(10px);
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.24);
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.18);
     }
 
     .fresher-badge i {
-      color: var(--accent);
+      color: var(--c-amber);
       margin-right: 6px;
     }
 
@@ -332,26 +343,26 @@
     }
 
     .primary-btn {
-      background: linear-gradient(135deg, var(--accent-indigo), #0891b2);
+      background: linear-gradient(135deg, var(--c-cyan), var(--c-violet));
       color: #ffffff;
-      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.34);
     }
 
     .primary-btn:hover {
       transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 16px 36px rgba(34, 211, 238, 0.42);
+      box-shadow: 0 16px 36px rgba(245, 158, 11, 0.34);
     }
 
     .secondary-btn {
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      border: 1px solid rgba(148, 163, 184, 0.28);
       color: var(--ink);
-      background: rgba(11, 18, 36, 0.78);
+      background: rgba(13, 19, 36, 0.78);
       backdrop-filter: blur(10px);
     }
 
     .secondary-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--c-amber);
+      color: var(--c-amber);
       transform: translateY(-4px);
     }
 
@@ -360,8 +371,8 @@
     ========================= */
 
     .phone-container {
-      width: 340px;
-      min-width: 340px;
+      width: 320px;
+      max-width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -372,11 +383,12 @@
 
     .phone-orbit-ring {
       position: absolute;
-      width: 340px;
-      height: 340px;
+      width: 310px;
+      height: 310px;
+      max-width: 92vw;
       border-radius: 50%;
-      border: 1.5px solid rgba(34, 211, 238, 0.32);
-      box-shadow: 0 0 36px rgba(99, 102, 241, 0.22);
+      border: 1.5px solid rgba(6, 182, 212, 0.34);
+      box-shadow: 0 0 36px rgba(245, 158, 11, 0.2);
       transform-style: preserve-3d;
       animation: gyroSpin3D 14s linear infinite;
       pointer-events: none;
@@ -385,24 +397,24 @@
     .phone-orbit-ring::before {
       content: "";
       position: absolute;
-      inset: 22px;
+      inset: 20px;
       border-radius: 50%;
-      border: 1.5px dashed rgba(168, 85, 247, 0.36);
+      border: 1.5px dashed rgba(251, 113, 133, 0.38);
       transform: rotateX(65deg);
     }
 
     .phone {
       width: 260px;
       height: 520px;
-      background: #03060d;
+      background: #04060e;
       border: 7px solid #1e293b;
       border-radius: 38px;
       padding: 8px;
       transform-style: preserve-3d;
       animation: phoneMotion3D 7s ease-in-out infinite;
       box-shadow:
-        24px 34px 72px rgba(0, 0, 0, 0.85),
-        0 0 50px rgba(99, 102, 241, 0.32);
+        18px 28px 66px rgba(0, 0, 0, 0.85),
+        0 0 46px rgba(139, 92, 246, 0.28);
       transition: box-shadow 0.3s ease;
       position: relative;
     }
@@ -438,7 +450,7 @@
       width: 100%;
       border-radius: 29px;
       overflow: hidden;
-      background: #091020;
+      background: #0a1020;
       color: #f8fafc;
       position: relative;
     }
@@ -450,7 +462,7 @@
       transform: translateX(-50%);
       width: 105px;
       height: 25px;
-      background: #03060d;
+      background: #04060e;
       border-radius: 0 0 18px 18px;
       z-index: 5;
     }
@@ -486,14 +498,14 @@
     }
 
     .phone-header i {
-      color: var(--accent);
+      color: var(--c-amber);
     }
 
     .phone-profile {
       margin: 10px 15px;
       padding: 18px 12px;
-      background: linear-gradient(145deg, rgba(99, 102, 241, 0.26), rgba(11, 18, 36, 0.96));
-      border: 1px solid rgba(129, 140, 248, 0.35);
+      background: linear-gradient(145deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.18), rgba(13, 19, 36, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.34);
       border-radius: 18px;
       text-align: center;
     }
@@ -504,14 +516,14 @@
       margin: auto;
       margin-bottom: 10px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #22d3ee);
+      background: linear-gradient(135deg, var(--c-cyan), var(--c-amber), var(--c-coral));
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
       font-weight: 800;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.42);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.32);
     }
 
     .phone-profile h4 {
@@ -529,8 +541,8 @@
       display: inline-block;
       padding: 5px 10px;
       border-radius: 12px;
-      background: rgba(34, 211, 238, 0.18);
-      color: var(--accent);
+      background: rgba(6, 182, 212, 0.18);
+      color: var(--c-cyan);
       font-size: 9px;
       font-weight: 600;
     }
@@ -551,7 +563,7 @@
     }
 
     .phone-skill {
-      background: #141f3d;
+      background: #16203a;
       border: 1px solid rgba(148, 163, 184, 0.22);
       color: #cbd5e1;
       padding: 4px 7px;
@@ -561,7 +573,7 @@
 
     .phone-project {
       margin-top: 10px;
-      background: #101930;
+      background: #111a30;
       border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 12px;
       padding: 10px;
@@ -597,7 +609,7 @@
     }
 
     .phone-bottom .active {
-      color: var(--accent);
+      color: var(--c-amber);
     }
 
     /* =========================
@@ -609,7 +621,7 @@
     }
 
     .section-title span {
-      color: var(--accent);
+      color: var(--c-cyan);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -630,7 +642,7 @@
     }
 
     /* =========================
-       3D PERSPECTIVE & TILT CARDS
+       MULTI-LAYER 3D TILT CARDS
     ========================= */
 
     .info-box,
@@ -645,11 +657,11 @@
       --my: 50%;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(155deg, rgba(20, 31, 61, 0.72), rgba(9, 14, 28, 0.94));
+      background: linear-gradient(155deg, rgba(22, 32, 58, 0.72), rgba(10, 15, 30, 0.95));
       backdrop-filter: blur(14px);
       border: 1px solid var(--line);
       box-shadow:
-        0 18px 42px rgba(2, 5, 15, 0.7),
+        0 18px 42px rgba(2, 5, 15, 0.65),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transform-style: preserve-3d;
       will-change: transform;
@@ -669,8 +681,8 @@
       inset: 0;
       background: radial-gradient(
         400px circle at var(--mx) var(--my),
-        rgba(34, 211, 238, 0.22),
-        rgba(99, 102, 241, 0.1) 45%,
+        rgba(6, 182, 212, 0.2),
+        rgba(245, 158, 11, 0.1) 48%,
         transparent 75%
       );
       opacity: 0;
@@ -705,17 +717,17 @@
 
     .tilt-card:hover .project-icon,
     .tilt-card:hover i {
-      transform: translateZ(30px) scale(1.06);
+      transform: translateZ(28px) scale(1.06);
     }
 
     .tilt-card:hover h3,
     .tilt-card:hover h4 {
-      transform: translateZ(20px);
+      transform: translateZ(18px);
     }
 
     .tilt-card:hover .skill-list,
     .tilt-card:hover .tech {
-      transform: translateZ(16px);
+      transform: translateZ(14px);
     }
 
     .info-box:hover,
@@ -725,11 +737,17 @@
     .project-card:hover,
     .achievement-card:hover,
     .experience-card:hover {
-      border-color: rgba(34, 211, 238, 0.55);
+      border-color: rgba(6, 182, 212, 0.5);
       box-shadow:
-        0 28px 56px rgba(2, 5, 15, 0.85),
-        0 0 36px rgba(99, 102, 241, 0.26);
+        0 28px 56px rgba(2, 5, 15, 0.82),
+        0 0 34px rgba(139, 92, 246, 0.2);
     }
+
+    /* Multi-color accents per card */
+    .accent-cyan { color: var(--c-cyan) !important; }
+    .accent-amber { color: var(--c-amber) !important; }
+    .accent-coral { color: var(--c-coral) !important; }
+    .accent-violet { color: var(--c-violet) !important; }
 
     /* =========================
        ABOUT
@@ -759,7 +777,6 @@
     }
 
     .info-box i {
-      color: var(--accent);
       font-size: 20px;
       margin-bottom: 10px;
       display: inline-block;
@@ -797,7 +814,6 @@
     }
 
     .skill-card h3 i {
-      color: var(--accent);
       margin-right: 8px;
     }
 
@@ -819,7 +835,7 @@
 
     .skill:hover {
       transform: translateY(-2px);
-      border-color: rgba(34, 211, 238, 0.5);
+      border-color: rgba(245, 158, 11, 0.5);
       color: var(--ink);
     }
 
@@ -828,7 +844,7 @@
     ========================= */
 
     .timeline {
-      border-left: 2px solid rgba(99, 102, 241, 0.45);
+      border-left: 2px solid rgba(6, 182, 212, 0.45);
       padding-left: 30px;
     }
 
@@ -843,8 +859,8 @@
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.22);
+      background: var(--c-amber);
+      box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.22);
       left: -37px;
       top: 8px;
     }
@@ -861,7 +877,7 @@
     }
 
     .timeline-item h4 {
-      color: var(--accent);
+      color: var(--c-cyan);
       font-size: 14px;
       margin: 3px 0;
     }
@@ -883,7 +899,7 @@
     }
 
     .experience-card {
-      border-left: 4px solid var(--accent-indigo);
+      border-left: 4px solid var(--c-amber);
       border-radius: 16px;
       padding: 28px;
     }
@@ -897,7 +913,7 @@
 
     .experience-type {
       display: inline-block;
-      color: var(--accent);
+      color: var(--c-amber);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 1.8px;
@@ -953,7 +969,7 @@
     }
 
     .company {
-      color: var(--accent);
+      color: var(--c-cyan);
       font-size: 14px;
       margin-top: 3px;
     }
@@ -991,7 +1007,6 @@
     }
 
     .certification-card i {
-      color: var(--accent);
       font-size: 24px;
       margin-bottom: 12px;
       display: inline-block;
@@ -1036,11 +1051,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.26), rgba(34, 211, 238, 0.18));
-      border: 1px solid rgba(34, 211, 238, 0.32);
-      color: var(--accent);
+      background: rgba(22, 32, 58, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 12px;
       margin-bottom: 15px;
+      font-size: 18px;
     }
 
     .project-card h3 {
@@ -1070,13 +1085,13 @@
     }
 
     .project-link {
-      color: var(--accent);
+      color: var(--c-amber);
       font-size: 13px;
       font-weight: 600;
     }
 
     .project-link:hover {
-      color: #67e8f9;
+      color: var(--c-cyan);
     }
 
     /* =========================
@@ -1096,7 +1111,6 @@
     }
 
     .achievement-card i {
-      color: #818cf8;
       font-size: 25px;
       margin-bottom: 12px;
       display: inline-block;
@@ -1141,10 +1155,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(99, 102, 241, 0.2);
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      background: rgba(22, 32, 58, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: 10px;
-      color: var(--accent);
     }
 
     .contact-item span {
@@ -1196,7 +1209,7 @@
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--line);
-      color: var(--accent);
+      color: var(--c-cyan);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1204,8 +1217,9 @@
     }
 
     .social-links a:hover {
-      background: rgba(34, 211, 238, 0.16);
-      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--c-amber);
+      color: var(--c-amber);
       transform: translateY(-3px);
     }
 
@@ -1215,9 +1229,9 @@
 
     .reveal {
       opacity: 0;
-      transform: perspective(1000px) rotateX(14deg) translateY(42px) scale(0.96);
+      transform: perspective(1000px) rotateX(12deg) translateY(36px) scale(0.97);
       transform-origin: top center;
-      transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: opacity 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .reveal.visible {
@@ -1228,7 +1242,7 @@
     @keyframes hero3DEntrance {
       from {
         opacity: 0;
-        transform: perspective(1000px) rotateX(12deg) translateY(36px);
+        transform: perspective(1000px) rotateX(10deg) translateY(30px);
       }
       to {
         opacity: 1;
@@ -1238,10 +1252,10 @@
 
     @keyframes phoneMotion3D {
       0%, 100% {
-        transform: rotateY(-16deg) rotateX(7deg) rotateZ(-1.5deg) translateY(0px);
+        transform: rotateY(-14deg) rotateX(6deg) rotateZ(-1deg) translateY(0px);
       }
       50% {
-        transform: rotateY(14deg) rotateX(-5deg) rotateZ(1.5deg) translateY(-18px);
+        transform: rotateY(12deg) rotateX(-4deg) rotateZ(1deg) translateY(-16px);
       }
     }
 
@@ -1268,7 +1282,7 @@
         transform: translate3d(0, 0, 0) scale(1);
       }
       100% {
-        transform: translate3d(42px, -34px, 0) scale(1.12);
+        transform: translate3d(28px, -24px, 0) scale(1.08);
       }
     }
 
@@ -1304,6 +1318,7 @@
         align-items: center;
         justify-content: center;
         text-align: center;
+        gap: 44px;
       }
 
       .hero-content {
@@ -1314,6 +1329,7 @@
 
       .phone-container {
         width: 100%;
+        min-width: 0;
       }
 
       .about-container,
@@ -1341,11 +1357,11 @@
       }
 
       .hero h1 {
-        font-size: 48px;
+        font-size: 44px;
       }
 
       .hero h2 {
-        font-size: 20px;
+        font-size: 19px;
       }
 
       .hero p {
@@ -1353,7 +1369,7 @@
       }
 
       .section-title h2 {
-        font-size: 30px;
+        font-size: 28px;
       }
 
       .about-info {
@@ -1371,13 +1387,13 @@
       }
 
       .phone {
-        width: 240px;
-        height: 480px;
+        width: 236px;
+        height: 472px;
       }
 
       .phone-orbit-ring {
-        width: 290px;
-        height: 290px;
+        width: 265px;
+        height: 265px;
       }
 
     }
@@ -1447,7 +1463,7 @@
         </div>
 
         <h1>
-          Mansi
+          Mansi<span>.</span>
         </h1>
 
         <h2>
@@ -1477,6 +1493,7 @@
           <a
             href="https://github.com/mansiisharmaa"
             target="_blank"
+            rel="noopener noreferrer"
             class="btn secondary-btn"
           >
             <i class="fa-brands fa-github"></i>
@@ -1486,6 +1503,7 @@
           <a
             href="https://www.linkedin.com/in/mansi-sharma-android/"
             target="_blank"
+            rel="noopener noreferrer"
             class="btn secondary-btn"
           >
             <i class="fa-brands fa-linkedin"></i>
@@ -1657,7 +1675,7 @@
         <div class="about-info">
 
           <div class="info-box tilt-card">
-            <i class="fa-brands fa-python"></i>
+            <i class="fa-brands fa-python accent-cyan"></i>
             <h4>
               Python &amp; AI/ML
             </h4>
@@ -1667,7 +1685,7 @@
           </div>
 
           <div class="info-box tilt-card">
-            <i class="fa-solid fa-bullhorn"></i>
+            <i class="fa-solid fa-bullhorn accent-amber"></i>
             <h4>
               Digital Marketing
             </h4>
@@ -1677,7 +1695,7 @@
           </div>
 
           <div class="info-box tilt-card">
-            <i class="fa-solid fa-mobile-screen"></i>
+            <i class="fa-solid fa-mobile-screen accent-coral"></i>
             <h4>
               App Development
             </h4>
@@ -1687,7 +1705,7 @@
           </div>
 
           <div class="info-box tilt-card">
-            <i class="fa-solid fa-graduation-cap"></i>
+            <i class="fa-solid fa-graduation-cap accent-violet"></i>
             <h4>
               Education
             </h4>
@@ -1722,7 +1740,7 @@
 
         <div class="skill-card tilt-card">
           <h3>
-            <i class="fa-brands fa-python"></i>
+            <i class="fa-brands fa-python accent-cyan"></i>
             Python &amp; AI / ML
           </h3>
           <div class="skill-list">
@@ -1738,7 +1756,7 @@
 
         <div class="skill-card tilt-card">
           <h3>
-            <i class="fa-solid fa-bullhorn"></i>
+            <i class="fa-solid fa-bullhorn accent-amber"></i>
             Digital Marketing &amp; Paid Ads
           </h3>
           <div class="skill-list">
@@ -1753,7 +1771,7 @@
 
         <div class="skill-card tilt-card">
           <h3>
-            <i class="fa-solid fa-mobile-screen"></i>
+            <i class="fa-solid fa-mobile-screen accent-coral"></i>
             Mobile &amp; App Development
           </h3>
           <div class="skill-list">
@@ -1769,7 +1787,7 @@
 
         <div class="skill-card tilt-card">
           <h3>
-            <i class="fa-solid fa-database"></i>
+            <i class="fa-solid fa-database accent-violet"></i>
             Backend &amp; Database
           </h3>
           <div class="skill-list">
@@ -1785,7 +1803,7 @@
 
         <div class="skill-card tilt-card">
           <h3>
-            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <i class="fa-solid fa-screwdriver-wrench accent-amber"></i>
             Tools &amp; Architecture
           </h3>
           <div class="skill-list">
@@ -1800,7 +1818,7 @@
 
         <div class="skill-card tilt-card">
           <h3>
-            <i class="fa-solid fa-vial"></i>
+            <i class="fa-solid fa-vial accent-cyan"></i>
             Software Testing
           </h3>
           <div class="skill-list">
@@ -1990,7 +2008,7 @@
 
         <!-- Human Detection -->
         <div class="project-card tilt-card">
-          <div class="project-icon">
+          <div class="project-icon accent-cyan">
             <i class="fa-solid fa-brain"></i>
           </div>
           <h3>
@@ -2019,7 +2037,7 @@
 
         <!-- Connect Call -->
         <div class="project-card tilt-card">
-          <div class="project-icon">
+          <div class="project-icon accent-amber">
             <i class="fa-solid fa-video"></i>
           </div>
           <h3>Connect Call</h3>
@@ -2039,7 +2057,7 @@
 
         <!-- DealConnect -->
         <div class="project-card tilt-card">
-          <div class="project-icon">
+          <div class="project-icon accent-coral">
             <i class="fa-solid fa-handshake"></i>
           </div>
           <h3>
@@ -2068,7 +2086,7 @@
 
         <!-- Medical Store -->
         <div class="project-card tilt-card">
-          <div class="project-icon">
+          <div class="project-icon accent-violet">
             <i class="fa-solid fa-pills"></i>
           </div>
           <h3>
@@ -2096,7 +2114,7 @@
 
         <!-- CandleRush -->
         <div class="project-card tilt-card">
-          <div class="project-icon">
+          <div class="project-icon accent-amber">
             <i class="fa-solid fa-mobile-screen-button"></i>
           </div>
           <h3>
@@ -2142,7 +2160,7 @@
       <div class="certification-grid">
 
         <div class="certification-card tilt-card">
-          <i class="fa-solid fa-certificate"></i>
+          <i class="fa-solid fa-certificate accent-cyan"></i>
           <h3>
             Flutter Developer
           </h3>
@@ -2155,7 +2173,7 @@
         </div>
 
         <div class="certification-card tilt-card">
-          <i class="fa-solid fa-certificate"></i>
+          <i class="fa-solid fa-certificate accent-amber"></i>
           <h3>
             Mobile Developer with Flutter
           </h3>
@@ -2168,7 +2186,7 @@
         </div>
 
         <div class="certification-card tilt-card">
-          <i class="fa-solid fa-certificate"></i>
+          <i class="fa-solid fa-certificate accent-coral"></i>
           <h3>
             Kotlin Android Development
           </h3>
@@ -2181,7 +2199,7 @@
         </div>
 
         <div class="certification-card tilt-card">
-          <i class="fa-solid fa-certificate"></i>
+          <i class="fa-solid fa-certificate accent-violet"></i>
           <h3>
             Web Development
           </h3>
@@ -2213,7 +2231,7 @@
       <div class="achievement-grid">
 
         <div class="achievement-card tilt-card">
-          <i class="fa-solid fa-medal"></i>
+          <i class="fa-solid fa-medal accent-amber"></i>
           <h3>
             Best NCC Cadet
           </h3>
@@ -2223,7 +2241,7 @@
         </div>
 
         <div class="achievement-card tilt-card">
-          <i class="fa-solid fa-flag"></i>
+          <i class="fa-solid fa-flag accent-cyan"></i>
           <h3>
             National NCC Camp
           </h3>
@@ -2233,7 +2251,7 @@
         </div>
 
         <div class="achievement-card tilt-card">
-          <i class="fa-solid fa-users"></i>
+          <i class="fa-solid fa-users accent-coral"></i>
           <h3>
             NCC Leadership
           </h3>
@@ -2272,21 +2290,21 @@
           </p>
 
           <div class="contact-item">
-            <i class="fa-solid fa-envelope"></i>
+            <i class="fa-solid fa-envelope accent-cyan"></i>
             <span>
               mansisharma61703@gmail.com
             </span>
           </div>
 
           <div class="contact-item">
-            <i class="fa-brands fa-linkedin"></i>
+            <i class="fa-brands fa-linkedin accent-amber"></i>
             <span>
               linkedin.com/in/mansi-sharma-android
             </span>
           </div>
 
           <div class="contact-item">
-            <i class="fa-brands fa-github"></i>
+            <i class="fa-brands fa-github accent-coral"></i>
             <span>
               github.com/mansiisharmaa
             </span>
@@ -2297,11 +2315,11 @@
         <div class="contact-card tilt-card">
 
           <h3>
-            Looking for a Python (AI/ML) · Digital Marketing · App Developer?
+            Get in Touch
           </h3>
 
           <p>
-            Feel free to reach out regarding Python Development, AI/ML, Google &amp; Meta Ads, Mobile App Development, or QA opportunities.
+            Reach out directly via email or download my resume for Python, AI/ML, Google &amp; Meta Ads, or mobile development opportunities.
           </p>
 
           <div class="hero-buttons">
@@ -2343,24 +2361,29 @@
       <a
         href="https://github.com/mansiisharmaa"
         target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
       >
         <i class="fa-brands fa-github"></i>
       </a>
       <a
         href="https://www.linkedin.com/in/mansi-sharma-android/"
         target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
       >
         <i class="fa-brands fa-linkedin-in"></i>
       </a>
       <a
         href="mailto:mansisharma61703@gmail.com"
+        aria-label="Email"
       >
         <i class="fa-solid fa-envelope"></i>
       </a>
     </div>
 
     <p>
-      © 2026 Mansi. All rights reserved.
+      © 2026 Mansi Sharma. All rights reserved.
     </p>
 
   </footer>
@@ -2406,8 +2429,8 @@
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
 
-        const rotateX = ((y - centerY) / centerY) * -11;
-        const rotateY = ((x - centerX) / centerX) * 11;
+        const rotateX = ((y - centerY) / centerY) * -10;
+        const rotateY = ((x - centerX) / centerX) * 10;
 
         card.style.setProperty("--mx", x + "px");
         card.style.setProperty("--my", y + "px");
@@ -2444,8 +2467,8 @@
         const rect = phoneContainer.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotY = x * 36;
-        const rotX = -y * 28;
+        const rotY = x * 32;
+        const rotX = -y * 24;
         heroPhone.style.transform =
           "rotateY(" + rotY.toFixed(2) + "deg) rotateX(" + rotX.toFixed(2) + "deg) translateY(-8px)";
       });
@@ -2454,7 +2477,7 @@
       });
     }
 
-    /* 2. Real-Time 3D Wireframe Polyhedron + Particle Starfield Canvas */
+    /* 2. Real-Time 3D Wireframe Polyhedron + Multi-Color Particle Field */
     (function init3DEngine() {
       const canvas = document.getElementById("bg-3d-canvas");
       if (!canvas) return;
@@ -2467,7 +2490,6 @@
         height = canvas.height = window.innerHeight;
       });
 
-      /* 3D Icosahedron Vertices & Edges */
       const t = (1 + Math.sqrt(5)) / 2;
       const rawVerts = [
         [-1,  t,  0], [ 1,  t,  0], [-1, -t,  0], [ 1, -t,  0],
@@ -2482,18 +2504,18 @@
         [1,9],[5,4],[11,2],[10,6],[7,8]
       ];
 
-      /* 3D Depth Particles */
-      const particleCount = width < 768 ? 55 : 95;
+      const palette = ["6, 182, 212", "245, 158, 11", "251, 113, 133", "139, 92, 246"];
+      const particleCount = width < 768 ? 48 : 88;
       const particles = [];
-      const depth = 700;
+      const depth = 680;
 
       for (let i = 0; i < particleCount; i++) {
         particles.push({
-          x: (Math.random() - 0.5) * 1500,
-          y: (Math.random() - 0.5) * 1000,
+          x: (Math.random() - 0.5) * 1400,
+          y: (Math.random() - 0.5) * 950,
           z: Math.random() * depth,
-          vz: -1.1 - Math.random() * 0.9,
-          hue: Math.random() > 0.45 ? "34, 211, 238" : "99, 102, 241"
+          vz: -1.0 - Math.random() * 0.8,
+          hue: palette[i % palette.length]
         });
       }
 
@@ -2503,17 +2525,15 @@
       let pointerY = 0;
 
       window.addEventListener("mousemove", function(e) {
-        pointerX = (e.clientX / width - 0.5) * 70;
-        pointerY = (e.clientY / height - 0.5) * 50;
+        pointerX = (e.clientX / width - 0.5) * 60;
+        pointerY = (e.clientY / height - 0.5) * 44;
       });
 
       function rotate3D(v, ax, ay) {
         let x = v[0], y = v[1], z = v[2];
-        /* Rotate around X */
         let cosX = Math.cos(ax), sinX = Math.sin(ax);
         let y1 = y * cosX - z * sinX;
         let z1 = y * sinX + z * cosX;
-        /* Rotate around Y */
         let cosY = Math.cos(ay), sinY = Math.sin(ay);
         let x2 = x * cosY + z1 * sinY;
         let z2 = -x * sinY + z1 * cosY;
@@ -2523,26 +2543,25 @@
       function render() {
         ctx.clearRect(0, 0, width, height);
         const focal = 450;
-        const cx = width / 2 + pointerX * 0.5;
-        const cy = height / 2 + pointerY * 0.5;
+        const cx = width / 2 + pointerX * 0.45;
+        const cy = height / 2 + pointerY * 0.45;
 
-        /* Render 3D Flying Star/Node Field */
         const projected = [];
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           p.z += p.vz;
           if (p.z <= 15) {
             p.z = depth;
-            p.x = (Math.random() - 0.5) * 1500;
-            p.y = (Math.random() - 0.5) * 1000;
+            p.x = (Math.random() - 0.5) * 1400;
+            p.y = (Math.random() - 0.5) * 950;
           }
           const scale = focal / p.z;
           const sx = cx + p.x * scale;
           const sy = cy + p.y * scale;
-          const alpha = Math.min(0.9, (1 - p.z / depth));
-          const r = Math.max(1.0, scale * 2.4);
+          const alpha = Math.min(0.88, (1 - p.z / depth));
+          const r = Math.max(1.0, scale * 2.2);
 
-          projected.push({ sx: sx, sy: sy, alpha: alpha });
+          projected.push({ sx: sx, sy: sy, alpha: alpha, hue: p.hue });
 
           ctx.beginPath();
           ctx.arc(sx, sy, r, 0, Math.PI * 2);
@@ -2550,30 +2569,28 @@
           ctx.fill();
         }
 
-        /* Connect nearby 3D particles */
         for (let i = 0; i < projected.length; i++) {
           for (let j = i + 1; j < projected.length; j++) {
             const dx = projected[i].sx - projected[j].sx;
             const dy = projected[i].sy - projected[j].sy;
             const d2 = dx * dx + dy * dy;
-            if (d2 < 17000) {
-              const lineAlpha = (1 - d2 / 17000) * Math.min(projected[i].alpha, projected[j].alpha) * 0.35;
+            if (d2 < 16000) {
+              const lineAlpha = (1 - d2 / 16000) * Math.min(projected[i].alpha, projected[j].alpha) * 0.32;
               ctx.beginPath();
               ctx.moveTo(projected[i].sx, projected[i].sy);
               ctx.lineTo(projected[j].sx, projected[j].sy);
-              ctx.strokeStyle = "rgba(99, 102, 241, " + lineAlpha.toFixed(3) + ")";
-              ctx.lineWidth = 0.9;
+              ctx.strokeStyle = "rgba(" + projected[i].hue + ", " + lineAlpha.toFixed(3) + ")";
+              ctx.lineWidth = 0.85;
               ctx.stroke();
             }
           }
         }
 
-        /* Render 3D Rotating Wireframe Polyhedron */
         angleX += 0.006;
         angleY += 0.009;
-        const polyScale = width < 768 ? 115 : 175;
+        const polyScale = width < 768 ? 105 : 165;
         const polyCenterX = width < 768 ? width * 0.5 : width * 0.74;
-        const polyCenterY = width < 768 ? height * 0.38 : height * 0.46;
+        const polyCenterY = width < 768 ? height * 0.36 : height * 0.46;
 
         const polyPts = rawVerts.map(function(v) {
           const r = rotate3D(v, angleX, angleY);
@@ -2586,21 +2603,21 @@
           };
         });
 
-        ctx.lineWidth = 1.35;
+        ctx.lineWidth = 1.3;
         for (let e = 0; e < edges.length; e++) {
           const a = polyPts[edges[e][0]];
           const b = polyPts[edges[e][1]];
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = "rgba(34, 211, 238, 0.28)";
+          ctx.strokeStyle = e % 2 === 0 ? "rgba(6, 182, 212, 0.28)" : "rgba(245, 158, 11, 0.22)";
           ctx.stroke();
         }
 
         for (let k = 0; k < polyPts.length; k++) {
           ctx.beginPath();
-          ctx.arc(polyPts[k].x, polyPts[k].y, 3.2, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(129, 140, 248, 0.75)";
+          ctx.arc(polyPts[k].x, polyPts[k].y, 3.1, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(" + palette[k % palette.length] + ", 0.8)";
           ctx.fill();
         }
 
