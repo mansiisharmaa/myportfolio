@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#172554">
-<meta name="description" content="Mansi Sharma — MCA graduate and Flutter Developer. Portfolio, mobile apps, Python automation and Android projects.">
-<title>Mansi Sharma | Flutter & Mobile Developer</title>
+<meta name="description" content="Mansi — MCA graduate and Flutter Developer. Portfolio, mobile apps, Python automation and Android projects.">
+<title>Mansi | Flutter & Mobile Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@ main{width:min(1080px,calc(100% - 36px));margin:auto}
 section{padding:88px 0 28px;position:relative}
 #home{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center;padding-top:125px}
 .kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:#eaf0ff;border:1px solid #d3defa;border-radius:999px;color:var(--blue2);font-size:.82rem;font-weight:800}
-.kicker:before{content:"";width:8px;height:8px;background:#16a36a;border-radius:50%;box-shadow:0 0 0 4px #16a36a20}
+     .kicker:before{content:"";width:8px;height:8px;background:#16a36a;border-radius:50%;box-shadow:0 0 0 4px #16a36a20}
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.15}
 .hero-title{font-size:clamp(3rem,7vw,5.4rem);letter-spacing:-3px;margin:20px 0 10px}
 .hero-title span{display:block;color:var(--blue)}
@@ -94,6 +94,111 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 @media(max-width:580px){.pika-frame{width:230px;padding:15px}.image-credit{bottom:-18px}.stage{padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* === Enhanced 3D portfolio motion system === */
+:root{--electric:#ffcf24;--violet:#8a65ff;--cyan:#53d9ff}
+body{perspective:1400px;background-attachment:fixed}
+body:after{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:
+radial-gradient(circle at 20% 25%,#a9c5ff55,transparent 24%),
+radial-gradient(circle at 78% 72%,#ffe27a55,transparent 23%),
+radial-gradient(circle at 50% 50%,#b7a4ff25,transparent 35%);
+animation:ambientDrift 16s ease-in-out infinite alternate}
+@keyframes ambientDrift{0%{transform:translate3d(-2%,1%,0) scale(1)}100%{transform:translate3d(2%,-2%,0) scale(1.12)}}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.28;
+background-image:linear-gradient(#3157d51b 1px,transparent 1px),linear-gradient(90deg,#3157d51b 1px,transparent 1px);
+background-size:42px 42px;mask-image:linear-gradient(to bottom,#000 0%,transparent 92%)}
+section{transform-style:preserve-3d}
+section:not(#home){animation:sectionEnter .9s both;animation-timeline:view();animation-range:entry 0% entry 35%}
+@keyframes sectionEnter{from{opacity:.25;transform:translateY(55px) rotateX(5deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+.section-head{transform-style:preserve-3d}
+.section-head h2{animation:headingFloat 5s ease-in-out infinite}
+@keyframes headingFloat{0%,100%{transform:translateZ(0) rotateX(0)}50%{transform:translateZ(15px) rotateX(2deg)}}
+.card{position:relative;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;
+box-shadow:0 16px 0 #dbe4f6,0 26px 55px #17255418;
+transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+background:linear-gradient(125deg,#ffffffa8,transparent 34%,#93b4ff12 68%,#ffe58b30);
+opacity:.65;transform:translateZ(2px)}
+.card:after{content:"";position:absolute;left:12%;right:12%;bottom:-13px;height:18px;border-radius:50%;
+background:#3157d52b;filter:blur(13px);z-index:-1;transition:all .35s}
+.card:hover{transform:perspective(1000px) translateY(-12px) rotateX(5deg) rotateY(-4deg) translateZ(18px);
+box-shadow:0 8px 0 #c7d5f3,0 38px 70px #17255430;border-color:#a9bcf0}
+.card:hover:after{left:5%;right:5%;filter:blur(18px);opacity:1}
+.card h3,.card p,.card .icon,.card .date,.card .tags{position:relative;transform:translateZ(18px)}
+.card .icon{box-shadow:0 8px 0 #dce6ff,0 12px 24px #3157d520;transition:transform .35s}
+.card:hover .icon{transform:translateZ(32px) rotate(-7deg) scale(1.08)}
+.grid2 .card,.grid3 .card{animation:cardBreath 7s ease-in-out infinite}
+.grid2 .card:nth-child(2n),.grid3 .card:nth-child(3n){animation-delay:-3.5s}
+@keyframes cardBreath{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.item .card{animation:timelinePulse 6s ease-in-out infinite}
+@keyframes timelinePulse{0%,100%{box-shadow:0 16px 0 #dbe4f6,0 26px 55px #17255418}50%{box-shadow:0 16px 0 #dbe4f6,0 30px 65px #3157d526}}
+.btn{position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 7px 0 #1c347f,0 15px 28px #3157d526}
+.btn:after{content:"";position:absolute;top:-120%;left:-35%;width:35%;height:340%;background:#ffffff55;transform:rotate(28deg);transition:left .65s}
+.btn:hover:after{left:130%}
+.btn:hover{transform:translateY(-6px) rotateX(8deg) scale(1.025)}
+.kicker{animation:kickerPulse 3.5s ease-in-out infinite}
+@keyframes kickerPulse{50%{box-shadow:0 0 0 7px #3157d510,0 0 26px #3157d522}}
+.hero-title{animation:heroDepth 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes heroDepth{from{opacity:0;transform:translateY(32px) translateZ(-80px) rotateX(12deg)}to{opacity:1;transform:translateY(0) translateZ(0) rotateX(0)}}
+.typing{filter:drop-shadow(0 6px 12px #3157d522)}
+.stage{min-height:clamp(360px,42vw,500px);width:100%;overflow:visible}
+.stage:before{width:min(76vw,390px);height:min(76vw,390px);background:radial-gradient(circle,#fff6bf 0,#ffe36c 38%,#b9ccff 68%,transparent 72%);filter:drop-shadow(0 0 40px #ffdb4d70)}
+.stage:after{content:"";position:absolute;z-index:0;width:70%;height:24px;bottom:6%;border-radius:50%;background:#203b9b35;filter:blur(20px);transform:rotateX(68deg);animation:shadowPulse 3.6s ease-in-out infinite}
+@keyframes shadowPulse{50%{transform:rotateX(68deg) scaleX(.76);opacity:.55}}
+.orbit{width:min(88vw,430px);height:min(88vw,430px);border:2px dashed #8da5e5a8;box-shadow:0 0 40px #3157d51c,inset 0 0 30px #3157d510;animation:spin 22s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:var(--electric);box-shadow:0 0 22px #ffd84d;top:50%;left:-8px}
+.orbit:after{width:10px;height:10px;left:auto;right:-5px;top:20%;background:var(--cyan);box-shadow:0 0 20px var(--cyan)}
+.pika-frame{position:relative;z-index:2;width:min(76%,370px);height:clamp(260px,36vw,390px);display:grid;place-items:center;
+padding:14px;border-radius:48% 52% 44% 56% / 52% 44% 56% 48%;
+background:radial-gradient(circle at 50% 38%,#fffbe2 0%,#ffe98c 57%,#ffd84d 100%);
+border:5px solid #fff;box-shadow:inset 0 0 0 2px #ffcf24,0 22px 0 #e7b52b,0 38px 65px #17255430;
+transform:perspective(1100px) rotateY(-8deg) rotateX(4deg);animation:frameHover 5s ease-in-out infinite}
+@keyframes frameHover{0%,100%{transform:perspective(1100px) rotateY(-8deg) rotateX(4deg) translateY(0)}50%{transform:perspective(1100px) rotateY(7deg) rotateX(-3deg) translateY(-12px)}}
+.pika-photo{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;
+position:relative;z-index:2;filter:drop-shadow(0 18px 15px #8c641e45);animation:none!important;transform:none!important}
+.pika-bubble{position:absolute;z-index:4;right:-8%;top:4%;padding:8px 14px;border:3px solid #fff;border-radius:20px 20px 20px 4px;
+background:#ffdf43;color:#5d3a00;font:900 1.05rem 'Space Grotesk';box-shadow:0 5px 0 #dba921,0 10px 20px #17255420;transform:rotate(9deg);animation:bubblePop 3s ease-in-out infinite}
+@keyframes bubblePop{0%,100%{transform:rotate(9deg) scale(1)}50%{transform:rotate(4deg) scale(1.09)}}
+.electric-bolt{position:absolute;z-index:3;color:#ffb800;font-size:3.1rem;font-weight:900;text-shadow:0 3px 0 #fff,0 0 20px #ffc928;animation:boltFlash 1.8s ease-in-out infinite}
+.bolt-left{left:-11%;top:27%;transform:rotate(-16deg)}.bolt-right{right:-11%;bottom:22%;animation-delay:-.9s;transform:rotate(15deg)}
+@keyframes boltFlash{0%,100%{opacity:.35;filter:drop-shadow(0 0 0 #ffdb4d);scale:.85}50%{opacity:1;filter:drop-shadow(0 0 15px #ffdb4d);scale:1.15}}
+.spark{font-size:30px;text-shadow:0 0 15px #ffd84d;animation:twinkle 1.7s ease-in-out infinite}
+.float-label{border:1px solid #fff;background:#ffffffdf;backdrop-filter:blur(12px);box-shadow:0 12px 0 #dbe4f6,0 20px 30px #17255418;
+animation:labelFloat 2.7s ease-in-out infinite}
+.image-credit{position:absolute;bottom:-18px;z-index:5;font-size:.68rem;color:var(--muted);background:#ffffffdf;padding:4px 10px;border-radius:20px}
+     .image-credit a{color:var(--blue);text-decoration:underline}
+.reveal{opacity:0;transform:perspective(900px) translateY(35px) rotateX(8deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:perspective(900px) translateY(0) rotateX(0)}
+/* Text and content groups animate when their section enters the viewport. */
+.reveal.visible h3,.reveal.visible p,.reveal.visible .date,.reveal.visible .tags{animation:contentRise .65s both}
+@keyframes contentRise{from{opacity:.35;transform:translateY(14px) translateZ(-12px)}to{opacity:1;transform:translateY(0) translateZ(18px)}}
+.socials a{box-shadow:0 5px 0 #dce5f7;transition:transform .3s,box-shadow .3s}
+.socials a:hover{transform:translateY(-7px) rotateY(18deg) rotateX(12deg);box-shadow:0 12px 0 #dce5f7}
+.progress{height:5px;box-shadow:0 0 14px #3157d5aa}
+footer{animation:footerGlow 4s ease-in-out infinite}
+@keyframes footerGlow{50%{text-shadow:0 0 18px #3157d530}}
+@media(max-width:850px){
+ .stage{min-height:390px}
+ .pika-frame{width:min(70vw,330px);height:min(70vw,330px)}
+ .orbit{width:min(88vw,390px);height:min(88vw,390px)}
+ .float-label{font-size:.72rem}
+}
+@media(max-width:580px){
+ .stage{min-height:310px;padding:12px 0 28px}
+ .pika-frame{width:min(68vw,260px);height:min(68vw,260px);padding:10px;border-width:4px}
+ .orbit{width:min(82vw,300px);height:min(82vw,300px)}
+ .stage:before{width:min(72vw,260px);height:min(72vw,260px)}
+ .float-label{font-size:.64rem;padding:5px 7px}
+ .fl1{left:-2%;top:8%}.fl2{right:-2%;top:13%}.fl3{right:0;bottom:7%}
+ .pika-bubble{right:-7%;top:3%;font-size:.85rem;padding:5px 9px}
+ .electric-bolt{font-size:2.2rem}
+ .bolt-left{left:-6%}.bolt-right{right:-6%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1!important;transform:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -108,7 +213,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <section id="home">
 <div>
 <span class="kicker">MCA Graduate · Mobile App Developer</span>
-<h1 class="hero-title">Hello, I'm<span>Mansi Sharma.</span></h1>
+<h1 class="hero-title">Hello, I'm<span>Mansi.</span></h1>
 <div class="typing"><span id="typedText">Flutter Developer</span><span aria-hidden="true"> |</span></div>
 <p class="hero-desc">I build cross-platform mobile applications with Flutter and Dart, work with Firebase and REST APIs, and develop native Android apps using Kotlin. I also have experience in Python automation and software testing.</p>
 <div class="actions"><a class="btn btn-primary" href="#projects">Explore Projects ↗</a><a class="btn btn-outline" href="#contact">Contact Me</a></div>
@@ -119,17 +224,23 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <div class="orbit" aria-hidden="true"></div>
 <span class="float-label fl1">Flutter · Dart</span><span class="float-label fl2">Kotlin · Android</span><span class="float-label fl3">Python · OpenCV</span>
 <div class="pika-frame">
-<img class="pika-photo" src="https://pnggallery.com/wp-content/uploads/pikachu-01.png"
-     alt="Pikachu — static character image" loading="eager" decoding="async">
+<span class="pika-bubble" aria-hidden="true">Pika!</span>
+<span class="electric-bolt bolt-left" aria-hidden="true">ϟ</span>
+<span class="electric-bolt bolt-right" aria-hidden="true">ϟ</span>
+<img class="pika-photo"
+     src="https://zukan.pokemon.co.jp/zukan-api/up/images/index/5bb0cfd44302cd4df0c0c88d37457931.png"
+     alt="Pikachu, the cheerful yellow Pokémon character"
+     loading="eager" decoding="async"
+     onerror="this.onerror=null;this.src='https://www.pngall.com/wp-content/uploads/5/Pikachu.png'">
 </div>
-<p class="image-credit">Pikachu image: <a href="https://pnggallery.com/pikachu/" target="_blank" rel="noopener">PNG Gallery</a> · CC BY-NC 4.0</p>
+<p class="image-credit">Pikachu artwork: <a href="https://www.pngall.com/pikachu-png/" target="_blank" rel="noopener">PNGAll</a></p>
 </div>
 </section>
 <section id="about">
 <div class="section-head"><div class="eyebrow">Profile</div><h2>About <span>Me</span></h2><p class="sub">A mobile-focused developer with a foundation in computer applications and hands-on project experience.</p></div>
 <div class="about-grid">
 <div class="card about-panel reveal"><div><div class="cap">🎓</div><h3>MCA · 2026</h3><p>DAV University, Jalandhar</p></div></div>
-<div class="card reveal"><h3>Hi, I'm Mansi Sharma</h3><p>I completed my Master of Computer Applications (MCA) from DAV University, Jalandhar, in 2026. My main focus is Flutter and cross-platform mobile development, supported by experience with Dart, Firebase, REST APIs, SQLite, Kotlin, and Python automation.</p><p style="margin-top:10px">I have completed hands-on industry training in Flutter, Android development, and web development. I enjoy building practical applications, integrating APIs and databases, and testing user-facing workflows.</p>
+<div class="card reveal"><h3>Hi, I'm Mansi</h3><p>I completed my Master of Computer Applications (MCA) from DAV University, Jalandhar, in 2026. My main focus is Flutter and cross-platform mobile development, supported by experience with Dart, Firebase, REST APIs, SQLite, Kotlin, and Python automation.</p><p style="margin-top:10px">I have completed hands-on industry training in Flutter, Android development, and web development. I enjoy building practical applications, integrating APIs and databases, and testing user-facing workflows.</p>
 <div class="chips"><span class="chip">MCA Graduate</span><span class="chip">Flutter & Dart</span><span class="chip">Kotlin Android</span><span class="chip">Firebase</span><span class="chip">Python Automation</span><span class="chip">Software Testing</span></div></div>
 </div></section>
 <section id="skills">
@@ -176,7 +287,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <section id="achievements">
 <div class="section-head"><div class="eyebrow">Beyond academics</div><h2>Certifications & <span>Achievements</span></h2></div>
 <div class="grid2">
-<div class="card reveal"><div class="icon">📜</div><h3>Technical Certifications</h3><p>Flutter Developer (DevSoft), StepSoft Certification, Mobile Developer with Flutter (Coder Root), Kotlin Android Development (07 Services), and Web Development (Bolt IoT).</p></div>
+     <div class="card reveal"><div class="icon">📜</div><h3>Technical Certifications</h3><p>Flutter Developer (DevSoft), StepSoft Certification, Mobile Developer with Flutter (Coder Root), Kotlin Android Development (07 Services), and Web Development (Bolt IoT).</p></div>
 <div class="card reveal"><div class="icon">🎖️</div><h3>NCC Leadership</h3><p>Awarded Best NCC Cadet among 200+ cadets, represented college at the National NCC Camp in Hyderabad, and led a 40+ member unit.</p></div>
 </div></section>
 <section id="contact">
@@ -200,7 +311,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <p style="font-size:.78rem;margin-top:12px">If the form service is unavailable or not yet activated, use the <b>Open email app</b> fallback after submitting.</p>
 </div></div></section>
 </main>
-<footer>© <span id="year"></span> Mansi Sharma · Built with care and code.</footer>
+<footer>© <span id="year"></span> Mansi · Built with care and code.</footer>
 <script>
 const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
 menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰'});
