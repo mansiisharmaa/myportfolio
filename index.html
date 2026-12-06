@@ -76,8 +76,24 @@ form{display:grid;gap:12px}input,textarea{width:100%;padding:13px 14px;border:1p
 footer{text-align:center;padding:40px 15px 50px;color:var(--muted);font-size:.9rem}
 .reveal{opacity:0;transform:translateY(22px);transition:.65s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:850px){.nav-links{display:none;position:absolute;top:65px;left:0;right:0;background:white;border:1px solid var(--line);border-radius:16px;padding:12px;flex-direction:column;box-shadow:var(--shadow)}.nav-links.open{display:flex}.nav-links a{text-align:center}.menu-btn{display:block}#home{grid-template-columns:1fr;text-align:center;padding-top:130px;gap:0}.hero-desc{margin-left:auto;margin-right:auto}.actions,.socials{justify-content:center}.stage{min-height:390px}.about-grid,.contact-grid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:580px){main{width:calc(100% - 28px)}section{padding-top:75px}.hero-title{letter-spacing:-2px}.stage{min-height:330px}.pika{width:265px}.orbit{width:290px;height:290px}.stage:before{width:250px;height:250px}.grid2,.grid3{grid-template-columns:1fr}.card{padding:20px}.float-label{font-size:.7rem;padding:6px 8px}}
+@media(max-width:580px){main{width:calc(100% - 28px)}section{padding-top:75px}.hero-title{letter-spacing:-2px}.stage{min-height:330px}.pika-frame{width:260px}.orbit{width:290px;height:290px}.stage:before{width:250px;height:250px}.grid2,.grid3{grid-template-columns:1fr}.card{padding:20px}.float-label{font-size:.7rem;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Depth, glass and motion layers — the Pikachu image itself remains static. */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.25;background-image:linear-gradient(#3157d50c 1px,transparent 1px),linear-gradient(90deg,#3157d50c 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+.stage:after{content:"";position:absolute;width:78%;height:22px;bottom:8%;border-radius:50%;background:#3157d51c;filter:blur(18px);transform:rotateX(68deg)}
+.orbit{box-shadow:0 0 40px #3157d51c,inset 0 0 30px #3157d510}
+.float-label{backdrop-filter:blur(12px);border-color:#ffffff;background:#ffffffd9}
+.card{transform-style:preserve-3d;will-change:transform;transition:transform .28s ease,box-shadow .28s ease}
+.card:hover{transform:translateY(-8px) rotateX(2deg) rotateY(-1.5deg);box-shadow:0 28px 60px #17255422}
+.card h3,.card p,.card .icon{transform:translateZ(12px)}
+.btn{transform:translateZ(0);transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-4px) scale(1.025)}
+.hero-title span{text-shadow:0 10px 30px #3157d51c}
+.section-head h2{ text-shadow:0 8px 28px #1725540c}
+@media(max-width:580px){.pika-frame{width:230px;padding:15px}.image-credit{bottom:-18px}.stage{padding-bottom:30px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -98,22 +114,16 @@ footer{text-align:center;padding:40px 15px 50px;color:var(--muted);font-size:.9r
 <div class="actions"><a class="btn btn-primary" href="#projects">Explore Projects ↗</a><a class="btn btn-outline" href="#contact">Contact Me</a></div>
 <div class="socials"><a href="https://www.linkedin.com/in/mansi-sharma-android/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://github.com/mansiisharmaa" target="_blank" rel="noopener" aria-label="GitHub">GH</a><a href="mailto:mansisharma61703@gmail.com" aria-label="Email">✉</a></div>
 </div>
-<div class="stage" aria-label="Animated Pikachu-inspired character">
-<span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">★</span>
-<div class="orbit"></div><span class="float-label fl1">Flutter · Dart</span><span class="float-label fl2">Kotlin · Android</span><span class="float-label fl3">Python · OpenCV</span>
-<!-- Original inline cartoon illustration with Pikachu-inspired yellow character styling -->
-<svg class="pika" viewBox="0 0 340 360" role="img" aria-label="Animated yellow electric mouse mascot with a developer laptop">
-<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff18a"/><stop offset="1" stop-color="#f5bd22"/></linearGradient></defs>
-<path class="pika-tail" d="M245 225 L286 196 L270 165 L309 143 L300 183 L322 207 L280 242 L257 255" fill="#f6c52d" stroke="#9a6810" stroke-width="7" stroke-linejoin="round"/>
-<path class="pika-ear" d="M104 91 Q69 5 52 23 Q42 44 77 130Z" fill="#f6c52d" stroke="#9a6810" stroke-width="7"/><path d="M56 29 Q63 53 78 83" stroke="#28213b" stroke-width="12" stroke-linecap="round"/>
-<path class="pika-ear right" d="M216 91 Q265 2 282 23 Q293 45 247 132Z" fill="#f6c52d" stroke="#9a6810" stroke-width="7"/><path d="M278 29 Q269 54 252 84" stroke="#28213b" stroke-width="12" stroke-linecap="round"/>
-<ellipse cx="170" cy="190" rx="105" ry="112" fill="url(#gold)" stroke="#9a6810" stroke-width="7"/>
-<ellipse cx="126" cy="191" rx="17" ry="19" fill="#ef5752"/><ellipse cx="214" cy="191" rx="17" ry="19" fill="#ef5752"/>
-<ellipse cx="139" cy="157" rx="8" ry="12" fill="#28213b"/><ellipse cx="201" cy="157" rx="8" ry="12" fill="#28213b"/><circle cx="142" cy="153" r="3" fill="white"/><circle cx="204" cy="153" r="3" fill="white"/>
-<path d="M158 187 Q170 197 182 187" fill="none" stroke="#8a4c16" stroke-width="5" stroke-linecap="round"/><path d="M170 197 Q162 211 151 205 M170 197 Q178 211 189 205" fill="none" stroke="#8a4c16" stroke-width="4" stroke-linecap="round"/>
-<path d="M105 270 Q170 304 235 270 L245 315 Q170 342 95 315Z" fill="#3157d5" stroke="#172554" stroke-width="6"/>
-<rect x="105" y="278" width="130" height="75" rx="12" fill="#f8fbff" stroke="#172554" stroke-width="6"/><path d="M87 352 H253" stroke="#172554" stroke-width="9" stroke-linecap="round"/><path d="M146 310 L133 320 L146 330 M194 310 L207 320 L194 330" stroke="#3157d5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></div>
+<div class="stage" aria-label="Pikachu image with developer technology labels">
+<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span><span class="spark s3" aria-hidden="true">★</span>
+<div class="orbit" aria-hidden="true"></div>
+<span class="float-label fl1">Flutter · Dart</span><span class="float-label fl2">Kotlin · Android</span><span class="float-label fl3">Python · OpenCV</span>
+<div class="pika-frame">
+<img class="pika-photo" src="https://pnggallery.com/wp-content/uploads/pikachu-01.png"
+     alt="Pikachu — static character image" loading="eager" decoding="async">
+</div>
+<p class="image-credit">Pikachu image: <a href="https://pnggallery.com/pikachu/" target="_blank" rel="noopener">PNG Gallery</a> · CC BY-NC 4.0</p>
+</div>
 </section>
 <section id="about">
 <div class="section-head"><div class="eyebrow">Profile</div><h2>About <span>Me</span></h2><p class="sub">A mobile-focused developer with a foundation in computer applications and hands-on project experience.</p></div>
@@ -174,7 +184,6 @@ footer{text-align:center;padding:40px 15px 50px;color:var(--muted);font-size:.9r
 <div class="contact-grid">
 <div class="card reveal"><h3>Contact information</h3>
 <a class="contact-line" href="mailto:mansisharma61703@gmail.com"><b>✉</b> mansisharma61703@gmail.com</a>
-<a class="contact-line" href="tel:+917876173738"><b>☎</b> +91 78761 73738</a>
 <a class="contact-line" href="https://www.linkedin.com/in/mansi-sharma-android/" target="_blank" rel="noopener"><b>in</b> LinkedIn Profile</a>
 <a class="contact-line" href="https://github.com/mansiisharmaa" target="_blank" rel="noopener"><b>GH</b> GitHub Profile</a>
 <p style="margin-top:15px">Based in India · Open to Flutter, mobile app development, Android, and entry-level software roles.</p>
@@ -186,8 +195,9 @@ footer{text-align:center;padding:40px 15px 50px;color:var(--muted);font-size:.9r
 <textarea name="message" id="visitorMessage" placeholder="Write your message..." required></textarea>
 <button class="btn btn-primary" id="submitBtn" type="submit">Send Message ↗</button>
 <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+<a class="btn btn-outline" id="mailFallback" href="mailto:mansisharma61703@gmail.com" style="display:none">Open email app ↗</a>
 </form>
-<p style="font-size:.78rem;margin-top:12px">Your message will be submitted to Mansi's email address. First-time FormSubmit activation is required; see the note below the code.</p>
+<p style="font-size:.78rem;margin-top:12px">If the form service is unavailable or not yet activated, use the <b>Open email app</b> fallback after submitting.</p>
 </div></div></section>
 </main>
 <footer>© <span id="year"></span> Mansi Sharma · Built with care and code.</footer>
@@ -204,21 +214,40 @@ const sections=[...document.querySelectorAll('main section[id]')],progress=docum
 function scrollUpdate(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';let current='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-150)current=s.id});navLinks.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))}
 addEventListener('scroll',scrollUpdate,{passive:true});scrollUpdate();
 document.getElementById('year').textContent=new Date().getFullYear();
+if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.transform=`perspective(900px) translateY(-5px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg)`;
+  });
+  card.addEventListener('pointerleave',()=>{card.style.transform=''});
+ });
+}
 
-// FormSubmit sends submissions to the mailbox below. First submission triggers email activation.
-const form=document.getElementById('contactForm'),submit=document.getElementById('submitBtn'),statusBox=document.getElementById('formStatus');
+// FormSubmit: the mailbox owner must confirm the first activation email once.
+const form=document.getElementById('contactForm'),submit=document.getElementById('submitBtn'),statusBox=document.getElementById('formStatus'),mailFallback=document.getElementById('mailFallback');
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  if(!form.reportValidity())return;
- submit.disabled=true;submit.textContent='Sending…';statusBox.className='status';statusBox.textContent='';
- const data={name:form.name.value.trim(),email:form.email.value.trim(),message:form.message.value.trim(),_subject:'New portfolio message from '+form.name.value.trim(),_template:'table'};
+ const name=form.name.value.trim(),email=form.email.value.trim(),message=form.message.value.trim();
+ submit.disabled=true;submit.textContent='Sending…';statusBox.className='status';statusBox.textContent='';mailFallback.style.display='none';
+ const data={name,email,_replyto:email,message,_subject:'New portfolio message from '+name,_template:'table',_captcha:'false'};
  try{
-  const response=await fetch('https://formsubmit.co/ajax/mansisharma61703@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+  const response=await fetch('https://formsubmit.co/ajax/mansisharma61703@gmail.com',{
+   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)
+  });
   const result=await response.json();
-  if(!response.ok||result.success!=='true'&&result.success!==true)throw new Error(result.message||'Email service did not confirm the submission.');
-  statusBox.className='status ok';statusBox.textContent='Message submitted successfully. Thank you!';form.reset();
+  if(!response.ok || !(result.success===true || result.success==='true')) throw new Error(result.message||'The email service did not confirm delivery.');
+  statusBox.className='status ok';
+  statusBox.textContent='The form service accepted your message. If this is the first use, confirm FormSubmit’s activation email in the destination inbox.';
+  form.reset();
  }catch(err){
-  statusBox.className='status err';statusBox.textContent='Message could not be confirmed. Please email mansisharma61703@gmail.com directly, or try again later.';
+  statusBox.className='status err';
+  statusBox.textContent='The form could not confirm delivery. Your message is still here—open your email app to send it directly.';
+  const subject=encodeURIComponent('Portfolio enquiry from '+name);
+  const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\nMessage:\n'+message);
+  mailFallback.href='mailto:mansisharma61703@gmail.com?subject='+subject+'&body='+body;
+  mailFallback.style.display='inline-flex';
  }finally{submit.disabled=false;submit.textContent='Send Message ↗'}
 });
 </script>
