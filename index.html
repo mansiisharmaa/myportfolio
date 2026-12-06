@@ -43,13 +43,6 @@ h1,h2,h3{font-family:'Fredoka',sans-serif;line-height:1.15}
 @keyframes aura{50%{transform:scale(1.07);filter:hue-rotate(8deg)}}
 .orbit{position:absolute;width:390px;height:390px;border:1px dashed #8da5e5;border-radius:50%;animation:spin 28s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.pika{position:relative;width:min(100%,330px);z-index:2;filter:drop-shadow(0 20px 18px #17255425);animation:bob 3.2s ease-in-out infinite;transform-origin:50% 80%}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
-.pika-ear{transform-box:fill-box;transform-origin:bottom;animation:ear 2.4s ease-in-out infinite alternate}
-.pika-ear.right{animation-delay:-1.1s}
-@keyframes ear{to{transform:rotate(7deg)}}
-.pika-tail{transform-box:fill-box;transform-origin:bottom left;animation:tail 2s ease-in-out infinite alternate}
-@keyframes tail{to{transform:rotate(5deg)}}
 .spark{position:absolute;color:#e0a800;font-size:24px;animation:twinkle 2s ease-in-out infinite}.s1{top:14%;left:8%}.s2{top:22%;right:6%;animation-delay:-.8s}.s3{bottom:16%;left:12%;animation-delay:-1.3s}
 @keyframes twinkle{50%{transform:scale(1.45) rotate(20deg);opacity:.45}}
 .float-label{position:absolute;z-index:3;background:#fff;border:1px solid #dce4f5;border-radius:12px;padding:8px 12px;font-size:.8rem;font-weight:800;box-shadow:var(--shadow);animation:labelFloat 3s ease-in-out infinite}
@@ -70,30 +63,9 @@ h2{font-size:clamp(2rem,4.5vw,2.8rem);letter-spacing:-1.5px;margin-top:8px}h2 sp
 .skill{margin:15px 0}.skill-top{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;font-weight:800;margin-bottom:7px}.bar{height:9px;background:#edf1fa;border-radius:20px;overflow:hidden}.fill{height:100%;width:var(--w);background:linear-gradient(90deg,var(--blue),#75aaff);border-radius:20px;animation:fill 1.2s ease both;transform-origin:left}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .timeline{max-width:850px;margin:auto;position:relative}.timeline:before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:#b9c9f3}.item{position:relative;padding-left:42px;margin-bottom:17px}.item:before{content:"";position:absolute;left:5px;top:26px;width:16px;height:16px;border:4px solid white;background:var(--blue);box-shadow:0 0 0 2px #9bb0e8;border-radius:50%;z-index:2}.date{display:inline-block;color:var(--blue);background:#edf2ff;border-radius:7px;padding:4px 9px;font-size:.76rem;font-weight:800;margin-bottom:9px}
 .project{display:flex;flex-direction:column;min-height:260px}.project .tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.project a{margin-top:auto;color:var(--blue);font-weight:800}
-.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}.contact-line{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:700;overflow-wrap:anywhere}.contact-line b{color:var(--blue)}
-form{display:grid;gap:12px}input,textarea{width:100%;padding:13px 14px;border:1px solid #cbd6ed;border-radius:11px;background:#fbfcff;color:var(--ink);outline:none}input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157d51c}textarea{min-height:130px;resize:vertical}
-.status{display:none;padding:11px 13px;border-radius:10px;font-weight:700;font-size:.9rem}.status.ok{display:block;background:#e3f8ed;color:#12643b}.status.err{display:block;background:#fff0ef;color:#9b2c25}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px}.contact-line{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:700;overflow-wrap:anywhere}.contact-line b{color:var(--blue)}
 footer{text-align:center;padding:40px 15px 50px;color:var(--muted);font-size:.9rem}
 .reveal{opacity:0;transform:translateY(22px);transition:.65s ease}.reveal.visible{opacity:1;transform:none}
-@media(max-width:850px){.nav-links{display:none;position:absolute;top:65px;left:0;right:0;background:white;border:1px solid var(--line);border-radius:16px;padding:12px;flex-direction:column;box-shadow:var(--shadow)}.nav-links.open{display:flex}.nav-links a{text-align:center}.menu-btn{display:block}#home{grid-template-columns:1fr;text-align:center;padding-top:130px;gap:0}.hero-desc{margin-left:auto;margin-right:auto}.actions,.socials{justify-content:center}.stage{min-height:390px}.about-grid,.contact-grid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:580px){main{width:calc(100% - 28px)}section{padding-top:75px}.hero-title{letter-spacing:-2px}.stage{min-height:330px}.pika-frame{width:260px}.orbit{width:290px;height:290px}.stage:before{width:250px;height:250px}.grid2,.grid3{grid-template-columns:1fr}.card{padding:20px}.float-label{font-size:.7rem;padding:6px 8px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-
-/* Depth, glass and motion layers — the Pikachu image itself remains static. */
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.25;background-image:linear-gradient(#3157d50c 1px,transparent 1px),linear-gradient(90deg,#3157d50c 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
-.stage:after{content:"";position:absolute;width:78%;height:22px;bottom:8%;border-radius:50%;background:#3157d51c;filter:blur(18px);transform:rotateX(68deg)}
-.orbit{box-shadow:0 0 40px #3157d51c,inset 0 0 30px #3157d510}
-.float-label{backdrop-filter:blur(12px);border-color:#ffffff;background:#ffffffd9}
-.card{transform-style:preserve-3d;will-change:transform;transition:transform .28s ease,box-shadow .28s ease}
-.card:hover{transform:translateY(-8px) rotateX(2deg) rotateY(-1.5deg);box-shadow:0 28px 60px #17255422}
-.card h3,.card p,.card .icon{transform:translateZ(12px)}
-.btn{transform:translateZ(0);transition:transform .25s ease,box-shadow .25s ease}
-.btn:hover{transform:translateY(-4px) scale(1.025)}
-.hero-title span{text-shadow:0 10px 30px #3157d51c}
-.section-head h2{ text-shadow:0 8px 28px #1725540c}
-@media(max-width:580px){.pika-frame{width:230px;padding:15px}.image-credit{bottom:-18px}.stage{padding-bottom:30px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
 
 /* === Enhanced 3D portfolio motion system === */
 :root{--electric:#ffcf24;--violet:#8a65ff;--cyan:#53d9ff}
@@ -104,34 +76,6 @@ radial-gradient(circle at 78% 72%,#ffe27a55,transparent 23%),
 radial-gradient(circle at 50% 50%,#b7a4ff25,transparent 35%);
 animation:ambientDrift 16s ease-in-out infinite alternate}
 @keyframes ambientDrift{0%{transform:translate3d(-2%,1%,0) scale(1)}100%{transform:translate3d(2%,-2%,0) scale(1.12)}}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.28;
-background-image:linear-gradient(#3157d51b 1px,transparent 1px),linear-gradient(90deg,#3157d51b 1px,transparent 1px);
-background-size:42px 42px;mask-image:linear-gradient(to bottom,#000 0%,transparent 92%)}
-section{transform-style:preserve-3d}
-section:not(#home){animation:sectionEnter .9s both;animation-timeline:view();animation-range:entry 0% entry 35%}
-@keyframes sectionEnter{from{opacity:.25;transform:translateY(55px) rotateX(5deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
-.section-head{transform-style:preserve-3d}
-.section-head h2{animation:headingFloat 5s ease-in-out infinite}
-@keyframes headingFloat{0%,100%{transform:translateZ(0) rotateX(0)}50%{transform:translateZ(15px) rotateX(2deg)}}
-.card{position:relative;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;
-box-shadow:0 16px 0 #dbe4f6,0 26px 55px #17255418;
-transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
-.card:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-background:linear-gradient(125deg,#ffffffa8,transparent 34%,#93b4ff12 68%,#ffe58b30);
-opacity:.65;transform:translateZ(2px)}
-.card:after{content:"";position:absolute;left:12%;right:12%;bottom:-13px;height:18px;border-radius:50%;
-background:#3157d52b;filter:blur(13px);z-index:-1;transition:all .35s}
-.card:hover{transform:perspective(1000px) translateY(-12px) rotateX(5deg) rotateY(-4deg) translateZ(18px);
-box-shadow:0 8px 0 #c7d5f3,0 38px 70px #17255430;border-color:#a9bcf0}
-.card:hover:after{left:5%;right:5%;filter:blur(18px);opacity:1}
-.card h3,.card p,.card .icon,.card .date,.card .tags{position:relative;transform:translateZ(18px)}
-.card .icon{box-shadow:0 8px 0 #dce6ff,0 12px 24px #3157d520;transition:transform .35s}
-.card:hover .icon{transform:translateZ(32px) rotate(-7deg) scale(1.08)}
-.grid2 .card,.grid3 .card{animation:cardBreath 7s ease-in-out infinite}
-.grid2 .card:nth-child(2n),.grid3 .card:nth-child(3n){animation-delay:-3.5s}
-@keyframes cardBreath{0%,100%{translate:0 0}50%{translate:0 -4px}}
-.item .card{animation:timelinePulse 6s ease-in-out infinite}
-@keyframes timelinePulse{0%,100%{box-shadow:0 16px 0 #dbe4f6,0 26px 55px #17255418}50%{box-shadow:0 16px 0 #dbe4f6,0 30px 65px #3157d526}}
 .btn{position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 7px 0 #1c347f,0 15px 28px #3157d526}
 .btn:after{content:"";position:absolute;top:-120%;left:-35%;width:35%;height:340%;background:#ffffff55;transform:rotate(28deg);transition:left .65s}
 .btn:hover:after{left:130%}
@@ -167,48 +111,14 @@ background:#ffdf43;color:#5d3a00;font:900 1.05rem 'Fredoka';box-shadow:0 5px 0 #
 animation:labelFloat 2.7s ease-in-out infinite}
 .image-credit{position:absolute;bottom:-18px;z-index:5;font-size:.68rem;color:var(--muted);background:#ffffffdf;padding:4px 10px;border-radius:20px}
 .image-credit a{color:var(--blue);text-decoration:underline}
-.reveal{opacity:0;transform:perspective(900px) translateY(35px) rotateX(8deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.reveal.visible{opacity:1;transform:perspective(900px) translateY(0) rotateX(0)}
-/* Text and content groups animate when their section enters the viewport. */
-.reveal.visible h3,.reveal.visible p,.reveal.visible .date,.reveal.visible .tags{animation:contentRise .65s both}
-@keyframes contentRise{from{opacity:.35;transform:translateY(14px) translateZ(-12px)}to{opacity:1;transform:translateY(0) translateZ(18px)}}
-.socials a{box-shadow:0 5px 0 #dce5f7;transition:transform .3s,box-shadow .3s}
-.socials a:hover{transform:translateY(-7px) rotateY(18deg) rotateX(12deg);box-shadow:0 12px 0 #dce5f7}
-.progress{height:5px;box-shadow:0 0 14px #3157d5aa}
-footer{animation:footerGlow 4s ease-in-out infinite}
-@keyframes footerGlow{50%{text-shadow:0 0 18px #3157d530}}
-@media(max-width:850px){
- .stage{min-height:390px}
- .pika-frame{width:min(70vw,330px);height:min(70vw,330px)}
- .orbit{width:min(88vw,390px);height:min(88vw,390px)}
- .float-label{font-size:.72rem}
-}
-@media(max-width:580px){
- .stage{min-height:310px;padding:12px 0 28px}
- .pika-frame{width:min(68vw,260px);height:min(68vw,260px);padding:10px;border-width:4px}
- .orbit{width:min(82vw,300px);height:min(82vw,300px)}
- .stage:before{width:min(72vw,260px);height:min(72vw,260px)}
- .float-label{font-size:.64rem;padding:5px 7px}
- .fl1{left:-2%;top:8%}.fl2{right:-2%;top:13%}.fl3{right:0;bottom:7%}
- .pika-bubble{right:-7%;top:3%;font-size:.85rem;padding:5px 9px}
- .electric-bolt{font-size:2.2rem}
- .bolt-left{left:-6%}.bolt-right{right:-6%}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
- .reveal{opacity:1!important;transform:none!important}
-}
 
-
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-/* ===== PLAYFUL CARTOON WORLD: responsive, readable, always-visible content ===== */
+/* ===== PLAYFUL CARTOON WORLD ===== */
 :root{
  --bg:#fff8ee;--paper:#fffefb;--ink:#49345f;--muted:#786a87;
  --blue:#8064dc;--blue2:#5945a6;--yellow:#ffd85a;--line:#f3dce8;
  --coral:#ff9289;--mint:#8bdcc3;--sky:#a4ddf5;--lav:#c9b9ff;
  --shadow:0 12px 0 #eadff7,0 20px 42px #7457a51b;--radius:27px
 }
-html{scroll-behavior:smooth}
 body{
  color:var(--ink);
  background:
@@ -223,12 +133,6 @@ body:before{
  background-image:radial-gradient(#a88bd7 1.2px,transparent 1.2px);
  background-size:25px 25px;
 }
-body:after{
- content:"";position:fixed;inset:-15%;z-index:-2;pointer-events:none;
- background:radial-gradient(circle at 25% 30%,#ffc9bd66,transparent 28%),radial-gradient(circle at 78% 72%,#b9f0df77,transparent 30%);
- animation:cloudDrift 18s ease-in-out infinite alternate
-}
-@keyframes cloudDrift{to{transform:translate3d(2%,-2%,0) scale(1.08)}}
 h1,h2,h3,.logo{font-family:'Fredoka',sans-serif;letter-spacing:-.4px}
 header{top:10px}
 .nav{background:#fffdf2ed;border:2px solid #fff;box-shadow:0 8px 0 #e8dafa,0 15px 30px #684b9917;border-radius:24px}
@@ -240,15 +144,10 @@ header{top:10px}
 .hero-title{font-size:clamp(3.1rem,8vw,5.8rem);line-height:1.04}
 .hero-title span{color:var(--blue)}
 .typing{color:#e47a70}
-.hero-desc,.sub{color:var(--muted)}
 .btn{border:2px solid #fff;border-radius:17px;box-shadow:0 7px 0 #d8c9f5,0 13px 24px #6d54a51a}
 .btn-primary{background:linear-gradient(135deg,#8d73ed,#7058d1);color:#fff;box-shadow:0 7px 0 #5945a6,0 14px 26px #7058d13b}
 .btn-outline{background:#fff7d9;color:#6a4c9d;border-color:#fff}
-.btn:hover{transform:translateY(-5px) rotate(-1deg)}
 .socials a{background:#fff;border:2px solid #fff;box-shadow:0 5px 0 #e5d9f4;color:#7058c8;border-radius:15px}
-.stage{min-height:clamp(330px,42vw,470px)}
-.stage:before{width:min(82vw,390px);height:min(82vw,390px);background:radial-gradient(circle,#fff6c9 0 35%,#ffdfa0 55%,#f8cbdc 72%,transparent 73%);animation:aura 5s ease-in-out infinite}
-.orbit{width:min(88vw,420px);height:min(88vw,420px);border:2px dashed #b8a1ed;animation:spin 25s linear infinite}
 .pika-frame{
  width:min(72vw,340px);height:min(72vw,340px);padding:12px;
  border:7px solid #fff;border-radius:44% 56% 48% 52% / 52% 45% 55% 48%;
@@ -257,34 +156,49 @@ header{top:10px}
  animation:pikaPlatform 5s ease-in-out infinite;
 }
 @keyframes pikaPlatform{0%,100%{transform:perspective(900px) rotateY(-5deg) rotateX(3deg) translateY(0)}50%{transform:perspective(900px) rotateY(5deg) rotateX(-2deg) translateY(-9px)}}
-.pika-photo{width:100%;height:100%;object-fit:contain;object-position:center;display:block;animation:none!important}
-.pika-bubble{background:#fff;border:3px solid var(--coral);color:#d86a5f;box-shadow:0 5px 0 #f6c1b9;animation:bubblePop 2.8s ease-in-out infinite}
-.electric-bolt{color:#f3b900;text-shadow:0 2px #fff,0 0 15px #ffd84d}
-.float-label{background:#fff;border:2px solid #fff;border-radius:16px;color:#6a529e;box-shadow:0 6px 0 #e4d9f5,0 13px 25px #7555a51a}
-.spark{color:#f0b62d}
-.section-head{margin-bottom:35px}
 .eyebrow{color:#d77a72;letter-spacing:2px;font-weight:900}
 h2{font-size:clamp(2.15rem,5vw,3.05rem);color:#4d3b68}
 h2 span{color:#8064dc}
+
+/* ===== Pikachu Image + Name Badge on EVERY Box/Card ===== */
 .card{
  background:linear-gradient(145deg,#fffefa,#fff);
  border:2px solid #fff;border-radius:var(--radius);
  box-shadow:0 8px 0 #e9def7,0 18px 35px #70569c17;
- padding:25px;overflow:visible;
- transform-style:preserve-3d;
+ padding:25px;position:relative;isolation:isolate;overflow:visible;
+ transform-style:preserve-3d;will-change:transform;
  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
 }
 .card:nth-child(4n+1){--card-accent:#ffe9a8}
 .card:nth-child(4n+2){--card-accent:#dff6ee}
 .card:nth-child(4n+3){--card-accent:#eee7ff}
 .card:nth-child(4n){--card-accent:#ffe5e1}
-.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:9px;border-radius:25px 25px 0 0;background:linear-gradient(90deg,var(--coral),var(--yellow),var(--mint),var(--lav))}
-.card:hover{transform:perspective(900px) translateY(-9px) rotateX(3deg) rotateY(-2deg);box-shadow:0 13px 0 #dfd1f2,0 28px 45px #70569c24}
-.card h3{font-size:1.35rem;color:#4c3968}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:9px;border-radius:25px 25px 0 0;background:linear-gradient(90deg,var(--coral),var(--yellow),var(--mint),var(--lav));pointer-events:none;z-index:0}
+.pika-box-badge{
+ position:absolute;z-index:5;right:13px;top:14px;
+ display:inline-flex;align-items:center;gap:6px;
+ padding:3px 10px 3px 5px;border-radius:999px;
+ background:linear-gradient(135deg,#fff6b3,#ffd84d);color:#6c460c;
+ border:2px solid #fff;box-shadow:0 3px 0 #e8b83d,0 7px 14px #775a2722;
+ font:800 11.5px 'Fredoka',sans-serif;letter-spacing:.2px;
+ animation:pikaStickerBob 2.8s ease-in-out infinite;
+ pointer-events:none;
+}
+.pika-box-badge img{
+ width:22px;height:22px;object-fit:contain;border-radius:50%;
+ background:#fff8d6;padding:1px;flex-shrink:0;
+}
+.card:nth-child(2n) .pika-box-badge{animation-delay:-1.2s}
+.card:nth-child(3n) .pika-box-badge{animation-delay:-2s}
+@keyframes pikaStickerBob{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-5px) rotate(-3deg)}}
+
+.card:hover{transform:perspective(950px) translateY(-10px) rotateX(4deg) rotateY(-3deg) translateZ(12px);box-shadow:0 14px 0 #e2d5f2,0 28px 48px #6b509522}
+.card h3{font-size:1.35rem;color:#4c3968;padding-right:98px}
 .card p{color:#746883}
-.icon{width:58px;height:58px;border-radius:19px;background:var(--card-accent,#eee7ff);color:#765bc1;font-size:1.65rem;box-shadow:0 5px 0 #e4d8f2}
+.icon{width:58px;height:58px;border-radius:19px;background:var(--card-accent,#eee7ff);color:#765bc1;font-size:1.65rem;box-shadow:0 5px 0 #e4d8f2;animation:iconWiggle 4s ease-in-out infinite}
+@keyframes iconWiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-7deg)}96%{transform:rotate(7deg)}}
 .about-panel{background:linear-gradient(145deg,#8870df,#ad95f3);color:#fff}
-.about-panel p{color:#f5f0ff}
+.about-panel h3,.about-panel p{color:#fff}
 .chip,.tag{background:#f0eaff;color:#6650a5;border-radius:999px;border:1px solid #e2d8fa}
 .chip:nth-child(3n+1),.tag:nth-child(3n+1){background:#fff0c7;color:#87641b}
 .chip:nth-child(3n+2),.tag:nth-child(3n+2){background:#e0f7ef;color:#357a65}
@@ -293,33 +207,103 @@ h2 span{color:#8064dc}
 .timeline:before{background:linear-gradient(#ffb9a8,#b8a4f2,#9bdcc9)}
 .item:before{background:#8267df;box-shadow:0 0 0 4px #fff,0 0 0 7px #d7cafa}
 .date{background:#fff0c9;color:#8c671b;border-radius:999px}
-.project{min-height:0;display:flex;flex-direction:column}
-.project .tags{margin-top:14px}
+.project{min-height:300px;display:flex;flex-direction:column}
 .project a{color:#7458c5}
-input,textarea{background:#fffdf8;border:2px solid #eee4f4;border-radius:16px;color:var(--ink);padding:15px}
-input:focus,textarea:focus{border-color:#9b85e8;box-shadow:0 0 0 4px #9b85e822}
-.status.ok{background:#e4f8ef;color:#286c56}
-.status.err{background:#fff0e9;color:#a94c46}
-footer{color:#77668a}
-.progress{background:linear-gradient(90deg,#ff9289,#ffd85a,#8bdcc3,#9d83ec)}
-/* Critical fix: never hide text when scroll animations or browser observers fail. */
-.reveal,.reveal.visible{
- opacity:1!important;visibility:visible!important;transform:none!important;
+.reveal,.reveal.visible{opacity:1!important;visibility:visible!important;transform:none!important}
+.card>*:not(.pika-box-badge){position:relative;z-index:1}
+
+/* === Pikachu Header Banner above the Game Box === */
+.pika-game-header{
+ display:flex;align-items:center;gap:12px;
+ margin-bottom:12px;padding:10px 14px;border-radius:20px;
+ background:linear-gradient(135deg,#fff3a8,#ffe169);
+ border:2px solid #fff;box-shadow:0 6px 0 #e8b83d;
 }
-.reveal h3,.reveal p,.reveal .date,.reveal .tags,.reveal a,.reveal .icon{
- opacity:1!important;visibility:visible!important;transform:none!important;
- animation:none!important;
+.pika-game-header img{
+ width:52px;height:52px;object-fit:contain;
+ background:#fffbe0;border-radius:16px;padding:4px;
+ border:2px solid #fff;box-shadow:0 4px 0 #dfb037;
+ animation:mascotBounce 2.6s ease-in-out infinite;
 }
-section:not(#home){animation:none!important;animation-timeline:auto!important}
-.card h3,.card p,.card .icon,.card .date,.card .tags{transform:none!important}
-.card:before{pointer-events:none;z-index:0}
-.card>*{position:relative;z-index:1}
-.item .card{min-height:0}
-.project{min-height:300px}
+.pika-game-header .pika-title{
+ font:700 1.2rem 'Fredoka',sans-serif;color:#5a3806;line-height:1.15;
+}
+.pika-game-header .pika-sub{
+ font-size:.8rem;font-weight:700;color:#855913;
+}
+
+/* === Interactive Pikachu Memory Match Game === */
+.pika-game{
+ margin:6px 0 4px;padding:16px;border:2px solid #fff;border-radius:22px;
+ background:linear-gradient(145deg,#fff7d7,#fff0e9 52%,#f0eaff);
+ box-shadow:0 7px 0 #e9d8f5,0 14px 28px #7457a51a;
+ position:relative;overflow:hidden;
+}
+.game-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.game-eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:1.7px;font-weight:900;color:#d17a70}
+.game-topline h4{font:600 1.15rem 'Fredoka',sans-serif;color:#4d3b68;line-height:1.2;margin:3px 0}
+.game-topline p{font-size:.8rem;color:#786a87;line-height:1.4}
+@keyframes mascotBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.game-stats{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:12px 0;padding:8px 12px;background:#ffffffd9;border:1px solid #fff;border-radius:14px;font-size:.78rem;color:#6b5887}
+.game-stats b{color:#5d49a5;font-size:.95rem}
+.memory-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:9px;
+ position:relative;z-index:1;
+}
+.mem-card{
+ aspect-ratio:1/1;border:0;border-radius:16px;cursor:pointer;
+ background:linear-gradient(145deg,#8d73ed,#6f56cf);
+ color:#fff;font:700 1.35rem 'Fredoka',sans-serif;
+ box-shadow:0 5px 0 #5640a3,0 8px 16px #5945a624;
+ display:grid;place-items:center;position:relative;
+ transition:transform .22s ease,background .22s ease,box-shadow .22s ease;
+ user-select:none;
+}
+.mem-card:hover:not(.flipped):not(.matched){transform:translateY(-3px) scale(1.03)}
+.mem-card.flipped,.mem-card.matched{
+ background:linear-gradient(145deg,#fffef4,#fff2bd);
+ color:#4d3b68;border:2px solid #ffd85a;
+ box-shadow:0 4px 0 #e7be46;
+}
+.mem-card.matched{
+ background:linear-gradient(145deg,#e4fbf2,#c6f5e3);
+ border-color:#7ad4b4;box-shadow:0 4px 0 #5eb898;
+ animation:matchPop .35s ease;
+}
+@keyframes matchPop{50%{transform:scale(1.1)}}
+.mem-card .face-back{font-size:1.25rem}
+.mem-card .face-front{display:none;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.mem-card.flipped .face-back,.mem-card.matched .face-back{display:none}
+.mem-card.flipped .face-front,.mem-card.matched .face-front{display:flex}
+.mem-card .face-front img{width:34px;height:34px;object-fit:contain}
+.mem-card .face-front span{font-size:1.45rem;line-height:1}
+.mem-card .face-front small{font-size:.62rem;font-weight:800;color:#6c460c}
+.game-banner{
+ margin-top:11px;padding:10px 12px;border-radius:14px;
+ background:#fff;border:2px solid #ffe074;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-size:.82rem;font-weight:800;color:#5a3806;
+}
+.game-reset{
+ border:0;border-radius:999px;background:#8064dc;color:#fff;
+ padding:7px 14px;font-weight:800;font-size:.76rem;
+ box-shadow:0 4px 0 #5945a6;cursor:pointer;white-space:nowrap;
+}
+.game-reset:hover{transform:translateY(-2px)}
+.game-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:.7rem;color:#857795}
+.game-bottom span:last-child{color:#a16b24;font-weight:900}
+
 @media(max-width:850px){
- .nav-links{background:#fffdf6;border:2px solid #fff}
- .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-links{display:none;position:absolute;top:65px;left:0;right:0;background:#fffdf6;border:2px solid #fff;border-radius:16px;padding:12px;flex-direction:column;box-shadow:var(--shadow)}
+ .nav-links.open{display:flex}
+ .nav-links a{text-align:center}
+ .menu-btn{display:grid;place-items:center;cursor:pointer}
+ #home{grid-template-columns:1fr;text-align:center;padding-top:130px;gap:0}
+ .hero-desc{margin-left:auto;margin-right:auto}
+ .actions,.socials{justify-content:center}
  .stage{min-height:370px}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pika-frame{width:min(68vw,310px);height:min(68vw,310px)}
 }
 @media(max-width:580px){
@@ -334,137 +318,17 @@ section:not(#home){animation:none!important;animation-timeline:auto!important}
  .pika-bubble{right:-6%;top:1%;font-size:.85rem;padding:5px 9px}
  .electric-bolt{font-size:2.1rem}
  .bolt-left{left:-6%}.bolt-right{right:-6%}
- .grid2,.grid3,.about-grid,.contact-grid{grid-template-columns:1fr}
- .card{padding:21px}
- .project{min-height:0}
- .section-head h2{font-size:2.3rem}
+ .grid2,.grid3{grid-template-columns:1fr}
+ .card{padding:22px 18px}
+ .pika-box-badge{right:10px;top:10px;font-size:10.5px;padding:2px 8px 2px 4px}
+ .pika-box-badge img{width:19px;height:19px}
+ .card h3{padding-right:86px}
+ .memory-grid{gap:7px}
+ .mem-card .face-front img{width:28px;height:28px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
-
-
-/* ===== Pikachu-inspired sticker on every card + stronger touch-friendly motion ===== */
-.card{position:relative;isolation:isolate;overflow:visible;transform-style:preserve-3d;will-change:transform}
-.card:after{
- content:"⚡ Pika!";position:absolute;z-index:4;right:13px;top:14px;
- display:flex;align-items:center;justify-content:center;gap:3px;
- min-width:65px;height:27px;padding:0 9px;border-radius:999px;
- background:linear-gradient(135deg,#fff3a6,#ffd84d);color:#76521a;
- border:2px solid #fff;box-shadow:0 3px 0 #e8b83d,0 7px 13px #775a2720;
- font:800 11px 'Fredoka',sans-serif;letter-spacing:.2px;
- animation:pikaStickerBob 2.8s ease-in-out infinite;
- pointer-events:none
-}
-.card:nth-child(2n):after{animation-delay:-1.2s}
-.card:nth-child(3n):after{animation-delay:-2s}
-@keyframes pikaStickerBob{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-5px) rotate(-4deg)}}
-.card:hover{transform:perspective(950px) translateY(-10px) rotateX(4deg) rotateY(-3deg) translateZ(12px)}
-.card:focus-within{transform:perspective(950px) translateY(-5px) rotateX(2deg)}
-/* Gentle ambient motion remains visible on touch screens, not only on mouse hover. */
-@keyframes cardFloat3D{
- 0%,100%{transform:perspective(1000px) translateY(0) rotateX(0) rotateY(0)}
- 50%{transform:perspective(1000px) translateY(-4px) rotateX(.7deg) rotateY(-.5deg)}
-}
-.grid2>.card,.grid3>.card,.timeline .card,.about-grid>.card,.contact-grid>.card{
- animation:cardFloat3D 6s ease-in-out infinite;
-}
-.grid2>.card:nth-child(2n),.grid3>.card:nth-child(3n),.timeline .card:nth-child(2n){animation-delay:-2.8s}
-.card>*{position:relative;z-index:1}
-.card h3{padding-right:62px}
-.card .icon{animation:iconWiggle 4s ease-in-out infinite}
-@keyframes iconWiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-7deg)}96%{transform:rotate(7deg)}}
-.btn-primary{animation:buttonGlow 3.2s ease-in-out infinite}
-@keyframes buttonGlow{50%{box-shadow:0 7px 0 #5945a6,0 0 0 6px #ffd85a28,0 16px 30px #7058d145}}
-#formStatus[hidden]{display:none!important}
-#mailFallback{display:inline-flex;margin-top:8px}
-.mail-note{font-size:.9rem;line-height:1.6;color:var(--muted);margin-top:8px}
-.status{border-radius:16px;padding:13px 15px;font-weight:800;line-height:1.5;margin-top:12px}
-.status.ok{background:#e4f8ef;color:#286c56}
-@media(max-width:580px){
- .card{padding:22px 18px}
- .card:after{right:10px;top:10px;min-width:58px;height:24px;font-size:10px}
- .card h3{padding-right:54px}
- .grid2>.card,.grid3>.card,.timeline .card,.about-grid>.card,.contact-grid>.card{animation-duration:7s}
-}
-@media(prefers-reduced-motion:reduce){
- .card,.card:after,.card .icon,.btn-primary{animation:none!important}
- .card:hover,.card:focus-within{transform:none!important}
-}
-
-
-/* === Interactive Pikachu-inspired star catcher === */
-.pika-game{
- margin:14px 0 20px;padding:16px;border:2px solid #fff;border-radius:22px;
- background:linear-gradient(145deg,#fff7d7,#fff0e9 52%,#f0eaff);
- box-shadow:0 7px 0 #e9d8f5,0 14px 28px #7457a51a;
- position:relative;overflow:hidden;transform-style:preserve-3d
-}
-.pika-game:before,.pika-game:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.pika-game:before{width:130px;height:130px;right:-45px;top:-65px;background:#ffd85a66}
-.pika-game:after{width:100px;height:100px;left:-50px;bottom:-60px;background:#9bd9f477}
-.game-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
-.game-eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:1.7px;font-weight:900;color:#d17a70}
-.game-topline h4{font:600 1.15rem 'Fredoka',sans-serif;color:#4d3b68;line-height:1.2;margin:3px 0}
-.game-topline p{font-size:.78rem;color:#786a87;line-height:1.4}
-.game-mascot{width:50px;height:50px;flex:0 0 50px;border-radius:17px;background:#ffdf69;border:3px solid #fff;display:grid;place-items:center;font-size:1.45rem;box-shadow:0 5px 0 #e8b946;animation:mascotBounce 2.6s ease-in-out infinite}
-@keyframes mascotBounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(5deg)}}
-.game-stats{display:flex;justify-content:space-between;gap:6px;margin:12px 0;padding:8px 10px;background:#ffffffc9;border:1px solid #fff;border-radius:13px;font-size:.75rem;color:#6b5887;position:relative;z-index:1}
-.game-stats b{color:#5d49a5;font-size:.9rem}
-.game-arena{height:178px;position:relative;overflow:hidden;border-radius:17px;border:2px dashed #d5c5f4;background:
- radial-gradient(circle at 20% 25%,#fff 0 2px,transparent 3px),
- radial-gradient(circle at 78% 70%,#fff 0 2px,transparent 3px),
- linear-gradient(135deg,#dff7ee,#e8e3ff 58%,#fff0c9);
- background-size:45px 45px,60px 60px,auto;touch-action:manipulation}
-.game-start-state,.game-result{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:12px;color:#594777}
-.game-start-state[hidden],.game-result[hidden]{display:none}
-.game-start-state b,.game-result b{font:600 1.15rem 'Fredoka',sans-serif}
-.game-start-state span:not(.game-big-star),.game-result span{font-size:.76rem;color:#76668b}
-.game-big-star{font-size:2rem;animation:starPulse 1.5s ease-in-out infinite}
-@keyframes starPulse{50%{transform:scale(1.25) rotate(12deg)}}
-.game-start{border:0;border-radius:999px;background:#8064dc;color:#fff;padding:8px 17px;font-weight:900;font-size:.78rem;box-shadow:0 4px 0 #5945a6;margin-top:5px;cursor:pointer;transition:transform .2s}
-.game-start:hover{transform:translateY(-3px) scale(1.04)}
-.game-target{position:absolute;width:42px;height:42px;border:0;border-radius:50%;background:#fff5bd;box-shadow:0 4px 0 #e8bc45,0 7px 13px #57427930;font-size:1.55rem;display:grid;place-items:center;cursor:pointer;animation:targetPop .24s cubic-bezier(.2,.8,.2,1);touch-action:manipulation}
-.game-target:active{transform:scale(.78)}
-@keyframes targetPop{from{transform:scale(.2) rotate(-35deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-.game-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:.67rem;color:#857795;position:relative;z-index:1}
-.game-bottom span:last-child{color:#a16b24;font-weight:900}
-.game-hit{position:absolute;pointer-events:none;font:900 1rem 'Fredoka';color:#e59a28;animation:hitFloat .6s ease-out forwards}
-@keyframes hitFloat{to{transform:translateY(-25px) scale(1.3);opacity:0}}
-/* Portfolio-wide depth and motion: smooth on touch, interactive on pointer devices. */
-.card{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.card:hover{box-shadow:0 14px 0 #e2d5f2,0 28px 48px #6b509522}
-.card .icon{transform:translateZ(16px)}
-section{scroll-margin-top:95px}
-.section-head{transform-style:preserve-3d}
-.section-head h2{animation:headingHover 5s ease-in-out infinite}
-@keyframes headingHover{0%,100%{transform:translateZ(0)}50%{transform:translateZ(10px)}}
-#contact .card{overflow:hidden}
-#contact form{display:grid;gap:12px}
-#contact input,#contact textarea{width:100%;min-width:0}
-#contact textarea{min-height:125px;resize:vertical}
-#contact .btn{justify-content:center}
-#contact .contact-line{overflow-wrap:anywhere}
-@media(max-width:580px){
- .pika-game{padding:12px;margin:12px 0 17px}
- .game-arena{height:170px}
- .game-stats{font-size:.68rem;padding:7px 6px}
- .game-mascot{width:43px;height:43px;flex-basis:43px}
- .game-bottom{font-size:.61rem}
- #contact .card{padding:18px}
-}
-@media(prefers-reduced-motion:reduce){
- .game-mascot,.game-big-star,.section-head h2{animation:none!important}
-}
-
-
-@media(max-width:820px){
- .menu-btn{display:grid;place-items:center;cursor:pointer}
- .nav-links{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;flex-direction:column;padding:12px;background:#fffdf7;border:2px solid #fff;border-radius:18px;box-shadow:0 12px 30px #5945a622}
- .nav-links.open{display:flex}
- .nav-links a{padding:11px 13px}
-}
-
 </style>
 </head>
 <body>
@@ -482,7 +346,7 @@ section{scroll-margin-top:95px}
 <h1 class="hero-title">Hello, I'm<span>Mansi.</span></h1>
 <div class="typing"><span id="typedText">Flutter Developer</span><span aria-hidden="true"> |</span></div>
 <p class="hero-desc">I love turning ideas into useful little digital experiences. I build mobile apps with Flutter and Dart, bring them to life with Firebase and APIs, and explore Android, Python, and creative problem-solving along the way.</p>
-<div class="actions"><a class="btn btn-primary" href="#projects">Explore Projects ↗</a><a class="btn btn-outline" href="#contact">Contact Me</a></div>
+<div class="actions"><a class="btn btn-primary" href="#projects">Explore Projects ↗</a><a class="btn btn-outline" href="#contact">Play Pikachu Game 🎮</a></div>
 <div class="socials"><a href="https://www.linkedin.com/in/mansi-sharma-android/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://github.com/mansiisharmaa" target="_blank" rel="noopener" aria-label="GitHub">GH</a><a href="mailto:mansisharma61703@gmail.com" aria-label="Email">✉</a></div>
 </div>
 <div class="stage" aria-label="Pikachu image with developer technology labels">
@@ -490,7 +354,7 @@ section{scroll-margin-top:95px}
 <div class="orbit" aria-hidden="true"></div>
 <span class="float-label fl1">Flutter · Dart</span><span class="float-label fl2">Kotlin · Android</span><span class="float-label fl3">Python · OpenCV</span>
 <div class="pika-frame">
-<span class="pika-bubble" aria-hidden="true">Pika!</span>
+<span class="pika-bubble" aria-hidden="true">Pikachu!</span>
 <span class="electric-bolt bolt-left" aria-hidden="true">ϟ</span>
 <span class="electric-bolt bolt-right" aria-hidden="true">ϟ</span>
 <img class="pika-photo"
@@ -502,6 +366,7 @@ section{scroll-margin-top:95px}
 <p class="image-credit">Pikachu artwork: <a href="https://www.pngall.com/pikachu-png/" target="_blank" rel="noopener">PNGAll</a></p>
 </div>
 </section>
+
 <section id="about">
 <div class="section-head"><div class="eyebrow">Profile</div><h2>About <span>Me</span></h2><p class="sub">A curious creator who enjoys learning by building, experimenting with ideas, and making technology feel simple and useful.</p></div>
 <div class="about-grid">
@@ -509,6 +374,7 @@ section{scroll-margin-top:95px}
 <div class="card reveal"><h3>Hi, I'm Mansi</h3><p>I'm Mansi, an MCA graduate who enjoys creating apps that solve everyday problems. Flutter and Dart are my main playground, and I also work with Firebase, REST APIs, SQLite, Kotlin, and Python automation.</p><p style="margin-top:10px">From a video-meeting app to a pharmacy inventory app, I like taking an idea from a sketch to a working screen. I learn by trying, testing, fixing, and making each version a little better.</p>
 <div class="chips"><span class="chip">MCA Graduate</span><span class="chip">Flutter & Dart</span><span class="chip">Kotlin Android</span><span class="chip">Firebase</span><span class="chip">Python Automation</span><span class="chip">Software Testing</span></div></div>
 </div></section>
+
 <section id="skills">
 <div class="section-head"><div class="eyebrow">My creative toolkit</div><h2>Skills & <span>Technologies</span></h2></div>
 <div class="grid2">
@@ -523,12 +389,14 @@ section{scroll-margin-top:95px}
 <div class="skill"><div class="skill-top"><span>Python & OpenCV</span><span>Working knowledge</span></div><div class="bar"><div class="fill" style="--w:65%"></div></div></div>
 <div class="skill"><div class="skill-top"><span>Manual / API Testing · Postman</span><span>Working knowledge</span></div><div class="bar"><div class="fill" style="--w:70%"></div></div></div></div>
 </div></section>
+
 <section id="education">
 <div class="section-head"><div class="eyebrow">My learning journey</div><h2>My <span>Education</span></h2></div>
 <div class="timeline">
 <div class="item reveal"><div class="card"><span class="date">2024 – 2026 · CGPA 6.9</span><h3>Master of Computer Applications (MCA)</h3><p><b>DAV University, Jalandhar</b></p><p>Postgraduate study in computer applications, software development, databases, and application technologies.</p></div></div>
 <div class="item reveal"><div class="card"><span class="date">2021 – 2024 · CGPA 6.4</span><h3>Bachelor of Computer Applications (BCA)</h3><p><b>KMV College, Jalandhar</b></p><p>Undergraduate foundation in programming, computer applications, and software technologies.</p></div></div>
 </div></section>
+
 <section id="experience">
 <div class="section-head"><div class="eyebrow">My work chapter</div><h2>Work <span>Experience</span></h2></div>
 <div class="timeline">
@@ -541,6 +409,7 @@ section{scroll-margin-top:95px}
 <div class="card reveal"><div class="icon">🤖</div><h3>Android Developer Trainee · 07 Services</h3><p>2 months — Developed native Android apps using Kotlin, MVVM, Retrofit, and Material Design; earned Kotlin Android certification.</p></div>
 <div class="card reveal"><div class="icon">🌐</div><h3>Web Developer Trainee · Bolt IoT</h3><p>2 months — Built responsive IoT dashboards using HTML5, CSS3, JavaScript, and live sensor data integration.</p></div>
 </div></section>
+
 <section id="projects">
 <div class="section-head"><div class="eyebrow">Things I've built</div><h2>Featured <span>Projects</span></h2><p class="sub">A few things I've enjoyed dreaming up, building, and bringing to life.</p></div>
 <div class="grid3">
@@ -550,14 +419,16 @@ section{scroll-margin-top:95px}
 <article class="card project reveal"><div class="icon">🕯️</div><h3>CandleRush</h3><p>Developed a five-screen Android application featuring navigation, lifecycle management, RecyclerView, and BottomNavigationView.</p><div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">XML</span></div><a href="https://github.com/mansiisharmaa" target="_blank" rel="noopener">GitHub profile ↗</a></article>
 <article class="card project reveal"><div class="icon">👁️</div><h3>Human Detection</h3><p>Applied HOG and OpenCV for people detection in images, achieving 85% accuracy on the test dataset.</p><div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">HOG</span></div><a href="https://github.com/mansiisharmaa" target="_blank" rel="noopener">GitHub profile ↗</a></article>
 </div></section>
+
 <section id="achievements">
 <div class="section-head"><div class="eyebrow">Beyond academics</div><h2>Certifications & <span>Achievements</span></h2></div>
 <div class="grid2">
 <div class="card reveal"><div class="icon">📜</div><h3>Technical Certifications</h3><p>Flutter Developer (DevSoft), StepSoft Certification, Mobile Developer with Flutter (Coder Root), Kotlin Android Development (07 Services), and Web Development (Bolt IoT).</p></div>
 <div class="card reveal"><div class="icon">🎖️</div><h3>NCC Leadership</h3><p>Awarded Best NCC Cadet among 200+ cadets, represented college at the National NCC Camp in Hyderabad, and led a 40+ member unit.</p></div>
 </div></section>
+
 <section id="contact">
-<div class="section-head"><div class="eyebrow">Say hello</div><h2>Let's <span>Make Something Fun</span></h2><p class="sub">Have an idea, an opportunity, or just want to say hi? I'd love to hear from you.</p></div>
+<div class="section-head"><div class="eyebrow">Say hello & Play</div><h2>Let's <span>Connect & Play</span></h2><p class="sub">Reach out anytime or play Pikachu's Memory Match right here!</p></div>
 <div class="contact-grid">
 <div class="card reveal"><h3>Contact information</h3>
 <a class="contact-line" href="mailto:mansisharma61703@gmail.com"><b>✉</b> mansisharma61703@gmail.com</a>
@@ -565,60 +436,76 @@ section{scroll-margin-top:95px}
 <a class="contact-line" href="https://github.com/mansiisharmaa" target="_blank" rel="noopener"><b>GH</b> GitHub Profile</a>
 <p style="margin-top:15px">Based in India · Open to Flutter, mobile app development, Android, and entry-level software roles.</p>
 </div>
-<div class="card reveal"><h3>Send me a little hello</h3>
 
-<div class="pika-game" id="pikaGame" aria-label="Pikachu star-catching mini game">
-  <div class="game-topline">
+<div class="card reveal">
+  <!-- Pikachu Name & Image right above the game box -->
+  <div class="pika-game-header">
+    <img src="https://zukan.pokemon.co.jp/zukan-api/up/images/index/5bb0cfd44302cd4df0c0c88d37457931.png"
+         alt="Pikachu"
+         onerror="this.onerror=null;this.src='https://www.pngall.com/wp-content/uploads/5/Pikachu.png'">
     <div>
-      <span class="game-eyebrow">A tiny break</span>
-      <h4>Help Pikachu catch stars! <span aria-hidden="true">⭐</span></h4>
-      <p>Tap the stars before the timer runs out.</p>
-    </div>
-    <div class="game-mascot" aria-hidden="true">⚡🐹</div>
-  </div>
-  <div class="game-stats" aria-live="polite">
-    <span>⭐ Score <b id="gameScore">0</b></span>
-    <span>⏱ Time <b id="gameTime">15</b>s</span>
-    <span>🏆 Best <b id="gameBest">0</b></span>
-  </div>
-  <div class="game-arena" id="gameArena">
-    <div class="game-start-state" id="gameStartState">
-      <span class="game-big-star" aria-hidden="true">🌟</span>
-      <b>Ready, star catcher?</b>
-      <span>Collect as many stars as you can in 15 seconds.</span>
-      <button class="game-start" id="gameStart" type="button">Start game ▶</button>
-    </div>
-    <div class="game-result" id="gameResult" hidden>
-      <b id="gameResultTitle">Nice catching!</b>
-      <span id="gameResultText">You collected 0 stars.</span>
-      <button class="game-start" id="gameAgain" type="button">Play again ↻</button>
+      <div class="pika-title">⚡ Pikachu's Memory Match</div>
+      <div class="pika-sub">Flip the cards and match all 6 pairs with Pikachu!</div>
     </div>
   </div>
-  <div class="game-bottom"><span id="gameHint">No downloads or sign-in — just a tiny game.</span><span>⚡ Pika power!</span></div>
+
+  <div class="pika-game" id="pikaGame" aria-label="Pikachu Memory Match Game">
+    <div class="game-topline">
+      <div>
+        <span class="game-eyebrow">Interactive Mini-Game</span>
+        <h4>Find Pikachu's Matching Cards! <span aria-hidden="true">🃏</span></h4>
+        <p>Tap two cards to flip them and find matching pairs.</p>
+      </div>
+    </div>
+
+    <div class="game-stats" aria-live="polite">
+      <span>🎯 Moves <b id="memMoves">0</b></span>
+      <span>✨ Matched <b id="memMatched">0</b>/6</span>
+      <span>🏆 Best <b id="memBest">—</b></span>
+    </div>
+
+    <div class="memory-grid" id="memoryGrid"></div>
+
+    <div class="game-banner">
+      <span id="memStatus">Tap any card to begin!</span>
+      <button class="game-reset" id="memReset" type="button">New Game ↻</button>
+    </div>
+
+    <div class="game-bottom">
+      <span>Match Pikachu &amp; friends in the fewest moves!</span>
+      <span>⚡ Pikachu Power!</span>
+    </div>
+  </div>
 </div>
-
-<form id="contactForm">
-<label class="sr-only" for="visitorName">Your name</label>
-<input name="name" id="visitorName" type="text" placeholder="Your name" autocomplete="name" required>
-<label class="sr-only" for="visitorEmail">Your email address</label>
-<input name="email" id="visitorEmail" type="email" placeholder="Your email address" autocomplete="email" required>
-<label class="sr-only" for="visitorMessage">Your message</label>
-<textarea name="message" id="visitorMessage" placeholder="Write your message..." required></textarea>
-<button class="btn btn-primary" id="submitBtn" type="submit">Send a little hello ✨</button>
-<div class="status" id="formStatus" role="status" aria-live="polite" hidden></div>
-<a class="btn btn-outline" id="mailFallback" href="mailto:mansisharma61703@gmail.com">Open email app ↗</a>
-<p class="mail-note">Your message will open in your email app, addressed to Mansi. Check the message and tap Send there.</p>
-</form>
-
-</div></div></section>
+</div></section>
 </main>
 <footer>© <span id="year"></span> Mansi · Built with care and code.</footer>
+
 <script>
 (() => {
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 
-  // Footer year and scroll progress.
+  const PIKA_IMG = "https://zukan.pokemon.co.jp/zukan-api/up/images/index/5bb0cfd44302cd4df0c0c88d37457931.png";
+  const PIKA_FALLBACK = "https://www.pngall.com/wp-content/uploads/5/Pikachu.png";
+
+  // Inject Pikachu name + Pikachu image badge onto EVERY .card box
+  $$('.card').forEach(card => {
+    if (card.querySelector('.pika-box-badge')) return;
+    const badge = document.createElement('div');
+    badge.className = 'pika-box-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    const img = document.createElement('img');
+    img.src = PIKA_IMG;
+    img.alt = 'Pikachu';
+    img.onerror = function(){ this.onerror = null; this.src = PIKA_FALLBACK; };
+    const label = document.createElement('span');
+    label.textContent = 'Pikachu';
+    badge.append(img, label);
+    card.appendChild(badge);
+  });
+
+  // Footer year and scroll progress
   $('#year').textContent = new Date().getFullYear();
   const progress = $('#progress');
   const updateProgress = () => {
@@ -628,7 +515,7 @@ section{scroll-margin-top:95px}
   window.addEventListener('scroll', updateProgress, {passive:true});
   updateProgress();
 
-  // Mobile navigation.
+  // Mobile navigation
   const menuBtn = $('#menuBtn');
   const navLinks = $('#navLinks');
   if (menuBtn && navLinks) {
@@ -644,7 +531,7 @@ section{scroll-margin-top:95px}
     }));
   }
 
-  // Animated role line.
+  // Animated role line
   const typed = $('#typedText');
   if (typed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const words = ['Flutter Developer','Mobile App Builder','Android Explorer','Creative Problem Solver'];
@@ -665,7 +552,7 @@ section{scroll-margin-top:95px}
     }, 1600);
   }
 
-  // Reveal sections progressively, without hiding content if observer is unavailable.
+  // Reveal sections progressively
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -680,7 +567,7 @@ section{scroll-margin-top:95px}
     $$('.reveal').forEach(el => el.classList.add('visible'));
   }
 
-  // Pointer tilt for desktop; touch devices keep a gentle CSS float instead.
+  // Pointer tilt for desktop
   if (matchMedia('(hover:hover) and (pointer:fine)').matches &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $$('.card').forEach(card => {
@@ -695,92 +582,135 @@ section{scroll-margin-top:95px}
     });
   }
 
-  // Contact form: static GitHub Pages cannot send mail in the background.
-  // Prepare a correctly addressed email draft; visitor presses Send in their mail app.
-  const contactForm = $('#contactForm');
-  if (contactForm) {
-    const statusBox = $('#formStatus');
-    const fallback = $('#mailFallback');
-    contactForm.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!contactForm.reportValidity()) return;
-      const name = contactForm.elements.name.value.trim();
-      const email = contactForm.elements.email.value.trim();
-      const message = contactForm.elements.message.value.trim();
-      const subject = encodeURIComponent('Portfolio hello from ' + name);
-      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message);
-      const target = 'mailto:mansisharma61703@gmail.com?subject=' + subject + '&body=' + body;
-      fallback.href = target;
-      statusBox.hidden = false;
-      statusBox.className = 'status ok';
-      statusBox.textContent = 'Your message is ready in your email app. If it did not open automatically, tap “Open email app” and press Send.';
-      window.location.href = target;
-    });
-  }
+  // Pikachu Memory Card Match Game
+  const grid = $('#memoryGrid');
+  if (grid) {
+    const movesEl = $('#memMoves');
+    const matchedEl = $('#memMatched');
+    const bestEl = $('#memBest');
+    const statusEl = $('#memStatus');
+    const resetBtn = $('#memReset');
 
-  // Pikachu Star Catch mini-game: no API, account, or external dependency needed.
-  const arena = $('#gameArena');
-  if (arena) {
-    const scoreEl = $('#gameScore'), timeEl = $('#gameTime'), bestEl = $('#gameBest');
-    const startState = $('#gameStartState'), resultPanel = $('#gameResult');
-    const resultTitle = $('#gameResultTitle'), resultText = $('#gameResultText');
-    const startBtn = $('#gameStart'), againBtn = $('#gameAgain');
-    let score = 0, time = 15, timer = null, spawnTimer = null, playing = false;
-    let best = 0;
-    try { best = Number(localStorage.getItem('mansiPikaBest') || 0); } catch(e) {}
-    bestEl.textContent = best;
+    const pairsData = [
+      { id: 'pikachu', isImg: true, label: 'Pikachu' },
+      { id: 'bolt', icon: '⚡', label: 'Thunder' },
+      { id: 'berry', icon: '🍓', label: 'Berry' },
+      { id: 'star', icon: '🌟', label: 'Star' },
+      { id: 'fire', icon: '🔥', label: 'Charm' },
+      { id: 'leaf', icon: '🍃', label: 'Leaf' }
+    ];
 
-    function clearTargets(){ $$('.game-target', arena).forEach(node => node.remove()); }
-    function endGame(){
-      playing = false;
-      clearInterval(timer); clearInterval(spawnTimer); clearTargets();
-      resultPanel.hidden = false;
-      resultTitle.textContent = score >= 12 ? 'Super star catcher! ⚡' : score >= 6 ? 'Pika-tastic! 🌟' : 'Nice try! 💛';
-      resultText.textContent = `You caught ${score} star${score===1?'':'s'} in 15 seconds.`;
-      if (score > best) {
-        best = score; bestEl.textContent = best;
-        try { localStorage.setItem('mansiPikaBest', String(best)); } catch(e) {}
-        resultText.textContent += ' New personal best!';
+    let flipped = [];
+    let matchedCount = 0;
+    let moves = 0;
+    let locked = false;
+    let bestMoves = null;
+    try {
+      const saved = localStorage.getItem('mansiPikaMemBest');
+      if (saved) bestMoves = Number(saved);
+    } catch(e) {}
+    bestEl.textContent = bestMoves ? bestMoves + ' moves' : '—';
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
       }
-      startBtn.textContent = 'Play again ↻';
+      return a;
     }
-    function spawnStar(){
-      if (!playing) return;
-      const target = document.createElement('button');
-      target.type = 'button';
-      target.className = 'game-target';
-      target.setAttribute('aria-label','Catch star');
-      target.textContent = ['⭐','🌟','⚡'][Math.floor(Math.random()*3)];
-      const maxX = Math.max(0, arena.clientWidth - 48);
-      const maxY = Math.max(0, arena.clientHeight - 48);
-      target.style.left = Math.round(Math.random()*maxX) + 'px';
-      target.style.top = Math.round(Math.random()*maxY) + 'px';
-      target.addEventListener('click', () => {
-        if (!playing) return;
-        score++; scoreEl.textContent = score;
-        const pop = document.createElement('span');
-        pop.className = 'game-hit'; pop.textContent = '+1';
-        pop.style.left = target.style.left; pop.style.top = target.style.top;
-        arena.appendChild(pop); setTimeout(()=>pop.remove(),620);
-        target.remove(); spawnStar();
-      }, {once:true});
-      arena.appendChild(target);
-      setTimeout(()=>{ if(target.isConnected) target.remove(); },1250);
+
+    function initMemoryGame() {
+      grid.innerHTML = '';
+      flipped = [];
+      matchedCount = 0;
+      moves = 0;
+      locked = false;
+      movesEl.textContent = '0';
+      matchedEl.textContent = '0';
+      statusEl.textContent = 'Tap any card to begin!';
+
+      const deck = shuffle([...pairsData, ...pairsData]);
+      deck.forEach((item, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mem-card';
+        btn.dataset.pair = item.id;
+        btn.setAttribute('aria-label', 'Hidden card ' + (index + 1));
+
+        const back = document.createElement('span');
+        back.className = 'face-back';
+        back.textContent = '⚡';
+
+        const front = document.createElement('span');
+        front.className = 'face-front';
+        if (item.isImg) {
+          const img = document.createElement('img');
+          img.src = PIKA_IMG;
+          img.alt = 'Pikachu';
+          img.onerror = function(){ this.onerror = null; this.src = PIKA_FALLBACK; };
+          front.appendChild(img);
+        } else {
+          const icon = document.createElement('span');
+          icon.textContent = item.icon;
+          front.appendChild(icon);
+        }
+        const lbl = document.createElement('small');
+        lbl.textContent = item.label;
+        front.appendChild(lbl);
+
+        btn.append(back, front);
+        btn.addEventListener('click', () => handleFlip(btn, item));
+        grid.appendChild(btn);
+      });
     }
-    function startGame(){
-      clearInterval(timer); clearInterval(spawnTimer);
-      clearTargets(); score=0; time=15; playing=true;
-      scoreEl.textContent=score; timeEl.textContent=time;
-      startState.hidden=true; resultPanel.hidden=true;
-      spawnStar();
-      spawnTimer=setInterval(spawnStar,720);
-      timer=setInterval(()=>{
-        time--; timeEl.textContent=time;
-        if(time<=0) endGame();
-      },1000);
+
+    function handleFlip(cardBtn, item) {
+      if (locked || cardBtn.classList.contains('flipped') || cardBtn.classList.contains('matched')) return;
+
+      cardBtn.classList.add('flipped');
+      cardBtn.setAttribute('aria-label', item.label);
+      flipped.push({ btn: cardBtn, id: item.id });
+
+      if (flipped.length === 2) {
+        moves++;
+        movesEl.textContent = String(moves);
+        const [first, second] = flipped;
+
+        if (first.id === second.id) {
+          first.btn.classList.add('matched');
+          second.btn.classList.add('matched');
+          flipped = [];
+          matchedCount++;
+          matchedEl.textContent = String(matchedCount);
+
+          if (matchedCount === pairsData.length) {
+            statusEl.textContent = `🎉 Pikachu wins! Cleared in ${moves} moves!`;
+            if (!bestMoves || moves < bestMoves) {
+              bestMoves = moves;
+              bestEl.textContent = bestMoves + ' moves';
+              try { localStorage.setItem('mansiPikaMemBest', String(bestMoves)); } catch(e) {}
+            }
+          } else {
+            statusEl.textContent = `⚡ Pika-match! ${pairsData.length - matchedCount} pairs left!`;
+          }
+        } else {
+          locked = true;
+          statusEl.textContent = 'Not a match — try again!';
+          setTimeout(() => {
+            first.btn.classList.remove('flipped');
+            second.btn.classList.remove('flipped');
+            first.btn.setAttribute('aria-label', 'Hidden card');
+            second.btn.setAttribute('aria-label', 'Hidden card');
+            flipped = [];
+            locked = false;
+          }, 700);
+        }
+      }
     }
-    startBtn.addEventListener('click', startGame);
-    againBtn.addEventListener('click', startGame);
+
+    resetBtn.addEventListener('click', initMemoryGame);
+    initMemoryGame();
   }
 })();
 </script>
