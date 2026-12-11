@@ -63,6 +63,9 @@ figcaption { padding: .6rem .1rem .1rem; }
 .frame h3 { font-size: clamp(2.75rem, 5.4vw, 5.7rem); margin-block: .62rem .95rem; font-weight: 800; }
 .frame-copy > p:not(.stack) { margin-bottom: .85rem; max-width: 40ch; }
 .frame-copy a, .footer-links a { font-weight: 700; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; }
+.preview-toggle { background: var(--night); color: var(--paper); border: 1px solid var(--night); border-radius: 3rem; padding: .4rem .88rem; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+.preview-toggle:hover { background: var(--olive); }
 .more-work { margin-top: 4.4rem; }
 .more-work h2 { font-size: clamp(3rem, 6vw, 5rem); }
 .about { background: #dbd8b9; padding-block: 4.2rem; }
@@ -86,7 +89,9 @@ footer { background: var(--olive); color: var(--paper); padding-block: 3.5rem; }
   .hero-copy { animation: develop .65s ease-out both; }
   .contact-sheet { animation: develop .85s .09s ease-out both; }
   .in-view .frame-copy { animation: develop .55s ease-out; }
+  .in-view :is(.screen-pair, .landscape-print) { animation: reveal-print .72s ease-out; }
   @keyframes develop { from { opacity: .25; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+  @keyframes reveal-print { from { opacity: .55; translate: 0 1.1rem; } to { opacity: 1; translate: 0; } }
 }
 @media (max-width: 700px) {
   .site-nav { inset-block-start: .85rem; gap: .45rem; }
