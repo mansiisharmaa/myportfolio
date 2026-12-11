@@ -46,30 +46,25 @@ h1 span { color: var(--amber); }
 .work { position: relative; padding-block: 5rem; }
 .work::before { content: ""; position: absolute; inset: -.72rem 0 auto; height: 1.45rem; background: linear-gradient(var(--night),var(--night)) top/100% .26rem no-repeat, repeating-linear-gradient(90deg,var(--night) 0 .8rem,transparent .8rem 1.75rem) center/100% .55rem no-repeat, linear-gradient(var(--night),var(--night)) bottom/100% .25rem no-repeat; }
 h2 { font-size: clamp(3.45rem, 7vw, 7rem); text-transform: uppercase; font-weight: 900; letter-spacing: -.02em; }
-.frame { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5.5rem); margin-top: 2.4rem; padding: clamp(1.6rem, 5vw, 4rem); background: #e8dfc5; }
-.frame-reverse { background: #d8d9ba; }
-.frame-reverse > .screen-pair { order: 2; }
-.screen-pair { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; align-items: start; }
-.project-print { width: min(100%, 16rem); justify-self: center; padding: .55rem; box-shadow: 0 .85rem 1.6rem #37332142; }
+.frame { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy media"; align-items: center; gap: clamp(1.8rem, 4vw, 4.5rem); margin-top: 2.35rem; padding: clamp(1.6rem, 4.7vw, 3.5rem); background: #e8dfc5; }
+.frame-reverse { grid-template-areas: "media copy"; background: #d8d9ba; }
+.frame-copy { grid-area: copy; }
+.screen-pair, .landscape-print { grid-area: media; justify-self: center; }
+.screen-pair { width: min(96%, 23.5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .84fr); gap: .65rem; align-items: center; padding: .65rem .45rem; }
+.project-print { width: 100%; padding: .55rem; transform: rotate(-5deg); box-shadow: 0 .85rem 1.6rem #37332142; }
+.project-print:focus-within { z-index: 1; }
 .project-print a { display: block; }
-.project-print:nth-child(2) { margin-top: 1.25rem; }
+.screen-pair .project-print:nth-child(2) { margin-top: 1.7rem; transform: rotate(7deg); }
 .project-print img { height: auto; width: 100%; background: #eeeadc; }
+.landscape-print { width: min(90%, 20.5rem); }
+.frame-reverse .landscape-print { transform: rotate(5deg); }
 figcaption { padding: .6rem .1rem .1rem; }
 .project-print figcaption { font-size: clamp(.58rem, 1.05vw, .76rem); }
-.frame h3 { font-size: clamp(3rem, 6vw, 6.4rem); margin-block: .62rem .95rem; font-weight: 800; }
+.frame h3 { font-size: clamp(2.75rem, 5.4vw, 5.7rem); margin-block: .62rem .95rem; font-weight: 800; }
 .frame-copy > p:not(.stack) { margin-bottom: .85rem; max-width: 40ch; }
 .frame-copy a, .footer-links a { font-weight: 700; }
 .more-work { margin-top: 4.4rem; }
 .more-work h2 { font-size: clamp(3rem, 6vw, 5rem); }
-.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
-.project-card { min-width: 0; background: #eee3ca; border: 1px solid #d8cab0; }
-.project-card figure { padding: .6rem .6rem 0; }
-.project-card img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; background: #393720; }
-.project-card:last-child img { object-fit: contain; }
-.project-card figcaption { padding: .45rem .15rem .1rem; color: #54503d; font-size: .68rem; }
-.project-card-copy { padding: .9rem 1rem 1.35rem; }
-.project-card-copy h3 { margin: .45rem 0 .55rem; font-size: clamp(1.75rem, 4vw, 2.65rem); }
-.project-card-copy a { display: inline-block; margin-top: .55rem; font-weight: 700; }
 .about { background: #dbd8b9; padding-block: 4.2rem; }
 .about-inner { display: grid; grid-template-columns: .9fr 1fr; gap: 2rem; align-items: start; }
 .about p { margin-bottom: .7rem; max-width: 55ch; }
@@ -102,9 +97,8 @@ footer { background: var(--olive); color: var(--paper); padding-block: 3.5rem; }
   .hero-inner { grid-template-columns: 1fr; padding-top: 6.4rem; padding-bottom: 3.5rem; }
   h1 { font-size: clamp(4.7rem, 16vw, 7.5rem); }
   .contact-sheet { margin: 1.5rem auto 0; width: min(94%, 27rem); padding-bottom: 0; }
-  .frame, .experience-grid, .about-inner { grid-template-columns: 1fr; gap: 1.7rem; }
-  .frame-reverse > .screen-pair { order: 0; }
-  .project-grid { grid-template-columns: 1fr; }
+  .frame, .experience-grid, .about-inner { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
+  .frame, .frame-reverse { grid-template-areas: "copy" "media"; }
   .experience-grid > div:last-child { border: 0; padding-left: 0; }
 }
 @media (max-width: 360px) {
