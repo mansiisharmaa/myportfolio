@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#172554">
-<meta name="description" content="Mansi — MCA graduate and Flutter Developer. Portfolio, mobile apps, Python automation and Android projects.">
-<title>Mansi | Flutter & Mobile Developer</title>
+<meta name="description" content="Mansi Sharma builds Flutter and Android apps and Python automation tools. See selected projects, experience, and CV.">
+<title>Mansi Sharma | Flutter &amp; Android Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -329,6 +329,24 @@ h2 span{color:#8064dc}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+/* Portfolio content and project preview */
+.hero-title{animation:none;font-size:clamp(2.8rem,6.5vw,5rem);letter-spacing:-.055em}
+.hero-title span{font-size:clamp(1.4rem,3vw,2.3rem);letter-spacing:-.025em;margin-top:.55rem;color:var(--blue2)}
+.workflow-preview{width:100%;max-width:440px;margin-inline:auto;padding:clamp(20px,4vw,34px);text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.workflow-preview figcaption{display:grid;margin-bottom:14px}
+.workflow-preview figcaption strong{font:600 1.7rem 'Fredoka',sans-serif}
+.workflow-preview figcaption span,.workflow-preview li span{display:block;color:var(--muted);font-size:.92rem}
+.workflow-preview ol{list-style:none;display:grid;gap:8px;counter-reset:workflow;margin-bottom:15px}
+.workflow-preview li{counter-increment:workflow;position:relative;padding:9px 12px 9px 50px;border-radius:12px;background:#f3efff}
+.workflow-preview li::before{content:counter(workflow);display:grid;place-items:center;position:absolute;left:12px;top:13px;width:26px;height:26px;border-radius:50%;background:#e2d7ff;color:#3d286b;font-weight:800}
+.workflow-preview a,.other-projects summary{color:var(--blue2);font-weight:800}
+.other-projects{margin-top:20px;padding:14px 18px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.other-projects summary{cursor:pointer}
+.other-projects ul{padding-left:1.3rem;margin-top:10px}
+.other-projects li + li{margin-top:.5rem}
+.game-panel{max-width:670px;margin-inline:auto}
+#dealconnect{scroll-margin-top:16px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue2);outline-offset:4px}
 </style>
 </head>
 <body>
@@ -336,35 +354,42 @@ h2 span{color:#8064dc}
 <header><nav class="nav" aria-label="Main navigation">
 <a class="logo" href="#home">Mansi<span>.</span></a>
 <ul class="nav-links" id="navLinks">
-<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#home">Home</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
 </ul><button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
 </nav></header>
 <main>
 <section id="home">
 <div>
-<span class="kicker">Curious mind · Creative app builder</span>
-<h1 class="hero-title">Hello, I'm<span>Mansi.</span></h1>
-<div class="typing"><span id="typedText">Flutter Developer</span><span aria-hidden="true"> |</span></div>
-<p class="hero-desc">I love turning ideas into useful little digital experiences. I build mobile apps with Flutter and Dart, bring them to life with Firebase and APIs, and explore Android, Python, and creative problem-solving along the way.</p>
-<div class="actions"><a class="btn btn-primary" href="#projects">Explore Projects ↗</a><a class="btn btn-outline" href="#contact">Play Pikachu Game 🎮</a></div>
+<h1 class="hero-title">Mansi Sharma<span>Flutter &amp; Android Developer</span></h1>
+<p class="hero-desc">I build mobile apps with Flutter, Firebase, and SQLite, including a deals app with role-based access and an offline pharmacy inventory app. At 99 Marketing Services, I build Python tools for outreach and support workflows.</p>
+<div class="actions"><a class="btn btn-primary" href="#projects">View projects</a><a class="btn btn-outline" href="Mansi.pdf" download="Mansi-Sharma-CV.pdf">Download CV</a></div>
 <div class="socials"><a href="https://www.linkedin.com/in/mansi-sharma-android/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://github.com/mansiisharmaa" target="_blank" rel="noopener" aria-label="GitHub">GH</a><a href="mailto:mansisharma61703@gmail.com" aria-label="Email">✉</a></div>
 </div>
-<div class="stage" aria-label="Pikachu image with developer technology labels">
-<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span><span class="spark s3" aria-hidden="true">★</span>
-<div class="orbit" aria-hidden="true"></div>
-<span class="float-label fl1">Flutter · Dart</span><span class="float-label fl2">Kotlin · Android</span><span class="float-label fl3">Python · OpenCV</span>
-<div class="pika-frame">
-<span class="pika-bubble" aria-hidden="true">Pikachu!</span>
-<span class="electric-bolt bolt-left" aria-hidden="true">ϟ</span>
-<span class="electric-bolt bolt-right" aria-hidden="true">ϟ</span>
-<img class="pika-photo"
-     src="https://zukan.pokemon.co.jp/zukan-api/up/images/index/5bb0cfd44302cd4df0c0c88d37457931.png"
-     alt="Pikachu, the cheerful yellow Pokémon character"
-     loading="eager" decoding="async"
-     onerror="this.onerror=null;this.src='https://www.pngall.com/wp-content/uploads/5/Pikachu.png'">
+<figure class="workflow-preview" aria-labelledby="workflow-title">
+  <figcaption><strong id="workflow-title">DealConnect</strong><span>Account approval workflow</span></figcaption>
+  <ol>
+    <li><strong>Create an account</strong><span>Buyer or seller signs up</span></li>
+    <li><strong>Review the request</strong><span>An admin approves access</span></li>
+    <li><strong>Open the dashboard</strong><span>The app routes users to their role</span></li>
+  </ol>
+  <a href="#dealconnect">See the project <span aria-hidden="true">↓</span></a>
+</figure>
+</section>
+
+<section id="projects">
+<div class="section-head"><h2>Featured <span>Projects</span></h2></div>
+<div class="grid2">
+<article class="card project reveal" id="dealconnect"><h3>DealConnect</h3><p>I built Firebase sign-in, admin approval, and Firestore data models for admins, buyers, and sellers. Live listeners update deal screens as records change.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase Auth</span><span class="tag">Firestore</span></div><a href="https://github.com/mansiisharmaa/dealconnect_moblieapp">View DealConnect code ↗</a></article>
+<article class="card project reveal"><h3>Medical Store Inventory</h3><p>I built an offline-first pharmacy app that stores medicine, supplier, and billing records locally. I added validation for record changes so the workflow can run without an internet connection.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">SQFlite</span></div><a href="https://github.com/mansiisharmaa/Medical-Store-App">View Medical Store code ↗</a></article>
 </div>
-<p class="image-credit">Pikachu artwork: <a href="https://www.pngall.com/pikachu-png/" target="_blank" rel="noopener">PNGAll</a></p>
-</div>
+<details class="other-projects">
+<summary>More projects</summary>
+<ul>
+<li><strong>Connect Call.</strong> Built a real-time video meeting app using Flutter and ZEGOCLOUD during training.</li>
+<li><strong>CandleRush.</strong> Built a five-screen native Android app in Kotlin with lifecycle-aware navigation and Material Design components.</li>
+<li><strong>Human Detection.</strong> Used HOG and OpenCV to detect people in images.</li>
+</ul>
+</details>
 </section>
 
 <section id="about">
@@ -400,36 +425,25 @@ h2 span{color:#8064dc}
 <section id="experience">
 <div class="section-head"><div class="eyebrow">My work chapter</div><h2>Work <span>Experience</span></h2></div>
 <div class="timeline">
-<div class="item reveal"><div class="card"><span class="date">October 2026 – Present</span><h3>Python Developer</h3><p><b>99 Marketing Services</b></p><p>Developed Python-based outreach automation tools and built a ticketing system to organize support requests and internal workflows.</p></div></div>
+<div class="item reveal"><div class="card"><span class="date">October 2026 – Present</span><h3>Python Developer &amp; Digital Marketing Executive</h3><p><b>99 Marketing Services</b></p><p>Developed Python tools to automate outreach tasks.</p><p>Built an internal ticketing system to organize support requests and track their progress.</p></div></div>
 </div>
 <div class="section-head" style="margin-top:45px"><div class="eyebrow">Practical learning</div><h2>Industrial <span>Training</span></h2></div>
 <div class="grid2">
-<div class="card reveal"><div class="icon">📹</div><h3>Flutter Developer Trainee · Defsoft</h3><p>3 months — Developed Connect Call, a real-time video meeting application using Flutter and ZEGOCLOUD.</p></div>
+<div class="card reveal"><div class="icon">📹</div><h3>Flutter Developer Trainee · DevSoft</h3><p>3 months — Developed Connect Call, a real-time video meeting application using Flutter and ZEGOCLOUD.</p></div>
 <div class="card reveal"><div class="icon">📲</div><h3>Flutter & Dart Developer Trainee · Coder Root</h3><p>2 months — Built responsive cross-platform Flutter apps with REST API and Firebase integration; earned Flutter certification.</p></div>
-<div class="card reveal"><div class="icon">🤖</div><h3>Android Developer Trainee · 07 Services</h3><p>2 months — Developed native Android apps using Kotlin, MVVM, Retrofit, and Material Design; earned Kotlin Android certification.</p></div>
+<div class="card reveal"><div class="icon">🤖</div><h3>Android Developer Trainee · O7 Services</h3><p>2 months — Developed native Android apps using Kotlin, MVVM, Retrofit, and Material Design; earned Kotlin Android certification.</p></div>
 <div class="card reveal"><div class="icon">🌐</div><h3>Web Developer Trainee · Bolt IoT</h3><p>2 months — Built responsive IoT dashboards using HTML5, CSS3, JavaScript, and live sensor data integration.</p></div>
-</div></section>
-
-<section id="projects">
-<div class="section-head"><div class="eyebrow">Things I've built</div><h2>Featured <span>Projects</span></h2><p class="sub">A few things I've enjoyed dreaming up, building, and bringing to life.</p></div>
-<div class="grid3">
-<article class="card project reveal"><div class="icon">📹</div><h3>Connect Call</h3><p>Developed a real-time video meeting and conferencing application similar to Google Meet and Zoom using Flutter and ZEGOCLOUD SDK integration.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">ZEGOCLOUD</span></div><a href="https://github.com/mansiisharmaa" target="_blank" rel="noopener">GitHub profile ↗</a></article>
-<article class="card project reveal"><div class="icon">🏡</div><h3>DealConnect App</h3><p>Built Firebase Authentication with admin approval, role-based Firestore models for admin, buyer and seller, and real-time UI listeners.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">Dart</span></div><a href="https://github.com/mansiisharmaa" target="_blank" rel="noopener">GitHub profile ↗</a></article>
-<article class="card project reveal"><div class="icon">💊</div><h3>Medical Store Inventory App</h3><p>Developed an offline-first pharmacy inventory app for medicines, suppliers, and billing using SQFlite with CRUD validation.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">SQLite</span><span class="tag">Dart</span></div><a href="https://github.com/mansiisharmaa" target="_blank" rel="noopener">GitHub profile ↗</a></article>
-<article class="card project reveal"><div class="icon">🕯️</div><h3>CandleRush</h3><p>Developed a five-screen Android application featuring navigation, lifecycle management, RecyclerView, and BottomNavigationView.</p><div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">XML</span></div><a href="https://github.com/mansiisharmaa" target="_blank" rel="noopener">GitHub profile ↗</a></article>
-<article class="card project reveal"><div class="icon">👁️</div><h3>Human Detection</h3><p>Applied HOG and OpenCV for people detection in images, achieving 85% accuracy on the test dataset.</p><div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">HOG</span></div><a href="https://github.com/mansiisharmaa" target="_blank" rel="noopener">GitHub profile ↗</a></article>
 </div></section>
 
 <section id="achievements">
 <div class="section-head"><div class="eyebrow">Beyond academics</div><h2>Certifications & <span>Achievements</span></h2></div>
 <div class="grid2">
-<div class="card reveal"><div class="icon">📜</div><h3>Technical Certifications</h3><p>Flutter Developer (DevSoft), StepSoft Certification, Mobile Developer with Flutter (Coder Root), Kotlin Android Development (07 Services), and Web Development (Bolt IoT).</p></div>
+<div class="card reveal"><div class="icon">📜</div><h3>Technical Certifications</h3><p>Flutter Developer (DevSoft), StepSoft Certification, Mobile Developer with Flutter (Coder Root), Kotlin Android Development (O7 Services), and Web Development (Bolt IoT).</p></div>
 <div class="card reveal"><div class="icon">🎖️</div><h3>NCC Leadership</h3><p>Awarded Best NCC Cadet among 200+ cadets, represented college at the National NCC Camp in Hyderabad, and led a 40+ member unit.</p></div>
 </div></section>
 
 <section id="contact">
-<div class="section-head"><div class="eyebrow">Say hello & Play</div><h2>Let's <span>Connect & Play</span></h2><p class="sub">Reach out anytime or play Pikachu's Memory Match right here!</p></div>
-<div class="contact-grid">
+<div class="section-head"><h2>Contact</h2></div>
 <div class="card reveal"><h3>Contact information</h3>
 <a class="contact-line" href="mailto:mansisharma61703@gmail.com"><b>✉</b> mansisharma61703@gmail.com</a>
 <a class="contact-line" href="https://www.linkedin.com/in/mansi-sharma-android/" target="_blank" rel="noopener"><b>in</b> LinkedIn Profile</a>
@@ -437,8 +451,10 @@ h2 span{color:#8064dc}
 <p style="margin-top:15px">Based in India · Open to Flutter, mobile app development, Android, and entry-level software roles.</p>
 </div>
 
-<div class="card reveal">
-  <!-- Pikachu Name & Image right above the game box -->
+</section>
+<section id="playground">
+<div class="section-head"><h2>Playground</h2></div>
+<div class="card reveal game-panel">
   <div class="pika-game-header">
     <img src="https://zukan.pokemon.co.jp/zukan-api/up/images/index/5bb0cfd44302cd4df0c0c88d37457931.png"
          alt="Pikachu"
@@ -477,7 +493,7 @@ h2 span{color:#8064dc}
     </div>
   </div>
 </div>
-</div></section>
+</section>
 </main>
 <footer>© <span id="year"></span> Mansi · Built with care and code.</footer>
 
@@ -488,22 +504,6 @@ h2 span{color:#8064dc}
 
   const PIKA_IMG = "https://zukan.pokemon.co.jp/zukan-api/up/images/index/5bb0cfd44302cd4df0c0c88d37457931.png";
   const PIKA_FALLBACK = "https://www.pngall.com/wp-content/uploads/5/Pikachu.png";
-
-  // Inject Pikachu name + Pikachu image badge onto EVERY .card box
-  $$('.card').forEach(card => {
-    if (card.querySelector('.pika-box-badge')) return;
-    const badge = document.createElement('div');
-    badge.className = 'pika-box-badge';
-    badge.setAttribute('aria-hidden', 'true');
-    const img = document.createElement('img');
-    img.src = PIKA_IMG;
-    img.alt = 'Pikachu';
-    img.onerror = function(){ this.onerror = null; this.src = PIKA_FALLBACK; };
-    const label = document.createElement('span');
-    label.textContent = 'Pikachu';
-    badge.append(img, label);
-    card.appendChild(badge);
-  });
 
   // Footer year and scroll progress
   $('#year').textContent = new Date().getFullYear();
@@ -529,27 +529,6 @@ h2 span{color:#8064dc}
       menuBtn.setAttribute('aria-expanded','false');
       menuBtn.textContent = '☰';
     }));
-  }
-
-  // Animated role line
-  const typed = $('#typedText');
-  if (typed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const words = ['Flutter Developer','Mobile App Builder','Android Explorer','Creative Problem Solver'];
-    let word = 0, char = words[0].length, deleting = true;
-    setTimeout(function typeLoop(){
-      const current = words[word];
-      if (deleting) {
-        char--;
-        typed.textContent = current.slice(0, Math.max(0,char));
-        if (char <= 0) { deleting=false; word=(word+1)%words.length; setTimeout(typeLoop,350); return; }
-      } else {
-        const next = words[word];
-        char++;
-        typed.textContent = next.slice(0,char);
-        if (char >= next.length) { deleting=true; setTimeout(typeLoop,1350); return; }
-      }
-      setTimeout(typeLoop, deleting ? 48 : 85);
-    }, 1600);
   }
 
   // Reveal sections progressively
@@ -715,3 +694,4 @@ h2 span{color:#8064dc}
 })();
 </script>
 </body></html>
+
