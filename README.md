@@ -2,12 +2,14 @@
 
 [Open the portfolio](https://mansiisharmaa.github.io/myportfolio/) · [Download the CV](https://mansiisharmaa.github.io/myportfolio/Mansi.pdf)
 
-Portfolio for Mansi Sharma, a Flutter and Android developer who builds Python automation tools. The film-print layout presents screenshots from DealConnect and Medical Store Inventory.
+Portfolio for Mansi Sharma, a Flutter and Android developer who builds Python automation tools. The film-print layout presents screenshots from running apps, project illustrations, and output from a computer vision notebook.
 
 ## Featured work
 
-- [DealConnect](https://github.com/mansiisharmaa/dealconnect_moblieapp) — account approval, role-based access, and live Firestore updates.
-- [Medical Store Inventory](https://github.com/mansiisharmaa/Medical-Store-App) — offline medicine, supplier, and billing records.
+- [DealConnect](https://github.com/mansiisharmaa/dealconnect_moblieapp) — sign-in and a buyer dashboard populated with fictional property listings.
+- [Medical Store Inventory](https://github.com/mansiisharmaa/Medical-Store-App) — dashboard and offline inventory populated with demo medicine records.
+- Connect Call and CandleRush — Flutter video calling and a native Kotlin Android project, shown with labeled illustrations.
+- [Human Detection](https://github.com/mansiisharmaa/Ai-project/blob/main/image_detaction.ipynb) — saved OpenCV detection output.
 
 ## Run locally
 

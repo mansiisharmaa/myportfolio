@@ -18,6 +18,7 @@
     <a class="mark" href="#home" aria-label="Mansi Sharma, home">MS</a>
     <nav aria-label="Main navigation">
       <a href="#projects">Work</a>
+      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -34,11 +35,11 @@
         </div>
         <div class="contact-sheet" aria-label="Featured projects">
           <a class="print print-deal" href="#dealconnect">
-            <img data-capture="dealconnect" src="dealconnect.jpg" alt="" width="390" height="780" fetchpriority="high">
+            <img src="dealconnect-dashboard-demo.jpg" alt="" width="390" height="780" fetchpriority="high">
             <span>01 · DealConnect</span>
           </a>
           <a class="print print-medical" href="#medical-store">
-            <img data-capture="medical-store" src="medical-store.jpg" alt="" width="390" height="780" fetchpriority="high">
+            <img src="medical-store-inventory-demo.jpg" alt="" width="390" height="780" fetchpriority="high">
             <span>02 · Medical Store</span>
           </a>
         </div>
@@ -49,37 +50,93 @@
       <div class="wrap">
         <h2 id="work-heading">Selected work</h2>
         <article id="dealconnect" class="frame">
-          <figure class="project-print">
-            <img data-capture="dealconnect" src="dealconnect.jpg" alt="DealConnect sign-in screen" width="390" height="780" loading="lazy">
-            <figcaption>01 · DealConnect</figcaption>
-          </figure>
+          <div class="screen-pair">
+            <figure class="project-print">
+              <a href="dealconnect-dashboard-demo.jpg"><img src="dealconnect-dashboard-demo.jpg" alt="Open the DealConnect buyer dashboard screenshot with fictional property listings" width="390" height="780" loading="lazy"></a>
+              <figcaption>Dashboard · Demo data</figcaption>
+            </figure>
+            <figure class="project-print">
+              <a href="dealconnect.jpg"><img src="dealconnect.jpg" alt="Open the DealConnect sign-in screenshot" width="390" height="780" loading="lazy"></a>
+              <figcaption>Sign-in</figcaption>
+            </figure>
+          </div>
           <div class="frame-copy">
             <p class="stack">Flutter · Firebase Auth · Firestore</p>
             <h3>DealConnect</h3>
-            <p>I built Firebase sign-in, admin approval, and Firestore data models for buyers, sellers, and admins. Live listeners update deal screens when records change.</p>
+            <p>DealConnect helps users browse flats, rentals, and other property listings. I built Firebase sign-in, admin approval, and Firestore data models for buyers, sellers, and admins.</p>
+            <p>The buyer dashboard lets users filter listings by property type, price, furnishing, and bedroom count. Firestore listeners refresh the listings as records change.</p>
             <a href="https://github.com/mansiisharmaa/dealconnect_moblieapp">View DealConnect code ↗</a>
           </div>
         </article>
         <article id="medical-store" class="frame frame-reverse">
-          <figure class="project-print">
-            <img data-capture="medical-store" src="medical-store.jpg" alt="Medical Store Inventory app screen" width="390" height="780" loading="lazy">
-            <figcaption>02 · Medical Store Inventory</figcaption>
-          </figure>
+          <div class="screen-pair">
+            <figure class="project-print">
+              <a href="medical-store-inventory-demo.jpg"><img src="medical-store-inventory-demo.jpg" alt="Open the Medical Store inventory screenshot with sample medicine records, quantities, and prices" width="390" height="780" loading="lazy"></a>
+              <figcaption>Inventory · Demo data</figcaption>
+            </figure>
+            <figure class="project-print">
+              <a href="medical-store.jpg"><img src="medical-store.jpg" alt="Open the Medical Store dashboard screenshot" width="390" height="780" loading="lazy"></a>
+              <figcaption>Dashboard</figcaption>
+            </figure>
+          </div>
           <div class="frame-copy">
             <p class="stack">Flutter · Dart · SQFlite</p>
             <h3>Medical Store<br>Inventory</h3>
-            <p>I built an offline pharmacy app for medicine, supplier, and billing records. The app validates changes and saves records locally.</p>
+            <p>I built an offline pharmacy app for medicine, supplier, and billing records. SQFlite stores the data on the device so staff can work without a network connection.</p>
+            <p>The dashboard opens the medicine inventory, supplier list, sales, and billing. Inventory entries show the item name, description, quantity, and price.</p>
             <a href="https://github.com/mansiisharmaa/Medical-Store-App">View Medical Store code ↗</a>
           </div>
         </article>
-        <details class="more-work">
-          <summary>More projects</summary>
-          <ul>
-            <li><strong>Connect Call</strong> — Real-time video meetings using Flutter and ZEGOCLOUD.</li>
-            <li><strong>CandleRush</strong> — Five-screen native Android app built in Kotlin.</li>
-            <li><strong>Human Detection</strong> — People detection in images using HOG and OpenCV.</li>
-          </ul>
-        </details>
+        <section class="more-work" aria-labelledby="more-work-title">
+          <h2 id="more-work-title">More projects</h2>
+          <div class="project-grid">
+            <article class="project-card" id="connect-call">
+              <figure>
+                <img src="connect-call.webp" alt="Illustration of a group video call on a phone" width="1536" height="1024" loading="lazy">
+                <figcaption>Project illustration</figcaption>
+              </figure>
+              <div class="project-card-copy">
+                <p class="stack">Flutter · Dart · ZEGOCLOUD</p>
+                <h3>Connect Call</h3>
+                <p>I built a video-meeting app during my Flutter training at DevSoft, integrating the ZEGOCLOUD SDK for real-time calls.</p>
+              </div>
+            </article>
+            <article class="project-card" id="candlerush">
+              <figure>
+                <img src="candlerush.webp" alt="Illustration of a candle catalogue on a phone beside glass candles" width="1536" height="1024" loading="lazy">
+                <figcaption>Project illustration</figcaption>
+              </figure>
+              <div class="project-card-copy">
+                <p class="stack">Kotlin · Android SDK · XML</p>
+                <h3>CandleRush</h3>
+                <p>A five-screen native Android app I built in Kotlin. I used RecyclerView and bottom navigation and handled activity and fragment lifecycles.</p>
+              </div>
+            </article>
+            <article class="project-card" id="human-detection">
+              <figure>
+                <img src="human-detection.webp" alt="Human detection output from the OpenCV project notebook" loading="lazy">
+                <figcaption>Notebook output</figcaption>
+              </figure>
+              <div class="project-card-copy">
+                <p class="stack">Python · OpenCV · HOG</p>
+                <h3>Human Detection</h3>
+                <p>I used OpenCV’s HOG person detector on still images and drew bounding boxes around the resulting detections.</p>
+                <a href="https://github.com/mansiisharmaa/Ai-project/blob/main/image_detaction.ipynb">View the notebook ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-heading">
+      <div class="wrap about-inner">
+        <h2 id="about-heading">About me</h2>
+        <div>
+          <p>I’m an MCA graduate from DAV University in Jalandhar. I build cross-platform apps with Flutter and native Android apps with Kotlin, with experience in authentication, REST APIs, and offline storage.</p>
+          <p>My current role combines Python development and digital marketing. At 99 Marketing Services, I’ve automated outreach tasks and built a ticketing system to help staff track support requests.</p>
+          <a href="Mansi.pdf" download="Mansi-Sharma-CV.pdf">Download my CV ↗</a>
+        </div>
       </div>
     </section>
 
@@ -103,9 +160,11 @@
             <h3 class="secondary-heading" id="skills">Skills</h3>
             <p>Flutter, Dart, Kotlin, Android SDK, Firebase, SQLite, REST APIs, Python, Git, Postman.</p>
             <h3 class="secondary-heading" id="education">Education</h3>
-            <p>MCA, DAV University, 2024–2026<br>BCA, KMV College, 2021–2024</p>
+            <p>Master of Computer Applications, DAV University, 2024–2026<br>Bachelor of Computer Applications, KMV College, 2021–2024</p>
+            <h3 class="secondary-heading">Certifications</h3>
+            <p>Flutter Development (DevSoft and Coder Root), Kotlin Android Development (O7 Services), Web Development (Bolt IoT).</p>
             <h3 class="secondary-heading">Leadership</h3>
-            <p>Named Best NCC Cadet among 200+ cadets and led a 40+ member unit.</p>
+            <p>Named Best NCC Cadet among 200+ cadets, led a 40+ member unit, and represented my college at the National NCC Camp in Hyderabad.</p>
           </div>
         </div>
       </div>
