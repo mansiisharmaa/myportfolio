@@ -2,7 +2,7 @@
 
 [Open the portfolio](https://mansiisharmaa.github.io/myportfolio/) · [Download the CV](https://mansiisharmaa.github.io/myportfolio/Mansi.pdf)
 
-Personal portfolio for Mansi Sharma, a Flutter and Android developer who also builds Python automation tools. The site highlights two Flutter projects, professional experience, and a browser-based memory game.
+Portfolio for Mansi Sharma, a Flutter and Android developer who builds Python automation tools. The film-print layout presents screenshots from DealConnect and Medical Store Inventory.
 
 ## Featured work
 
@@ -11,4 +11,6 @@ Personal portfolio for Mansi Sharma, a Flutter and Android developer who also bu
 
 ## Run locally
 
-Open `index.html` with `Mansi.pdf` in the same directory. No build step is required. The site is deployed from this repository with GitHub Pages.
+Open `index.html` from this directory. The site requires no build step and is deployed with GitHub Pages.
+
+Visual reference by Kedhareswer Naidu. [Film Camera App Scroll Landing Page](https://21st.dev/@kedhareswer/templates/film-camera-app-scroll-landing-page)
