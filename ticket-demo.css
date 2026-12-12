@@ -1,0 +1,44 @@
+.ticket-demo-page {
+  margin: 0;
+  background: #f6eedb;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+.ticket-demo {
+  --ticket-ink: #26271d;
+  --ticket-paper: #fffdf7;
+  --ticket-surface: #e2e5cd;
+  --ticket-line: #cbcdb6;
+  --ticket-olive: #353b28;
+  color: var(--ticket-ink);
+  margin-block: 2rem 0;
+  padding: clamp(1rem, 4vw, 2.7rem);
+  background: var(--ticket-surface);
+}
+.ticket-demo-standalone { margin: 2rem auto; width: min(70rem, calc(100% - 2rem)); box-sizing: border-box; }
+.ticket-demo .ticket-demo-label { font: 600 .76rem/1.5 var(--mono, monospace); letter-spacing: .08em; text-transform: uppercase; }
+.ticket-demo :is(h1, h4) { margin: .25rem 0 .7rem; font: 800 clamp(2.1rem, 4vw, 3.5rem)/1 var(--display, system-ui); text-transform: none; letter-spacing: 0; text-shadow: none; }
+.ticket-demo :is(h1, h4) + p { max-width: 58ch; margin: 0; }
+.ticket-demo .ticket-demo-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: start; gap: 1rem; margin-top: 1.35rem; }
+.ticket-demo .ticket-panel { min-width: 0; padding: clamp(.9rem, 2.6vw, 1.55rem); border: 1px solid var(--ticket-line); background: var(--ticket-paper); }
+.ticket-demo .ticket-panel h5 { margin: 0 0 .85rem; font: 700 1.16rem/1.2 system-ui, sans-serif; }
+.ticket-demo label { display: block; margin: .8rem 0 .23rem; font-weight: 700; }
+.ticket-demo :is(input, textarea, select) { box-sizing: border-box; width: 100%; max-width: 100%; border: 1px solid #8b9076; border-radius: .35rem; padding: .55rem .62rem; background: #fff; color: var(--ticket-ink); font: inherit; }
+.ticket-demo textarea { resize: vertical; min-height: 5.4rem; }
+.ticket-demo button { width: fit-content; border: 1px solid var(--ticket-olive); border-radius: 2rem; background: var(--ticket-olive); color: var(--ticket-paper); padding: .48rem .87rem; font: inherit; font-weight: 700; cursor: pointer; }
+.ticket-demo button:disabled { opacity: .6; cursor: default; }
+.ticket-demo :is(input, textarea, select, button, a):focus-visible { outline: 3px solid #a95716; outline-offset: 3px; }
+.ticket-demo .ticket-create button { margin-top: .85rem; }
+.ticket-demo .ticket-record { overflow-wrap: anywhere; }
+.ticket-demo .ticket-record-title { margin-top: .8rem; font-size: 1.05rem; font-weight: 700; }
+.ticket-demo .ticket-record-description { color: #515443; font-size: .92rem; white-space: pre-wrap; }
+.ticket-demo .ticket-status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.ticket-demo .ticket-status-actions select { flex: 1 1 8rem; width: auto; }
+.ticket-demo .ticket-history-label { display: block; margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--ticket-line); }
+.ticket-demo .ticket-history { margin: .3rem 0 0; padding-left: 1.25rem; }
+.ticket-demo .ticket-history li + li { margin-top: .4rem; }
+.ticket-demo .ticket-history time { display: block; color: #515443; font-size: .81rem; }
+.ticket-demo .ticket-feedback { min-height: 1.4em; margin: .75rem 0 0; color: #344326; font-weight: 700; font-size: .9rem; }
+.ticket-demo-standalone > a { color: var(--ticket-olive); font-weight: 700; }
+@media (max-width: 700px) {
+  .ticket-demo .ticket-demo-grid { grid-template-columns: minmax(0, 1fr); }
+}
