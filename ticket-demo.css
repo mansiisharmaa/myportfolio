@@ -37,7 +37,12 @@
 .ticket-demo .ticket-history { margin: .3rem 0 0; padding-left: 1.25rem; }
 .ticket-demo .ticket-history li + li { margin-top: .4rem; }
 .ticket-demo .ticket-history time { display: block; color: #515443; font-size: .81rem; }
-.ticket-demo .ticket-feedback { min-height: 1.4em; margin: .75rem 0 0; color: #344326; font-weight: 700; font-size: .9rem; }
+.ticket-demo .ticket-demo-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-top: .9rem; }
+.ticket-demo .ticket-feedback { flex: 1 1 10rem; min-height: 1.4em; margin: 0; color: #344326; font-weight: 700; font-size: .9rem; }
+.ticket-demo .ticket-feedback:empty { min-height: 0; }
+.ticket-demo .ticket-reset { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; margin-inline-start: auto; }
+.ticket-demo .ticket-reset button { background: transparent; color: var(--ticket-olive); }
+.ticket-demo .ticket-reset button:hover { background: var(--ticket-paper); }
 .ticket-demo-standalone > a { color: var(--ticket-olive); font-weight: 700; }
 @media (max-width: 700px) {
   .ticket-demo .ticket-demo-grid { grid-template-columns: minmax(0, 1fr); }

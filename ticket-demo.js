@@ -62,7 +62,13 @@ function mountTicketDemo(root) {
         <ol class="ticket-history" aria-labelledby="ticket-history-heading"></ol>
       </div>
     </div>
-    <p class="ticket-feedback" role="status"></p>`;
+    <div class="ticket-demo-footer">
+      <p class="ticket-feedback" role="status"></p>
+      <div class="ticket-reset">
+        <button type="button" aria-describedby="ticket-reset-note">Reset demo</button>
+        <small id="ticket-reset-note">Clears your demo tickets and restores the sample.</small>
+      </div>
+    </div>`;
 
   const create = root.querySelector(".ticket-create");
   const update = root.querySelector(".ticket-update");
@@ -75,6 +81,7 @@ function mountTicketDemo(root) {
   const recordDescription = root.querySelector(".ticket-record-description");
   const history = root.querySelector(".ticket-history");
   const feedback = root.querySelector(".ticket-feedback");
+  const reset = root.querySelector(".ticket-reset button");
   let state = readTickets();
   let activeId = state.tickets[0].id;
 
@@ -150,6 +157,13 @@ function mountTicketDemo(root) {
     ticket.history.push({ text: `Status changed from ${ticket.status} to ${nextStatus}.`, at: new Date().toISOString() });
     ticket.status = nextStatus;
     save(`${ticketLabel(ticket.id)} updated to ${nextStatus}.`);
+  });
+  reset.addEventListener("click", () => {
+    state = initialTickets();
+    activeId = state.tickets[0].id;
+    create.reset();
+    subject.setCustomValidity("");
+    save("Demo reset. The original sample ticket has been restored.");
   });
   window.addEventListener("storage", (event) => {
     if (event.key === ticketStorageKey) {
