@@ -63,9 +63,6 @@ figcaption { padding: .6rem .1rem .1rem; }
 .frame h3 { font-size: clamp(2.75rem, 5.4vw, 5.7rem); margin-block: .62rem .95rem; font-weight: 800; }
 .frame-copy > p:not(.stack) { margin-bottom: .85rem; max-width: 40ch; }
 .frame-copy a, .footer-links a { font-weight: 700; }
-.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; }
-.preview-toggle { background: var(--night); color: var(--paper); border: 1px solid var(--night); border-radius: 3rem; padding: .4rem .88rem; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
-.preview-toggle:hover { background: var(--olive); }
 .more-work { margin-top: 4.4rem; }
 .more-work h2 { font-size: clamp(3rem, 6vw, 5rem); }
 .about { background: #dbd8b9; padding-block: 4.2rem; }
