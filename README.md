@@ -7,7 +7,7 @@ Portfolio for Mansi Sharma, a Flutter and Android developer who builds Python au
 ## Featured work
 
 - [DealConnect](https://github.com/mansiisharmaa/dealconnect-showcase) — sign-in and a buyer dashboard populated with fictional property listings.
-- [Medical Store Inventory](https://github.com/mansiisharmaa/Medical-Store-App) — dashboard and offline inventory populated with demo medicine records. [Live demo](https://mansiisharmaa.github.io/medical-store-webapp/).
+- [Medical Store Inventory](https://github.com/mansiisharmaa/Medical-Store-App) — pharmacy inventory and billing for Android and web on one shared Firebase database, with demo medicine records. [Live demo](https://mansiisharmaa.github.io/medical-store-webapp/).
 - Connect Call and CandleRush — Flutter video calling and a native Kotlin Android project, shown with labeled illustrations.
 - [Human Detection](https://github.com/mansiisharmaa/Ai-project/blob/main/image_detaction.ipynb) — saved OpenCV detection output.
 
